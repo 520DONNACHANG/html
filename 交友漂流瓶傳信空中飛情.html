@@ -153,22 +153,22 @@
     .page-desc {
       font-size: 13.5px;
       color: var(--text-sub);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     /* 第 1 步：緣分選項卡片 */
     .destiny-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .destiny-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 14px 16px;
+      padding: 12px 15px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
@@ -190,13 +190,13 @@
 
     /* 火漆印章模擬 */
     .wax-seal {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.4);
       border: 2px dashed rgba(255,255,255,0.25);
@@ -212,14 +212,14 @@
     }
 
     .destiny-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--gold-text);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .destiny-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-sub);
     }
 
@@ -242,7 +242,28 @@
       font-weight: bold;
     }
 
-    /* 第 2 步：紫微命盤輸入表單 */
+    /* 新增：第一頁收件人與預定漂流時間設定框 */
+    .dispatch-panel {
+      background: rgba(242, 208, 107, 0.06);
+      border: 1px solid rgba(242, 208, 107, 0.25);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dispatch-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 表單共用樣式 */
     .astro-form {
       display: flex;
       flex-direction: column;
@@ -251,19 +272,19 @@
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--gold-text);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-control {
       width: 100%;
-      padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-family: inherit;
       outline: none;
       transition: var(--transition);
@@ -271,12 +292,25 @@
 
     .form-control:focus {
       border-color: var(--gold-primary);
-      background: rgba(242, 208, 107, 0.06);
+      background: rgba(242, 208, 107, 0.08);
     }
 
     .form-control option {
       background: #152624;
       color: #fff;
+    }
+
+    /* 讓日期時間選擇器的圖示在深色背景下清晰可見 */
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+
+    .input-hint {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
     }
 
     .ziwei-preview-box {
@@ -395,10 +429,10 @@
       background: #fff9eb;
     }
 
-    /* 第 4 步：等待週五牽線 */
+    /* 第 4 步：等待預定漂流牽線 */
     .bottle-stage {
       text-align: center;
-      padding: 16px 0;
+      padding: 12px 0;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -407,16 +441,16 @@
     }
 
     .bottle-orb {
-      width: 120px;
-      height: 120px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(242, 208, 107, 0.25) 0%, rgba(21, 38, 36, 0.4) 70%);
       border: 1px solid rgba(242, 208, 107, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 46px;
-      margin-bottom: 20px;
+      font-size: 44px;
+      margin-bottom: 16px;
       animation: floatOrb 3.5s ease-in-out infinite;
       box-shadow: 0 0 35px rgba(242, 208, 107, 0.2);
     }
@@ -426,30 +460,59 @@
       50% { transform: translateY(-10px); }
     }
 
+    .recipient-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(242, 208, 107, 0.14);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      color: var(--gold-primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
     .countdown-box {
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.32);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 16px 24px;
-      margin: 18px 0;
+      padding: 15px 20px;
+      margin: 12px 0;
       width: 100%;
     }
 
     .countdown-label {
       font-size: 12px;
       color: var(--gold-text);
+      margin-bottom: 4px;
+    }
+
+    .countdown-target-time {
+      font-size: 11.5px;
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
 
     .countdown-timer {
       font-family: 'Noto Serif TC', serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: #fff;
     }
 
-    /* 第 5 步：週五配對結果（高山流水） */
+    .action-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* 第 5 步：配對結果（高山流水） */
     .match-ring-wrap {
       display: flex;
       flex-direction: column;
@@ -618,17 +681,35 @@
       background: rgba(242, 208, 107, 0.12);
       border: 1px solid var(--gold-primary);
       color: var(--gold-primary);
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 13px;
       cursor: pointer;
-      margin-top: 10px;
       transition: var(--transition);
+      width: 100%;
     }
 
     .btn-simulate:hover {
       background: var(--gold-primary);
       color: #1c1910;
+    }
+
+    .btn-external-send {
+      background: rgba(74, 158, 132, 0.22);
+      border: 1px solid #6bd4b1;
+      color: #a8f0d8;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .btn-external-send:hover {
+      background: #6bd4b1;
+      color: #0c1918;
     }
 
     /* 響應式微調 */
@@ -655,10 +736,10 @@
     </header>
 
     <div class="view-container">
-      <!-- ==================== STEP 1: 選擇緣分 ==================== -->
+      <!-- ==================== STEP 1: 選擇緣分、收件聯絡與預定漂流時間 ==================== -->
       <section class="step-view active" id="step1">
         <h1 class="page-title">想遇見哪一種緣分？</h1>
-        <p class="page-desc">不用寫自介，也不用左右滑。告訴寶貝你此刻的心境就好。</p>
+        <p class="page-desc">不用寫自介，也不用左右滑。告訴寶貝你此刻的心境，並設定漂流時間。</p>
 
         <div class="destiny-list" id="destinyList">
           <div class="destiny-card selected" data-value="知己">
@@ -707,8 +788,39 @@
           </div>
         </div>
 
+        <!-- 新增：收件人連結/信箱與預定漂流時間選項 -->
+        <div class="dispatch-panel">
+          <div class="dispatch-header">📮 指定投遞對象與預定漂流時間</div>
+          
+          <div class="form-group">
+            <label for="recipientContact">對方的 Messenger 連結或電子信箱（選填，留空則由星海隨機牽線）</label>
+            <input 
+              type="text" 
+              id="recipientContact" 
+              class="form-control" 
+              placeholder="貼上 https://m.me/帳號 或 name@example.com"
+            >
+            <div class="input-hint" id="contactTypeHint">💡 可直接貼上 FB Messenger 對話網址或 Email</div>
+          </div>
+
+          <div class="form-group">
+            <label for="driftScheduleType">預定漂流時間選項</label>
+            <select id="driftScheduleType" class="form-control">
+              <option value="friday" selected>每週五 21:00（星辰預設牽線時刻）</option>
+              <option value="now">立即漂流（封存後即刻執行送達）</option>
+              <option value="24h">24 小時後漂流（明日此時啟程）</option>
+              <option value="custom">自訂指定日期與時間...</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="customDriftGroup" style="display: none;">
+            <label for="customDriftTime">選擇指定漂流日期與時間</label>
+            <input type="datetime-local" id="customDriftTime" class="form-control">
+          </div>
+        </div>
+
         <div class="bottom-actions">
-          <button class="btn-primary" onclick="goToStep(2)">下一步</button>
+          <button class="btn-primary" onclick="validateStep1AndNext()">下一步</button>
         </div>
       </section>
 
@@ -789,23 +901,37 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 4: 等待週五牽線 ==================== -->
+      <!-- ==================== STEP 4: 等待預定漂流牽線 ==================== -->
       <section class="step-view" id="step4">
         <div class="bottle-stage">
           <div class="bottle-orb">🍾</div>
           <h2 class="page-title">心願已收進星辰瓶</h2>
-          <p class="page-desc" style="max-width: 340px;">
-            溫蒂正在為你比對命宮與福德宮的共鳴。每週五晚上 21:00，月光最柔的時候為你牽線一次。
+
+          <!-- 顯示收件對象徽章 -->
+          <div class="recipient-badge" id="recipientBadge">
+            🌊 漂流去向：星海隨機緣分
+          </div>
+
+          <p class="page-desc" id="driftStatusDesc" style="max-width: 350px; margin-bottom: 8px;">
+            溫蒂正在為你比對命宮與福德宮的共鳴，將在你預定的漂流時間準時送出。
           </p>
 
           <div class="countdown-box">
-            <div class="countdown-label">距離本週五牽線時刻還有</div>
-            <div class="countdown-timer" id="fridayCountdown">02 天 14 時 28 分 45 秒</div>
+            <div class="countdown-label" id="countdownLabel">距離預定漂流執行時刻還有</div>
+            <div class="countdown-target-time" id="targetTimeDisplay">預定時間計算中...</div>
+            <div class="countdown-timer" id="fridayCountdown">00 天 00 時 00 分 00 秒</div>
           </div>
 
-          <button class="btn-simulate" onclick="revealFridayMatch()">
-            ✨ 體驗預覽：模擬時間快轉至週五牽線
-          </button>
+          <div class="action-btn-group">
+            <!-- 若有填寫 Messenger 或 Email，顯示直接傳送按鈕 -->
+            <button class="btn-external-send" id="btnExternalSend" style="display: none;" onclick="executeExternalSend()">
+              📨 立即透過 Messenger / 信箱傳送此瓶
+            </button>
+
+            <button class="btn-simulate" onclick="revealFridayMatch()">
+              ✨ 立即執行：快轉至牽線完成結果
+            </button>
+          </div>
         </div>
 
         <div class="bottom-actions">
@@ -813,7 +939,7 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 5: 週五配對結果 ==================== -->
+      <!-- ==================== STEP 5: 配對結果 ==================== -->
       <section class="step-view" id="step5">
         <div class="match-ring-wrap">
           <div class="match-ring-title">你們的合拍程度</div>
@@ -834,26 +960,29 @@
           </p>
         </div>
 
-        <p style="font-size: 12.5px; color: var(--text-sub); text-align: center; margin-bottom: 16px;">
+        <p id="matchFooterNote" style="font-size: 12.5px; color: var(--text-sub); text-align: center; margin-bottom: 16px;">
           你的瓶子，同一個晚上也到了「晚潮」那裡。你一回，對方就看得到。之後想寫就寫。
         </p>
 
         <div class="bottom-actions" style="flex-direction: column; gap: 8px;">
-          <button class="btn-primary" style="width: 100%;" onclick="goToStep(6)">✒️ 回信給晚潮</button>
-          <button class="btn-ghost" onclick="goToStep(4)">讓它漂走，等下週五</button>
+          <button class="btn-primary" style="width: 100%;" onclick="goToStep(6)">✒️ 回信給對方</button>
+          <button class="btn-external-send" id="btnStep5ExternalSend" style="display: none;" onclick="executeExternalSend()">
+            🔗 開啟 Messenger / Email 通知對方
+          </button>
+          <button class="btn-ghost" onclick="goToStep(4)">讓它漂走，等下一次漂流</button>
         </div>
       </section>
 
       <!-- ==================== STEP 6: 慢筆友互相寫信 ==================== -->
       <section class="step-view" id="step6">
-        <h2 class="page-title">給「晚潮」的信箱</h2>
+        <h2 class="page-title" id="mailboxTitle">給「晚潮」的信箱</h2>
         <p class="page-desc">這裡沒有已讀不回的壓力，像寫一封真正的信，慢慢認識彼此。</p>
 
         <div class="letter-thread" id="letterThread">
           <div class="letter-item">
             <div class="letter-meta">
               <span>寄件人：晚潮（命宮天機・合拍度 94%）</span>
-              <span>週五 21:05</span>
+              <span>剛剛</span>
             </div>
             <div>
               你好呀，我是晚潮。剛剛收到寶貝送來的瓶子，看到你也喜歡在忙完一天後慢慢散步、把日常瑣事說完，突然覺得好安心。今晚的新店溪風很涼，你今天過得好嗎？
@@ -879,7 +1008,12 @@
       destiny: '知己',
       nickname: '聽風',
       wish: '',
-      soundOn: false
+      soundOn: false,
+      recipientContact: '',     // Messenger 連結或 Email
+      contactType: 'random',    // 'messenger' | 'email' | 'random'
+      scheduleType: 'friday',   // 'friday' | 'now' | '24h' | 'custom'
+      targetDriftDate: null,    // Date 物件
+      countdownInterval: null
     };
 
     // 步驟切換控制
@@ -892,7 +1026,7 @@
       if (stepNumber <= 4) {
         stepText.textContent = `第 ${stepNumber} 步，共 4 步`;
       } else if (stepNumber === 5) {
-        stepText.textContent = `週五牽線・緣分已至`;
+        stepText.textContent = `星辰牽線・緣分已至`;
       } else {
         stepText.textContent = `慢筆友書信往來`;
       }
@@ -910,6 +1044,81 @@
         state.destiny = card.dataset.value;
       });
     });
+
+    // 第 1 步：即時辨識輸入的是 Messenger 連結還是電子信箱
+    const recipientInput = document.getElementById('recipientContact');
+    const contactTypeHint = document.getElementById('contactTypeHint');
+
+    recipientInput.addEventListener('input', () => {
+      const val = recipientInput.value.trim();
+      if (!val) {
+        contactTypeHint.textContent = '💡 可直接貼上 FB Messenger 對話網址或 Email';
+        contactTypeHint.style.color = 'var(--text-sub)';
+      } else if (val.includes('@') && !val.startsWith('http')) {
+        contactTypeHint.textContent = '✉️ 已辨識為電子信箱（Email），漂流時可一鍵開啟寄信視窗';
+        contactTypeHint.style.color = '#8ce0c3';
+      } else if (val.includes('m.me') || val.includes('messenger.com') || val.includes('facebook.com') || val.startsWith('http')) {
+        contactTypeHint.textContent = '💬 已辨識為 Messenger / 社群連結，漂流時可一鍵開啟對話並複製信件';
+        contactTypeHint.style.color = '#8ce0c3';
+      } else {
+        contactTypeHint.textContent = '🔗 將作為專屬 Messenger 帳號 / 傳送對象';
+        contactTypeHint.style.color = 'var(--gold-text)';
+      }
+    });
+
+    // 第 1 步：切換「自訂指定日期與時間」顯示狀態
+    const driftScheduleSelect = document.getElementById('driftScheduleType');
+    const customDriftGroup = document.getElementById('customDriftGroup');
+    const customDriftInput = document.getElementById('customDriftTime');
+
+    // 預設自訂時間為當前時間 + 1 小時
+    function setDefaultCustomTime() {
+      const d = new Date(Date.now() + 60 * 60 * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      const localStr = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      customDriftInput.value = localStr;
+      customDriftInput.min = localStr;
+    }
+    setDefaultCustomTime();
+
+    driftScheduleSelect.addEventListener('change', (e) => {
+      state.scheduleType = e.target.value;
+      if (state.scheduleType === 'custom') {
+        customDriftGroup.style.display = 'block';
+        setDefaultCustomTime();
+      } else {
+        customDriftGroup.style.display = 'none';
+      }
+    });
+
+    // 驗證第 1 步資料並計算目標漂流時間
+    function validateStep1AndNext() {
+      const contactVal = recipientInput.value.trim();
+      state.recipientContact = contactVal;
+
+      if (!contactVal) {
+        state.contactType = 'random';
+      } else if (contactVal.includes('@') && !contactVal.startsWith('http')) {
+        state.contactType = 'email';
+      } else {
+        state.contactType = 'messenger';
+      }
+
+      state.scheduleType = driftScheduleSelect.value;
+      if (state.scheduleType === 'custom') {
+        if (!customDriftInput.value) {
+          alert('請選擇指定的漂流日期與時間');
+          return;
+        }
+        const chosen = new Date(customDriftInput.value);
+        if (chosen <= new Date()) {
+          alert('指定的漂流時間必須晚於現在時間喔！');
+          return;
+        }
+      }
+
+      goToStep(2);
+    }
 
     // 第 2 步：根據時辰動態更新紫微命盤感應提示
     const birthHourSelect = document.getElementById('birthHour');
@@ -945,40 +1154,137 @@
       wishInput.focus();
     }
 
+    // 計算並設定預定漂流時間
+    function computeTargetDriftDate() {
+      const now = new Date();
+      if (state.scheduleType === 'now') {
+        return new Date(now.getTime() + 3000); // 立即漂流：給予 3 秒封存儀式感後自動執行
+      } else if (state.scheduleType === '24h') {
+        return new Date(now.getTime() + 24 * 60 * 60 * 1000);
+      } else if (state.scheduleType === 'custom' && customDriftInput.value) {
+        return new Date(customDriftInput.value);
+      } else {
+        // 預設：下一個週五 21:00
+        const target = new Date(now);
+        const day = now.getDay();
+        let daysUntilFriday = (5 - day + 7) % 7;
+        target.setDate(now.getDate() + daysUntilFriday);
+        target.setHours(21, 0, 0, 0);
+        if (target <= now) {
+          target.setDate(target.getDate() + 7);
+        }
+        return target;
+      }
+    }
+
+    function formatDateTime(dateObj) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}/${pad(dateObj.getMonth() + 1)}/${pad(dateObj.getDate())} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    // 封存心願並啟動排程執行
     function sealWish() {
       state.wish = wishInput.value.trim();
       state.nickname = document.getElementById('userNickname').value.trim() || '聽風';
-      goToStep(4);
-    }
+      state.targetDriftDate = computeTargetDriftDate();
 
-    // 第 4 步：即時計算距離下一個週五 21:00 的倒數
-    function updateFridayCountdown() {
-      const now = new Date();
-      const target = new Date(now);
-      const day = now.getDay(); // 0=日, 5=五
-      let daysUntilFriday = (5 - day + 7) % 7;
-      target.setDate(now.getDate() + daysUntilFriday);
-      target.setHours(21, 0, 0, 0);
+      // 更新第 4 步收件對象顯示
+      const badge = document.getElementById('recipientBadge');
+      const btnExt4 = document.getElementById('btnExternalSend');
+      const btnExt5 = document.getElementById('btnStep5ExternalSend');
 
-      if (target <= now) {
-        target.setDate(target.getDate() + 7);
+      if (state.contactType === 'email') {
+        badge.textContent = `✉️ 指定信箱投遞：${state.recipientContact}`;
+        btnExt4.style.display = 'block';
+        btnExt4.textContent = `✉️ 立即透過電子信箱寄給對方`;
+        btnExt5.style.display = 'block';
+        btnExt5.textContent = `✉️ 開啟 Email 寄送星辰信給對方`;
+      } else if (state.contactType === 'messenger') {
+        badge.textContent = `💬 指定 Messenger 投遞：${state.recipientContact}`;
+        btnExt4.style.display = 'block';
+        btnExt4.textContent = `💬 開啟 Messenger 連結並複製心願信`;
+        btnExt5.style.display = 'block';
+        btnExt5.textContent = `💬 開啟 Messenger 通知對方`;
+      } else {
+        badge.textContent = `🌊 漂流去向：星海隨機緣分（${state.destiny}）`;
+        btnExt4.style.display = 'none';
+        btnExt5.style.display = 'none';
       }
 
-      const diff = target - now;
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / 1000 / 60) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('targetTimeDisplay').textContent =
+        `預定啟程時刻：${formatDateTime(state.targetDriftDate)}`;
 
-      const pad = n => String(n).padStart(2, '0');
-      document.getElementById('fridayCountdown').textContent =
-        `${pad(d)} 天 ${pad(h)} 時 ${pad(m)} 分 ${pad(s)} 秒`;
+      goToStep(4);
+      startDriftCountdown();
     }
-    setInterval(updateFridayCountdown, 1000);
-    updateFridayCountdown();
 
-    // 第 5 步：週五牽線圓環動畫展示
+    // 第 4 步：即時倒數計時器（時間到自動執行牽線）
+    function startDriftCountdown() {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+
+      const tick = () => {
+        if (!state.targetDriftDate) return;
+        const now = new Date();
+        const diff = state.targetDriftDate - now;
+
+        if (diff <= 0) {
+          clearInterval(state.countdownInterval);
+          document.getElementById('fridayCountdown').textContent = '00 天 00 時 00 分 00 秒';
+          // 預定時間到達，自動執行牽線！
+          revealFridayMatch();
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / 1000 / 60) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('fridayCountdown').textContent =
+          `${pad(d)} 天 ${pad(h)} 時 ${pad(m)} 分 ${pad(s)} 秒`;
+      };
+
+      tick();
+      state.countdownInterval = setInterval(tick, 1000);
+    }
+
+    // 執行外部 Messenger 連結開啟或 Email 傳送
+    function executeExternalSend() {
+      const subject = encodeURIComponent(`【寶貝的星辰信箱】來自「${state.nickname}」的一封${state.destiny}許願瓶`);
+      const messageBody =
+        `你好呀，這是「${state.nickname}」透過星辰信箱為你封存的【${state.destiny}】心願瓶：\n\n` +
+        `「${state.wish}」\n\n` +
+        `預定漂流時刻：${formatDateTime(state.targetDriftDate)}\n` +
+        `願這份慢下來的星光，能陪你把一天慢慢說完。`;
+
+      if (state.contactType === 'email') {
+        window.location.href = `mailto:${state.recipientContact}?subject=${subject}&body=${encodeURIComponent(messageBody)}`;
+      } else if (state.contactType === 'messenger') {
+        // 先將信件內容複製到剪貼簿，方便使用者貼上 Messenger
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(messageBody).catch(() => {});
+        }
+        let targetUrl = state.recipientContact;
+        if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+          targetUrl = `https://m.me/${targetUrl.replace(/^@/, '')}`;
+        }
+        alert('✨ 已為你複製心願信內容！即將開啟對方的 Messenger 視窗，直接貼上即可傳送。');
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // 第 5 步：執行牽線並展示圓環動畫
     function revealFridayMatch() {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+
+      // 若有指定對象，更新第 5 步與第 6 步的稱呼文案
+      const targetDisplayName = state.recipientContact ? state.recipientContact : '晚潮';
+      document.getElementById('matchFooterNote').textContent = state.recipientContact
+        ? `你的星辰瓶已抵達「${targetDisplayName}」的專屬航道。點擊下方按鈕即可展開書信或透過外部連結通知對方。`
+        : `你的瓶子，同一個晚上也到了「晚潮」那裡。你一回，對方就看得到。之後想寫就寫。`;
+      document.getElementById('mailboxTitle').textContent = `給「${targetDisplayName}」的信箱`;
+
       goToStep(5);
       const ring = document.getElementById('matchRing');
       const percentText = document.getElementById('matchPercentText');
@@ -1030,6 +1336,7 @@
 
     // 頂部功能按鈕
     document.getElementById('btnReset').addEventListener('click', () => {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
       goToStep(1);
     });
 
