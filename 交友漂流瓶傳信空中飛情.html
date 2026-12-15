@@ -22,7 +22,7 @@
       --text-main: #f3f1eb;
       --text-sub: #a3b3b0;
       --border-subtle: rgba(242, 208, 107, 0.2);
-      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     * {
@@ -34,7 +34,7 @@
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: var(--bg-deep);
-      background-image: 
+      background-image:
         radial-gradient(circle at 80% 15%, rgba(242, 208, 107, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(45, 90, 75, 0.2) 0%, transparent 50%);
       color: var(--text-main);
@@ -50,7 +50,7 @@
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
-      background-image: 
+      background-image:
         radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.4), transparent),
         radial-gradient(1px 1px at 70% 20%, rgba(242,208,107,0.5), transparent),
         radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.3), transparent),
@@ -62,9 +62,9 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       min-height: 700px;
-      background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.99) 100%);
+      background: linear-gradient(180deg, rgba(21, 38, 36, 0.95) 0%, rgba(12, 25, 24, 0.99) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -120,7 +120,7 @@
       display: none;
       flex-direction: column;
       flex: 1;
-      animation: fadeSlideUp 0.45s ease forwards;
+      animation: fadeSlideUp 0.4s ease forwards;
     }
 
     .step-view.active {
@@ -128,7 +128,7 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -147,18 +147,18 @@
     .page-desc {
       font-size: 13px;
       color: var(--text-sub);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     /* 漂流瓶與海情境隨機圖區塊 */
     .ocean-scene-box {
       position: relative;
       width: 100%;
-      height: 158px;
+      height: 152px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(242, 208, 107, 0.3);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: #0b1d1c;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
@@ -168,7 +168,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: opacity 0.4s ease, transform 4s ease;
+      transition: opacity 0.35s ease;
     }
 
     .ocean-scene-overlay {
@@ -195,7 +195,7 @@
     }
 
     .scene-btn {
-      background: rgba(12, 25, 24, 0.78);
+      background: rgba(12, 25, 24, 0.8);
       border: 1px solid rgba(242, 208, 107, 0.45);
       color: var(--gold-text);
       font-size: 11px;
@@ -203,7 +203,6 @@
       border-radius: 999px;
       cursor: pointer;
       transition: var(--transition);
-      backdrop-filter: blur(4px);
     }
 
     .scene-btn:hover, .scene-btn.active-mode {
@@ -215,15 +214,15 @@
     .destiny-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .destiny-card {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
@@ -243,15 +242,14 @@
     }
 
     .wax-seal {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.4);
       border: 2px dashed rgba(255,255,255,0.25);
     }
     .seal-purple { background: radial-gradient(circle at 30% 30%, #7d3b5c, #4a1e35); }
@@ -261,17 +259,8 @@
     .seal-amber { background: radial-gradient(circle at 30% 30%, #9c5a25, #572e0d); }
 
     .destiny-info { flex: 1; }
-
-    .destiny-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold-text);
-    }
-
-    .destiny-sub {
-      font-size: 11.5px;
-      color: var(--text-sub);
-    }
+    .destiny-title { font-size: 14.5px; font-weight: 700; color: var(--gold-text); }
+    .destiny-sub { font-size: 11.5px; color: var(--text-sub); }
 
     .radio-circle {
       width: 19px;
@@ -292,31 +281,27 @@
       font-weight: bold;
     }
 
-    /* 第一頁：漂流瓶主人、Messenger/Email 與預定漂流時間設定框 */
     .dispatch-panel {
       background: rgba(242, 208, 107, 0.06);
       border: 1px solid rgba(242, 208, 107, 0.25);
       border-radius: 16px;
-      padding: 14px 15px;
-      margin-bottom: 18px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .dispatch-header {
       font-size: 13px;
       font-weight: 700;
       color: var(--gold-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .astro-form {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
 
     .form-group label {
@@ -329,9 +314,8 @@
       margin-bottom: 5px;
     }
 
-    /* 保密控管原則小字加註 */
     .privacy-inline-note {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 400;
       color: #9be0c8;
       background: rgba(107, 212, 177, 0.1);
@@ -383,7 +367,7 @@
 
     .ziwei-preview-box {
       margin-top: 4px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: rgba(242, 208, 107, 0.07);
       border: 1px dashed rgba(242, 208, 107, 0.35);
@@ -399,18 +383,18 @@
       gap: 6px;
     }
 
-    /* 第 3 步：羊皮紙心願信紙 */
+    /* 第 3 步：羊皮紙心願信紙與 100 條心願紙條庫 */
     .paper-card {
       background-color: var(--paper-bg);
       background-image: radial-gradient(rgba(139, 115, 85, 0.08) 1px, transparent 0);
       background-size: 16px 16px;
       color: var(--paper-ink);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px 18px;
       position: relative;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       border: 3px solid #2b261d;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .wish-stamp {
@@ -431,13 +415,13 @@
 
     .wish-textarea {
       width: 100%;
-      min-height: 135px;
+      min-height: 118px;
       background: transparent;
       border: none;
       resize: none;
       font-family: 'Noto Serif TC', serif;
-      font-size: 15px;
-      line-height: 1.8;
+      font-size: 14.5px;
+      line-height: 1.75;
       color: var(--paper-ink);
       outline: none;
       padding-right: 34px;
@@ -447,11 +431,100 @@
       color: #9c8f7a;
     }
 
+    .wish-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
     .char-counter {
-      text-align: right;
       font-size: 12px;
       color: var(--paper-muted);
-      margin-top: 6px;
+    }
+
+    .wish-random-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wish-random {
+      background: linear-gradient(135deg, #f2d06b, #dfb443);
+      color: #1c1910;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(242, 208, 107, 0.22);
+    }
+
+    .btn-wish-random:hover {
+      transform: translateY(-1px);
+      background: #fae08c;
+    }
+
+    .btn-wish-clear {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-wish-clear:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .wish-filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-sub);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: rgba(242, 208, 107, 0.2);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .wish-search-input {
+      flex: 1;
+      min-width: 120px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      outline: none;
+    }
+
+    .wish-search-input:focus {
+      border-color: var(--gold-primary);
     }
 
     .prompts-header {
@@ -460,26 +533,31 @@
       align-items: center;
       font-size: 12px;
       color: var(--text-sub);
-      margin: 8px 0;
+      margin-bottom: 6px;
     }
 
     .prompt-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 6px;
+      max-height: 128px;
+      overflow-y: auto;
+      padding-right: 3px;
+      margin-bottom: 14px;
     }
 
     .prompt-chip {
       background: var(--paper-bg);
       color: var(--paper-ink);
-      font-size: 12px;
-      padding: 7px 11px;
+      font-size: 11.5px;
+      padding: 6px 10px;
       border-radius: 6px;
       border: 1.5px solid #2b261d;
       cursor: pointer;
       transition: var(--transition);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+      text-align: left;
+      line-height: 1.45;
     }
 
     .prompt-chip::before {
@@ -490,7 +568,7 @@
     }
 
     .prompt-chip:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: #fff9eb;
     }
 
@@ -776,7 +854,7 @@
     </header>
 
     <div class="view-container">
-      <!-- ==================== STEP 1: 選擇緣分、漂流瓶主人、聯絡方式與漂流時間 ==================== -->
+      <!-- ==================== STEP 1 ==================== -->
       <section class="step-view active" id="step1">
         <h1 class="page-title">想遇見哪一種緣分？</h1>
         <p class="page-desc">不用寫自介，也不用左右滑。告訴寶貝你此刻的心境，並設定漂流瓶。</p>
@@ -875,16 +953,15 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 2: 雙方紫微生辰與情境隨機圖 ==================== -->
+      <!-- ==================== STEP 2 ==================== -->
       <section class="step-view" id="step2">
         <h2 class="page-title">校準雙方的星辰命盤</h2>
         <p class="page-desc">寶貝會依據雙方的紫微生辰與命宮特質感應共鳴。</p>
 
-        <!-- 漂流瓶與海情境隨機圖 -->
         <div class="ocean-scene-box">
           <img id="oceanSceneImg" class="ocean-scene-img" alt="漂流瓶與海情境圖">
           <div class="ocean-scene-overlay">
-            <span class="ocean-caption" id="oceanSceneCaption">🌊 漂流瓶與海・暮色潮汐</span>
+            <span class="ocean-caption" id="oceanSceneCaption">🌊 漂流瓶與海・黃昏金沙潮汐</span>
             <div class="scene-controls">
               <button type="button" class="scene-btn" id="btnRandomScene" onclick="renderRandomOceanScene()">🎲 換一張</button>
               <button type="button" class="scene-btn" id="btnAutoScene" onclick="toggleAutoOceanScene()">▶ 輪播</button>
@@ -898,7 +975,6 @@
             <input type="text" id="userNickname" class="form-control" placeholder="例如：聽雨、山風、暮光..." maxlength="10" value="聽風">
           </div>
 
-          <!-- 你的紫微生辰 + 保密控管原則小字 -->
           <div class="form-group">
             <label for="myBirthDate">
               你的紫微生辰
@@ -923,7 +999,6 @@
             </div>
           </div>
 
-          <!-- 對方的紫微生辰 + 保密控管原則小字 -->
           <div class="form-group">
             <label for="partnerBirthDate">
               對方的紫微生辰（選填）
@@ -964,27 +1039,40 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 3: 寫下心願 ==================== -->
+      <!-- ==================== STEP 3：100 條心願紙條＋隨機生成或填寫 ==================== -->
       <section class="step-view" id="step3">
         <h2 class="page-title">把你的心願說給寶貝聽</h2>
-        <p class="page-desc">至少寫 20 個字，慢慢說就好。這段只用來幫你找人，不會拿給對方看。</p>
+        <p class="page-desc">可自行填寫或從 100 條願望紙條中隨機生成／挑選（至少 20 字即可封存）。</p>
 
         <div class="paper-card">
           <div class="wish-stamp">願</div>
-          <textarea id="wishInput" class="wish-textarea" placeholder="寫下你想遇見什麼樣的人，或想一起度過的日常風景..."></textarea>
-          <div class="char-counter"><span id="charCount">0</span> / 20 字以上</div>
+          <textarea id="wishInput" class="wish-textarea" placeholder="在這裡自由填寫你的心願，或按下方「隨機抽一條願望」 / 點選心願紙條..."></textarea>
+          <div class="wish-toolbar">
+            <span class="char-counter" id="wishSourceTag">來源：自由填寫</span>
+            <span class="char-counter"><span id="charCount">0</span> / 20 字以上</span>
+          </div>
+        </div>
+
+        <div class="wish-random-actions">
+          <button type="button" class="btn-wish-random" onclick="generateRandomWish()">🎲 隨機生成一條願望（共100條）</button>
+          <button type="button" class="btn-wish-clear" onclick="clearWishInput()">清空重填</button>
+        </div>
+
+        <div class="wish-filter-bar">
+          <button type="button" class="cat-pill active" data-cat="全部" onclick="filterWishCategory('全部', this)">全部 (100)</button>
+          <button type="button" class="cat-pill" data-cat="陪伴散步" onclick="filterWishCategory('陪伴散步', this)">陪伴散步</button>
+          <button type="button" class="cat-pill" data-cat="傾聽療癒" onclick="filterWishCategory('傾聽療癒', this)">傾聽療癒</button>
+          <button type="button" class="cat-pill" data-cat="日常興趣" onclick="filterWishCategory('日常興趣', this)">日常興趣</button>
+          <button type="button" class="cat-pill" data-cat="深度成長" onclick="filterWishCategory('深度成長', this)">深度成長</button>
+          <button type="button" class="cat-pill" data-cat="長久承諾" onclick="filterWishCategory('長久承諾', this)">長久承諾</button>
         </div>
 
         <div class="prompts-header">
-          <span>挑張心願紙條，幫你起個頭</span>
-          <span style="color: var(--gold-text);">點擊填入</span>
+          <span id="wishPoolCountText">挑張心願紙條（顯示 100 條）</span>
+          <input type="text" class="wish-search-input" id="wishSearchInput" placeholder="搜尋願望關鍵字..." oninput="renderWishChips()">
         </div>
 
-        <div class="prompt-chips">
-          <div class="prompt-chip" onclick="appendPrompt('想遇見一個願意陪我深夜散步、聊天不會冷場的人。下班後可以一起繞遠路，把一天慢慢說完。')">我想找個人陪我去…</div>
-          <div class="prompt-chip" onclick="appendPrompt('我累的時候，最希望對方不用急著給建議，只要安靜陪我喝杯熱茶，聽我說說今天的小委屈。')">我累的時候，最希望對方…</div>
-          <div class="prompt-chip" onclick="appendPrompt('各自忙完以後，我想跟對方一起分享最近讀的書、路邊看見的貓，或者什麼都不做也很自在。')">各自忙完以後，我想跟對方一起…</div>
-        </div>
+        <div class="prompt-chips" id="wishPromptChips"></div>
 
         <div class="bottom-actions">
           <button class="btn-ghost" onclick="goToStep(2)">上一步</button>
@@ -992,7 +1080,7 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 4: 等待預定漂流牽線 ==================== -->
+      <!-- ==================== STEP 4 ==================== -->
       <section class="step-view" id="step4">
         <div class="bottle-stage">
           <div class="ocean-scene-box" style="height: 138px; margin-bottom: 12px;">
@@ -1036,7 +1124,7 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 5: 配對結果 ==================== -->
+      <!-- ==================== STEP 5 ==================== -->
       <section class="step-view" id="step5">
         <div class="match-ring-wrap">
           <div class="match-ring-title">你們的合拍程度</div>
@@ -1066,7 +1154,7 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 6: 慢筆友互相寫信 ==================== -->
+      <!-- ==================== STEP 6 ==================== -->
       <section class="step-view" id="step6">
         <h2 class="page-title" id="mailboxTitle">給「晚潮」的信箱</h2>
         <p class="page-desc">這裡沒有已讀不回的壓力，像寫一封真正的信，慢慢認識彼此。</p>
@@ -1086,7 +1174,120 @@
   </main>
 
   <script>
-    // 漂流瓶與海情境隨機圖庫（內建 SVG 海岸漂流瓶插畫 + 海洋攝影圖，確保離線或網路環境皆可穩定顯示）
+    // 100 條心願紙條資料庫（每類 20 條，共 100 條）
+    const WISH_BANK_100 = [
+      // 陪伴散步（1-20）
+      { cat: '陪伴散步', text: '想遇見一個願意陪我深夜散步、聊天不會冷場的人。下班後可以一起繞遠路，把一天慢慢說完。' },
+      { cat: '陪伴散步', text: '希望有個懂得慢走的人，在微涼的傍晚一起沿著河堤吹風，不趕時間也不看手機。' },
+      { cat: '陪伴散步', text: '想找一個下雨天也願意撐同一把傘、踩著水花走去買熱湯的旅伴，把平凡日常走成詩。' },
+      { cat: '陪伴散步', text: '期待遇見能在海邊坐著聽浪聲的人，不用說太多話，只要彼此在身邊就覺得很安定。' },
+      { cat: '陪伴散步', text: '想和某個人在週末清晨去公園走走，看看剛醒來的城市與露水，開啟溫柔的一天。' },
+      { cat: '陪伴散步', text: '希望有個人願意陪我在夜市或巷弄裡隨意晃晃，看到喜歡的小吃就一起分享。' },
+      { cat: '陪伴散步', text: '想遇見喜歡夜跑或晚風騎車的人，結束忙碌後一起在星空下舒展緊繃的肩膀。' },
+      { cat: '陪伴散步', text: '期待有個能陪我去山林步道呼吸芬多精的夥伴，累了就停下來喝口水、看一片雲。' },
+      { cat: '陪伴散步', text: '想找一個願意陪我走過熟悉老街、聽我分享童年回憶的人，讓過去與現在溫柔重疊。' },
+      { cat: '陪伴散步', text: '希望有個懂我喜歡看夕陽的人，在橘紅色的天空下並肩站著，把煩惱留在身後。' },
+      { cat: '陪伴散步', text: '想和某個人在月光下散步，聊著各自對未來的想像，卻不急著替彼此下定論。' },
+      { cat: '陪伴散步', text: '期待遇見願意陪我去書店逛到打烊、再一起走回車站的人，讓書香陪著回家。' },
+      { cat: '陪伴散步', text: '想找一個就算走錯路也能笑出來的人，把迷路當作一起探險的小插曲。' },
+      { cat: '陪伴散步', text: '希望有個人能在秋天一起踩過落葉，聽腳步聲沙沙作響，享受季節更迭的靜謐。' },
+      { cat: '陪伴散步', text: '想遇見喜歡在港口看船燈閃爍的人，一起聊著遠方與近處的心情。' },
+      { cat: '陪伴散步', text: '期待有個願意陪我飯後散步消食的人，把白天沒來得及說的細節慢慢補齊。' },
+      { cat: '陪伴散步', text: '想和某個人在微風吹拂的堤防坐著，分享彼此最近最喜歡的一首歌。' },
+      { cat: '陪伴散步', text: '希望有個人懂我偶爾想一個人走走，也懂我需要陪伴時伸出的那雙手。' },
+      { cat: '陪伴散步', text: '想遇見願意陪我去海邊撿貝殼、看潮汐漲退的人，找回久違的童心。' },
+      { cat: '陪伴散步', text: '期待在某個安靜的夜晚，有個人願意陪我走一段沒有終點的散步路。' },
+
+      // 傾聽療癒（21-40）
+      { cat: '傾聽療癒', text: '我累的時候，最希望對方不用急著給建議，只要安靜陪我喝杯熱茶，聽我說說今天的小委屈。' },
+      { cat: '傾聽療癒', text: '想遇見一個情緒穩定、懂得接住我脆弱時刻的人，讓我知道不必永遠假裝堅強。' },
+      { cat: '傾聽療癒', text: '希望有個人聽得懂我話裡的言外之意，在我說「沒事」的時候，溫柔地多問一句。' },
+      { cat: '傾聽療癒', text: '期待遇見善於傾聽的靈魂，讓我在低潮時能把心事攤開，不被批判也不被敷衍。' },
+      { cat: '傾聽療癒', text: '想找一個能在我焦慮時，用平靜語氣陪我慢慢呼吸的人，像一盞穩定的夜燈。' },
+      { cat: '傾聽療癒', text: '希望有個人懂我高敏感的心思，把細膩當成禮物而不是負擔，一起好好珍惜。' },
+      { cat: '傾聽療癒', text: '想遇見能在我難過時遞上一張紙巾、陪我坐一會兒的人，勝過千言萬語的安慰。' },
+      { cat: '傾聽療癒', text: '期待有個人願意聽我碎碎念工作上的小事，讓那些壓力在說出口後慢慢消散。' },
+      { cat: '傾聽療癒', text: '想找一個懂得尊重彼此情緒節奏的人，受傷時給空間，靠近時給溫暖。' },
+      { cat: '傾聽療癒', text: '希望有個人能成為我的情緒避風港，在風雨大的日子裡，一起把心放晴。' },
+      { cat: '傾聽療癒', text: '想遇見一個心腸柔軟的人，對待生命與身邊的人都帶著一份溫厚的善意。' },
+      { cat: '傾聽療癒', text: '期待有個人在我懷疑自己的時候，提醒我其實已經做得很好、很努力了。' },
+      { cat: '傾聽療癒', text: '想和某個人分享睡前的安靜時光，把一天的疲憊交給夜色與溫柔的問候。' },
+      { cat: '傾聽療癒', text: '希望有個人懂得在沉默中給予陪伴，讓我知道孤單是可以被溫柔理解的。' },
+      { cat: '傾聽療癒', text: '想遇見一個不急著評斷、願意花時間了解我真實想法的筆友或伴侶。' },
+      { cat: '傾聽療癒', text: '期待在疲憊的週三夜晚，收到一封充滿溫度與鼓勵的長信，重新充滿電。' },
+      { cat: '傾聽療癒', text: '想找一個能和我一起笑、也能陪我一起流淚的人，真實而不必戴面具。' },
+      { cat: '傾聽療癒', text: '希望有個人懂我需要獨處充電的時刻，不會因為我安靜就產生誤解。' },
+      { cat: '傾聽療癒', text: '想遇見一個充滿同理心的人，讓每一次對話都像是一場溫柔的身心SPA。' },
+      { cat: '傾聽療癒', text: '期待遇見能用一句簡單話語就撫平我眉頭的人，讓生活多一點鬆弛感。' },
+
+      // 日常興趣（41-60）
+      { cat: '日常興趣', text: '各自忙完以後，我想跟對方一起分享最近讀的書、路邊看見的貓，或者什麼都不做也很自在。' },
+      { cat: '日常興趣', text: '想遇見一個喜歡逛獨立咖啡館的人，點兩杯手沖、翻翻雜誌，聊著各自的生活觀察。' },
+      { cat: '日常興趣', text: '希望有個人願意一起去逛菜市場或花市，挑一把新鮮花草回家妝點房間。' },
+      { cat: '日常興趣', text: '期待找一個喜歡拍照片或記錄生活的人，一起捕捉光影變化與街角的小美好。' },
+      { cat: '日常興趣', text: '想和某個人在週末一起做頓簡單的晚餐，邊煮菜邊聊今天的趣事，平凡卻幸福。' },
+      { cat: '日常興趣', text: '希望遇見喜歡看電影或聽黑膠的人，看完後可以認真交流各自的感受與感動。' },
+      { cat: '日常興趣', text: '想找一個路邊看到可愛貓狗會停下來微笑的人，分享彼此對小動物的喜愛。' },
+      { cat: '日常興趣', text: '期待有個人願意一起去展覽或美術館，慢慢看畫、慢慢聊那些觸動心弦的細節。' },
+      { cat: '日常興趣', text: '想遇見喜歡旅行卻不趕行程的人，把時間留給當地的小店與意想不到的風景。' },
+      { cat: '日常興趣', text: '希望有個人能和我交換書單與歌單，透過彼此喜歡的創作看見對方的世界。' },
+      { cat: '日常興趣', text: '想找一個喜歡喝茶或品嚐甜點的人，在午後陽光裡享受片刻甜美時光。' },
+      { cat: '日常興趣', text: '期待遇見願意一起寫字、做手帳或手作的人，把生活過成有溫度的樣子。' },
+      { cat: '日常興趣', text: '想和某個人分享各自養的植物或小物，聊聊它們最近長出了什麼新葉子。' },
+      { cat: '日常興趣', text: '希望有個人懂生活儀式感，哪怕只是點一根香氛蠟燭，也能讓夜晚變得特別。' },
+      { cat: '日常興趣', text: '想遇見喜歡在雨天窩在家裡聽雨聲、看書的人，享受不被打擾的寧靜。' },
+      { cat: '日常興趣', text: '期待有個人願意一起去海邊看日出或日落，把美好的時刻收藏在心底。' },
+      { cat: '日常興趣', text: '想找一個對世界保持好奇心的人，一起探索新事物、發現生活中的小驚喜。' },
+      { cat: '日常興趣', text: '希望有個人能陪我去逛市集，挑選有故事的手作小物當作彼此的紀念。' },
+      { cat: '日常興趣', text: '想遇見喜歡分享美食的人，吃到好吃的東西第一個就想告訴對方。' },
+      { cat: '日常興趣', text: '期待在忙碌生活中，有個能一起把小日子過得有滋有味的生活知音。' },
+
+      // 深度成長（61-80）
+      { cat: '深度成長', text: '想遇見一個願意一起探討人生哲學與內在成長的人，彼此啟發、成為更好的自己。' },
+      { cat: '深度成長', text: '希望有個人能和我聊聊價值觀與夢想，不嘲笑天真，也願意務實地往前走。' },
+      { cat: '深度成長', text: '期待遇見對自我有覺察的人，我們能誠實面對情緒，在關係裡成熟地溝通。' },
+      { cat: '深度成長', text: '想找一個能當我人生鏡子與良師益友的人，在關鍵時刻給予真誠而清醒的提醒。' },
+      { cat: '深度成長', text: '希望有個人喜歡閱讀與思考，能與我展開不流於表面的深度長談。' },
+      { cat: '深度成長', text: '想遇見一個懂得感恩與自省的人，即使遇到挫折也能從中找到學習的養分。' },
+      { cat: '深度成長', text: '期待有個人能陪我一起跨越人生的低谷與轉折，彼此扶持卻保有獨立靈魂。' },
+      { cat: '深度成長', text: '想和某個人分享各自對命運與緣分的理解，在星辰與海潮之間找到共鳴。' },
+      { cat: '深度成長', text: '希望有個人尊重我的夢想與志向，也願意分享他心底最深處的渴望。' },
+      { cat: '深度成長', text: '想遇見一個願意倾聽不同觀點的人，在溫和的交流中拓寬彼此的視野。' },
+      { cat: '深度成長', text: '期待有個人能和我一起練習放下執念，學會用更溫柔的方式與自己和解。' },
+      { cat: '深度成長', text: '想找一個在人生路上彼此祝福、互相成就的人，讓同行成為一種力量。' },
+      { cat: '深度成長', text: '希望有個人懂得在關係中保持界線與尊重，讓愛與自由都能好好呼吸。' },
+      { cat: '深度成長', text: '想遇見一個對生活有熱情、對未來有盼望的人，帶給我向上的能量。' },
+      { cat: '深度成長', text: '期待有個人能一起回顧過去的經歷，從故事裡看見彼此的韌性與成長。' },
+      { cat: '深度成長', text: '想和某個人探討身心靈平衡與能量照顧，一起打造健康而自在的生活。' },
+      { cat: '深度成長', text: '希望有個人能在我迷惘時，陪我一起釐清方向，而不是替我做決定。' },
+      { cat: '深度成長', text: '想遇見一個願意用書信慢慢認識彼此的人，讓思考沉澱出更深的理解。' },
+      { cat: '深度成長', text: '期待遇見能與我一起在時間裡沉澱、越聊越懂彼此的靈魂知己。' },
+      { cat: '深度成長', text: '想找一個懂得珍惜當下的人，在每一次相遇與告別中都用心對待。' },
+
+      // 長久承諾（81-100）
+      { cat: '長久承諾', text: '想遇見一個願意慢慢認識、不急著給答案的人，讓緣分像茶一樣慢慢回甘。' },
+      { cat: '長久承諾', text: '希望有個人把認真與誠意放在關係裡，願意用時間證明彼此的用心。' },
+      { cat: '長久承諾', text: '期待遇見一個可靠而溫柔的伴侶，在平淡歲月裡依然願意牽著手走下去。' },
+      { cat: '長久承諾', text: '想找一個懂得經營細水長流感情的人，不追求短暫煙火，而是長久的星光。' },
+      { cat: '長久承諾', text: '希望有個人在未來某一天，回頭看時會覺得遇見彼此是一件很幸運的事。' },
+      { cat: '長久承諾', text: '想遇見一個願意把承諾看得很重的人，說到做到，讓人感到踏實安心。' },
+      { cat: '長久承諾', text: '期待有個人能陪我走過四季輪迴，無論晴天雨天都願意一起面對。' },
+      { cat: '長久承諾', text: '想和某個人從一封信開始慢慢了解，不靠衝動，而是建立在真實理解之上。' },
+      { cat: '長久承諾', text: '希望有個人懂得在忙碌中留白，把最溫柔的耐心留給彼此與生活。' },
+      { cat: '長久承諾', text: '想遇見一個珍惜緣分的人，願意在互動中付出真心，也懂得回應心意。' },
+      { cat: '長久承諾', text: '期待有個人能成為生命裡長久的陪伴，在歲月流轉中依然保有默契。' },
+      { cat: '長久承諾', text: '想找一個願意一起規劃未來小願望的人，從一趟旅行到一間溫暖的家。' },
+      { cat: '長久承諾', text: '希望有個人在遇到衝突時，願意好好說話、不冷戰，一起尋找解法。' },
+      { cat: '長久承諾', text: '想遇見一個懂我、也願意讓我懂他的人，在互相理解中建立深厚的信任。' },
+      { cat: '長久承諾', text: '期待有個人能陪我一起變老，在頭髮花白時依然能笑著聊起今天的相遇。' },
+      { cat: '長久承諾', text: '想和某個人在星辰信箱裡寫下第一封信，開啟一段不疾不徐的慢緣分。' },
+      { cat: '長久承諾', text: '希望有個人把陪伴當成一種選擇與珍惜，而不是理所當然的習慣。' },
+      { cat: '長久承諾', text: '想遇見一個心靈契合的人，即使隔著距離，也能感受到彼此的祝福。' },
+      { cat: '長久承諾', text: '期待有個人能在生命旅途中並肩同行，讓每一個平凡日子都閃閃發光。' },
+      { cat: '長久承諾', text: '願這只星辰漂流瓶，帶我遇見那個懂得慢下來、與我心意相通的人。' }
+    ];
+
+    // 漂流瓶與海情境隨機圖庫
     function makeBottleSeaSvg(title, topColor, midColor, sunColor) {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320">
@@ -1106,7 +1307,6 @@
           <path d="M0 198 Q200 182 400 200 T800 195 L800 320 L0 320 Z" fill="url(#sea)"/>
           <path d="M60 225 Q220 214 380 226 T740 220" stroke="#7fd8c8" stroke-width="2" fill="none" opacity="0.35"/>
           <path d="M120 262 Q310 250 500 264 T760 258" stroke="#f2d06b" stroke-width="1.8" fill="none" opacity="0.28"/>
-          <!-- 漂流玻璃瓶 -->
           <g transform="translate(385, 168) rotate(-14)">
             <rect x="-8" y="-34" width="16" height="14" rx="3" fill="#b78452"/>
             <path d="M-9 -20 L9 -20 L20 -4 L20 34 Q20 44 10 44 L-10 44 Q-20 44 -20 34 L-20 -4 Z" fill="rgba(186,238,228,0.35)" stroke="#d7f7f0" stroke-width="2"/>
@@ -1120,26 +1320,30 @@
     }
 
     const oceanScenes = [
-      {
-        caption: '🌊 漂流瓶與海・黃昏金沙潮汐',
-        url: makeBottleSeaSvg('漂流瓶與海・黃昏金沙潮汐', '#132a36', '#285258', '#f2d06b')
-      },
-      {
-        caption: '🌙 漂流瓶與海・夜航星光海面',
-        url: makeBottleSeaSvg('漂流瓶與海・夜航星光海面', '#09151e', '#143342', '#fff1b8')
-      },
-      {
-        caption: '🌅 漂流瓶與海・晨霧微光波浪',
-        url: makeBottleSeaSvg('漂流瓶與海・晨霧微光波浪', '#1b3538', '#336566', '#ffd27d')
-      },
-      {
-        caption: '🍃 漂流瓶與海・深海青藍絮語',
-        url: makeBottleSeaSvg('漂流瓶與海・深海青藍絮語', '#0c2026', '#1c474d', '#9be0c8')
-      }
+      { caption: '🌊 漂流瓶與海・黃昏金沙潮汐', url: makeBottleSeaSvg('漂流瓶與海・黃昏金沙潮汐', '#132a36', '#285258', '#f2d06b') },
+      { caption: '🌙 漂流瓶與海・夜航星光海面', url: makeBottleSeaSvg('漂流瓶與海・夜航星光海面', '#09151e', '#143342', '#fff1b8') },
+      { caption: '🌅 漂流瓶與海・晨霧微光波浪', url: makeBottleSeaSvg('漂流瓶與海・晨霧微光波浪', '#1b3538', '#336566', '#ffd27d') },
+      { caption: '🍃 漂流瓶與海・深海青藍絮語', url: makeBottleSeaSvg('漂流瓶與海・深海青藍絮語', '#0c2026', '#1c474d', '#9be0c8') }
     ];
 
     let autoSceneTimer = null;
     let currentSceneIndex = 0;
+
+    const state = {
+      destiny: '知己',
+      ownerName: '晚潮',
+      nickname: '聽風',
+      wish: '',
+      wishSource: '自由填寫',
+      activeWishCat: '全部',
+      lastRandomIdx: -1,
+      soundOn: false,
+      recipientContact: '',
+      contactType: 'random',
+      scheduleType: 'friday',
+      targetDriftDate: null,
+      countdownInterval: null
+    };
 
     function applyOceanScene(scene) {
       const img1 = document.getElementById('oceanSceneImg');
@@ -1185,20 +1389,6 @@
       }
     }
 
-    // 狀態管理（生辰資料不留存於頁面狀態與儲存區）
-    const state = {
-      destiny: '知己',
-      ownerName: '晚潮',
-      nickname: '聽風',
-      wish: '',
-      soundOn: false,
-      recipientContact: '',
-      contactType: 'random',
-      scheduleType: 'friday',
-      targetDriftDate: null,
-      countdownInterval: null
-    };
-
     // 保密控管：清除生辰欄位內容，確保不留存於頁面
     function purgeBirthDataFromDom() {
       const myDate = document.getElementById('myBirthDate');
@@ -1210,7 +1400,6 @@
     }
 
     function goToStep(stepNumber) {
-      // 離開第 2 步時立即清除生辰欄位，落實「保密控管原則，不會留存在頁面之中，敬請放心！」
       const currentActive = document.querySelector('.step-view.active');
       if (currentActive && currentActive.id === 'step2' && stepNumber !== 2) {
         purgeBirthDataFromDom();
@@ -1222,6 +1411,8 @@
 
       if (stepNumber === 2) {
         renderRandomOceanScene();
+      } else if (stepNumber === 3) {
+        renderWishChips();
       }
 
       const stepText = document.getElementById('stepText');
@@ -1234,7 +1425,7 @@
       }
     }
 
-    // 第 1 步：緣分選擇卡片互動
+    // 第 1 步互動
     document.querySelectorAll('.destiny-card').forEach(card => {
       card.addEventListener('click', () => {
         document.querySelectorAll('.destiny-card').forEach(c => {
@@ -1247,7 +1438,6 @@
       });
     });
 
-    // 第 1 步：辨識 Messenger 連結或電子信箱
     const recipientInput = document.getElementById('recipientContact');
     const contactTypeHint = document.getElementById('contactTypeHint');
 
@@ -1268,7 +1458,6 @@
       }
     });
 
-    // 第 1 步：預定漂流時間選項切換
     const driftScheduleSelect = document.getElementById('driftScheduleType');
     const customDriftGroup = document.getElementById('customDriftGroup');
     const customDriftInput = document.getElementById('customDriftTime');
@@ -1323,7 +1512,7 @@
       goToStep(2);
     }
 
-    // 第 2 步：根據時辰感應紫微主星提示（不保留生辰資料）
+    // 第 2 步紫微時辰提示
     const myBirthHourSelect = document.getElementById('myBirthHour');
     const ziweiPreview = document.getElementById('ziweiPreview');
     const ziweiTraits = [
@@ -1338,10 +1527,11 @@
       ziweiPreview.innerHTML = `✨ <strong>寶貝感應更新：</strong>${ziweiTraits[idx]}`;
     });
 
-    // 第 3 步：心願輸入與靈感紙條
+    // 第 3 步：100 條心願紙條、分類篩選、搜尋與隨機生成
     const wishInput = document.getElementById('wishInput');
     const charCount = document.getElementById('charCount');
     const btnSealWish = document.getElementById('btnSealWish');
+    const wishSourceTag = document.getElementById('wishSourceTag');
 
     function updateCharCount() {
       const len = wishInput.value.trim().length;
@@ -1349,14 +1539,82 @@
       btnSealWish.disabled = len < 20;
     }
 
-    wishInput.addEventListener('input', updateCharCount);
+    wishInput.addEventListener('input', () => {
+      state.wishSource = '自由填寫';
+      wishSourceTag.textContent = `來源：${state.wishSource}`;
+      updateCharCount();
+    });
 
-    function appendPrompt(text) {
+    function appendPrompt(text, label = '點選心願紙條') {
       wishInput.value = text;
+      state.wishSource = label;
+      wishSourceTag.textContent = `來源：${state.wishSource}`;
       updateCharCount();
       wishInput.focus();
     }
 
+    function generateRandomWish() {
+      const kw = document.getElementById('wishSearchInput').value.trim().toLowerCase();
+      const pool = WISH_BANK_100
+        .map((item, idx) => ({ ...item, index: idx + 1 }))
+        .filter(item => {
+          const matchCat = state.activeWishCat === '全部' || item.cat === state.activeWishCat;
+          const matchKw = !kw || item.text.toLowerCase().includes(kw) || item.cat.toLowerCase().includes(kw);
+          return matchCat && matchKw;
+        });
+
+      const candidates = pool.length > 0 ? pool : WISH_BANK_100.map((item, idx) => ({ ...item, index: idx + 1 }));
+      let picked = candidates[Math.floor(Math.random() * candidates.length)];
+      if (candidates.length > 1 && picked.index === state.lastRandomIdx) {
+        picked = candidates[(candidates.indexOf(picked) + 1) % candidates.length];
+      }
+      state.lastRandomIdx = picked.index;
+      appendPrompt(picked.text, `隨機生成 #${picked.index}（${picked.cat}）`);
+    }
+
+    function clearWishInput() {
+      wishInput.value = '';
+      state.wishSource = '自由填寫';
+      wishSourceTag.textContent = '來源：自由填寫';
+      updateCharCount();
+      wishInput.focus();
+    }
+
+    function filterWishCategory(cat, btnEl) {
+      state.activeWishCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderWishChips();
+    }
+
+    function renderWishChips() {
+      const container = document.getElementById('wishPromptChips');
+      const kw = (document.getElementById('wishSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = WISH_BANK_100
+        .map((item, idx) => ({ ...item, index: idx + 1 }))
+        .filter(item => {
+          const matchCat = state.activeWishCat === '全部' || item.cat === state.activeWishCat;
+          const matchKw = !kw || item.text.toLowerCase().includes(kw) || item.cat.toLowerCase().includes(kw);
+          return matchCat && matchKw;
+        });
+
+      document.getElementById('wishPoolCountText').textContent =
+        `挑張心願紙條（目前顯示 ${filtered.length} / 100 條，點選即可填入）`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="font-size:12px;color:var(--text-sub);padding:6px;">找不到符合的願望紙條，試試其他關鍵字或按「隨機生成一條願望」。</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const safeText = item.text.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+        const label = `紙條 #${item.index}（${item.cat}）`;
+        return `<button type="button" class="prompt-chip" onclick="appendPrompt('${safeText}', '${label}')">[#${item.index} ${item.cat}] ${item.text}</button>`;
+      }).join('');
+    }
+
+    // 第 4 步：預定漂流時間計算與倒數
     function computeTargetDriftDate() {
       const now = new Date();
       if (state.scheduleType === 'now') {
@@ -1485,7 +1743,6 @@
 
       document.getElementById('mailboxTitle').textContent = `給「${state.ownerName}」的信箱`;
 
-      // 初始化第 6 步信件串並帶入漂流瓶主人名稱
       const thread = document.getElementById('letterThread');
       thread.innerHTML = `
         <div class="letter-item">
@@ -1557,8 +1814,9 @@
       this.textContent = state.soundOn ? '🔊' : '🔇';
     });
 
-    // 初始載入情境圖
+    // 初始化
     applyOceanScene(oceanScenes[0]);
+    renderWishChips();
   </script>
 </body>
 </html>
