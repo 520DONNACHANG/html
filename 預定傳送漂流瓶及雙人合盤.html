@@ -20,7 +20,7 @@
       --text-main: #f3f1eb;
       --text-sub: #a3b3b0;
       --border-subtle: rgba(242, 208, 107, 0.22);
-      --transition: all 0.3s ease;
+      --transition: all 0.28s ease;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,13 +97,13 @@
       display: none;
       flex-direction: column;
       flex: 1;
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.3s ease;
     }
 
     .step-view.active { display: flex; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -164,9 +164,9 @@
     .label-with-action label { margin-bottom: 0; }
 
     .mini-rand-btn {
-      background: rgba(242, 208, 107, 0.14);
-      border: 1px solid rgba(242, 208, 107, 0.4);
-      color: var(--gold-text);
+      background: rgba(242, 208, 107, 0.16);
+      border: 1px solid rgba(242, 208, 107, 0.45);
+      color: var(--gold-primary);
       font-size: 11px;
       padding: 3px 9px;
       border-radius: 999px;
@@ -209,6 +209,13 @@
       padding: 8px 12px;
       border-radius: 10px;
       border-left: 3px solid var(--gold-primary);
+    }
+
+    .feedback-note {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--gold-text);
+      min-height: 16px;
     }
 
     .privacy-box {
@@ -326,7 +333,7 @@
 
     .btn-ghost {
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
       color: var(--text-sub);
       font-size: 12px;
       padding: 10px 11px;
@@ -336,15 +343,16 @@
       white-space: nowrap;
     }
 
-    .btn-ghost:hover { color: #fff; border-color: rgba(242, 208, 107, 0.5); }
+    .btn-ghost:hover { color: #fff; border-color: var(--gold-primary); }
 
+    /* Modal 跳出視窗樣式 */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 12, 11, 0.82);
+      background: rgba(5, 12, 11, 0.84);
       backdrop-filter: blur(6px);
-      z-index: 99;
+      z-index: 9999;
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -353,20 +361,41 @@
 
     .modal-overlay.show {
       display: flex;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     .modal-card {
+      position: relative;
       width: 100%;
       max-width: 440px;
       max-height: 88vh;
       overflow-y: auto;
       background: linear-gradient(180deg, #172b28 0%, #0e1c1a 100%);
-      border: 1px solid rgba(242, 208, 107, 0.35);
+      border: 1px solid rgba(242, 208, 107, 0.4);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
       text-align: center;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .modal-close-x:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
     }
 
     .score-badge {
@@ -452,9 +481,9 @@
 <body>
   <main class="app-shell">
     <header class="top-bar">
-      <button class="icon-btn" onclick="goToStep(1)">設定/起點</button>
+      <button type="button" class="icon-btn" onclick="goToStep(1)">設定/起點</button>
       <span class="step-indicator" id="stepLabel">第 1 步・雙方命盤與漂流瓶</span>
-      <button class="icon-btn" onclick="openNewTabForPartner()">開雙視窗測試</button>
+      <button type="button" class="icon-btn" onclick="openNewTabForPartner()">開雙視窗測試</button>
     </header>
 
     <div class="view-container">
@@ -552,6 +581,7 @@
             <button type="button" class="icon-btn" onclick="applyRandomRoomCode()">🎲 隨機</button>
             <button type="button" class="icon-btn" onclick="copyRoomCode()">📋 複製</button>
           </div>
+          <div class="feedback-note" id="randomFeedback"></div>
         </div>
 
         <div class="privacy-box">
@@ -559,7 +589,7 @@
         </div>
 
         <div class="bottom-actions">
-          <button class="btn-primary" onclick="enterMailbox()">放流漂流瓶與信箱 🍾✉️</button>
+          <button type="button" class="btn-primary" onclick="enterMailbox()">放流漂流瓶與信箱 🍾✉️</button>
         </div>
       </section>
 
@@ -586,9 +616,9 @@
         </div>
 
         <div class="bottom-actions">
-          <button class="btn-ghost" onclick="openCompatibilityModal()">看命盤契合</button>
-          <button class="btn-ghost" onclick="openPartnerSendModal()">寄信給對方</button>
-          <button class="btn-primary" onclick="sendLetter()">放流這只瓶子 🍾</button>
+          <button type="button" class="btn-ghost" onclick="openModal('compatModal')">看命盤契合</button>
+          <button type="button" class="btn-ghost" onclick="openModal('partnerSendModal')">寄信給對方</button>
+          <button type="button" class="btn-primary" onclick="sendLetter()">放流這只瓶子 🍾</button>
         </div>
       </section>
     </div>
@@ -596,7 +626,7 @@
     <!-- 設計師洽詢與署名 -->
     <footer class="designer-footer">
       <div>
-        <span class="inquiry-trigger" onclick="openDesignInquiryModal()">如果有興趣網頁設計請洽家設計師設計</span>
+        <span class="inquiry-trigger" onclick="openModal('designModal')">如果有興趣網頁設計請洽家設計師設計</span>
       </div>
       <div>網頁設計師 張秋霞 2026年12月15日設計</div>
     </footer>
@@ -605,6 +635,7 @@
   <!-- 紫微合盤說明、機率、命盤速配與男女雙方合盤說明 Modal -->
   <div class="modal-overlay" id="compatModal" onclick="closeModalOnBackdrop(event, 'compatModal')">
     <div class="modal-card">
+      <button type="button" class="modal-close-x" onclick="closeModal('compatModal')" aria-label="關閉視窗">✕</button>
       <div style="font-size: 12.5px; color: var(--gold-text);">寶貝星辰紫微合盤＆速配解析</div>
       <div class="score-badge" id="compatScore">94%</div>
       <div class="prob-pill" id="compatProbability">紫微合盤共鳴機率：88%（高契合星象）</div><br>
@@ -629,13 +660,14 @@
         ※ 命盤合盤屬於文化參考與溝通指南，僅以所選時辰與筆名生成，不留存個人敏感資料。
       </p>
 
-      <button class="btn-primary" style="width: 100%;" onclick="closeModal('compatModal')">回到漂流瓶繼續寫信</button>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="closeModal('compatModal')">回到漂流瓶繼續寫信</button>
     </div>
   </div>
 
   <!-- 寄給對方的寄信視窗（電子郵件或通訊方式 ＋ 漂流預定寄出時間） -->
   <div class="modal-overlay" id="partnerSendModal" onclick="closeModalOnBackdrop(event, 'partnerSendModal')">
     <div class="modal-card">
+      <button type="button" class="modal-close-x" onclick="closeModal('partnerSendModal')" aria-label="關閉視窗">✕</button>
       <div style="font-size: 12.5px; color: var(--gold-text); margin-bottom: 4px;">漂流瓶外部傳遞視窗</div>
       <h2 style="font-size: 20px; color: #fff; margin-bottom: 8px;">寄給「<span id="modalPartnerName">晚潮</span>」</h2>
       <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">
@@ -676,8 +708,8 @@
       </div>
 
       <div class="bottom-actions">
-        <button class="btn-ghost" onclick="closeModal('partnerSendModal')">取消</button>
-        <button class="btn-primary" onclick="dispatchPartnerLetter()">確認寄出漂流瓶 🕊️</button>
+        <button type="button" class="btn-ghost" onclick="closeModal('partnerSendModal')">取消</button>
+        <button type="button" class="btn-primary" onclick="dispatchPartnerLetter()">確認寄出漂流瓶 🕊️</button>
       </div>
     </div>
   </div>
@@ -685,6 +717,7 @@
   <!-- 網頁設計洽詢寄信 Modal（不顯示收件人電子郵件信箱） -->
   <div class="modal-overlay" id="designModal" onclick="closeModalOnBackdrop(event, 'designModal')">
     <div class="modal-card">
+      <button type="button" class="modal-close-x" onclick="closeModal('designModal')" aria-label="關閉視窗">✕</button>
       <div style="font-size: 12.5px; color: var(--gold-text); margin-bottom: 4px;">網頁設計需求洽詢</div>
       <h2 style="font-size: 20px; color: #fff; margin-bottom: 8px;">如果有興趣網頁設計請洽家設計師設計</h2>
       <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">
@@ -706,8 +739,8 @@
       </div>
 
       <div class="bottom-actions">
-        <button class="btn-ghost" onclick="closeModal('designModal')">取消</button>
-        <button class="btn-primary" onclick="submitDesignInquiry()">直接寄出需求 ✉️</button>
+        <button type="button" class="btn-ghost" onclick="closeModal('designModal')">取消</button>
+        <button type="button" class="btn-primary" onclick="submitDesignInquiry()">直接寄出需求 ✉️</button>
       </div>
     </div>
   </div>
@@ -743,6 +776,11 @@
       "戌時 下午   ７時 至下午   ９時": { short: "戌時", tag: "命宮天府・黃昏安穩", freq: "黃昏安穩・重情陪伴", pace: "適合在傍晚到晚間聊一天的收尾與安心時刻，建立穩定的陪伴感。" },
       "亥時 下午   ９時 至下午１１時": { short: "亥時", tag: "命宮廉貞・人定深情", freq: "人定深情・專注傾聽", pace: "適合夜深人靜時寫一封用心不沉重的信，慢慢走進彼此的內心世界。" }
     };
+
+    function setFeedback(msg) {
+      const el = document.getElementById("randomFeedback");
+      if (el) el.textContent = msg || "";
+    }
 
     function computePairCompatibility(myLabel, partnerLabel) {
       const keys = Object.keys(shichenMeta);
@@ -781,11 +819,13 @@
     function updateBothShichenPreview() {
       const mySelect = document.getElementById("myBirthHour");
       const partnerSelect = document.getElementById("partnerBirthHour");
+      if (!mySelect || !partnerSelect) return;
+
       const myOpt = mySelect.options[mySelect.selectedIndex];
       const partnerOpt = partnerSelect.options[partnerSelect.selectedIndex];
 
-      const myMeta = shichenMeta[mySelect.value];
-      const partnerMeta = shichenMeta[partnerSelect.value];
+      const myMeta = shichenMeta[mySelect.value] || shichenMeta["子時 下午１１時 至上午   １時"];
+      const partnerMeta = shichenMeta[partnerSelect.value] || shichenMeta["未時 下午   １時 至下午   ３時"];
       const randomBadge = sessionState.partnerIsRandom ? "［隨機命盤］" : "";
 
       document.getElementById("bothShichenTip").textContent =
@@ -795,20 +835,28 @@
     function onPartnerBirthHourChange() {
       sessionState.partnerIsRandom = false;
       updateBothShichenPreview();
+      setFeedback("已手動更新對方出生時辰。");
     }
 
     function randomizePartnerBirthHour() {
       const partnerSelect = document.getElementById("partnerBirthHour");
+      if (!partnerSelect) return;
       const count = partnerSelect.options.length;
-      const randomIndex = Math.floor(Math.random() * count);
-      partnerSelect.selectedIndex = randomIndex;
+      const currentIdx = partnerSelect.selectedIndex;
+      let nextIdx = Math.floor(Math.random() * count);
+      if (count > 1 && nextIdx === currentIdx) {
+        nextIdx = (currentIdx + 1) % count;
+      }
+      partnerSelect.selectedIndex = nextIdx;
       sessionState.partnerIsRandom = true;
       updateBothShichenPreview();
+      const chosenShort = shichenMeta[partnerSelect.value]?.short || "";
+      setFeedback(`🎲 已為對方隨機抽得命盤：${chosenShort}`);
     }
 
     function updateSchedulePreview() {
       const sel = document.getElementById("driftSchedule");
-      sessionState.driftSchedule = sel.value;
+      if (sel) sessionState.driftSchedule = sel.value;
     }
 
     function generateRandomRoomCode(length = 6) {
@@ -825,10 +873,13 @@
       if (!roomInput) return;
       const newCode = generateRandomRoomCode(6);
       roomInput.value = newCode;
+      setFeedback(`🎲 已產生新漂流瓶代碼：${newCode}`);
 
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", newCode);
-      window.history.replaceState({}, "", url.toString());
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", newCode);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
     }
 
     function copyRoomCode() {
@@ -839,15 +890,18 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(() => {
+          setFeedback(`📋 已複製漂流瓶代碼：${code}`);
           alert(`已複製隨機漂流瓶代碼：${code}`);
         }).catch(() => {
           roomInput.select();
           document.execCommand("copy");
+          setFeedback(`📋 已複製漂流瓶代碼：${code}`);
           alert(`已複製隨機漂流瓶代碼：${code}`);
         });
       } else {
         roomInput.select();
         document.execCommand("copy");
+        setFeedback(`📋 已複製漂流瓶代碼：${code}`);
         alert(`已複製隨機漂流瓶代碼：${code}`);
       }
     }
@@ -862,6 +916,12 @@
       const roomInput = document.getElementById("roomCode");
       if (roomInput) {
         roomInput.value = urlRoom ? urlRoom.toUpperCase() : generateRandomRoomCode(6);
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["compatModal", "partnerSendModal", "designModal"].forEach(id => closeModal(id));
       }
     });
 
@@ -945,7 +1005,7 @@
       renderLetters();
     }
 
-    function openCompatibilityModal() {
+    function prepareCompatibilityData() {
       const myMeta = shichenMeta[sessionState.myShichenLabel] || shichenMeta["子時 下午１１時 至上午   １時"];
       const partnerMeta = shichenMeta[sessionState.partnerShichenLabel] || shichenMeta["未時 下午   １時 至下午   ３時"];
       const pair = computePairCompatibility(sessionState.myShichenLabel, sessionState.partnerShichenLabel);
@@ -974,15 +1034,41 @@
         <p><strong>溝通盲點：</strong>當訊息往來較慢或語氣簡短時，容易產生主觀揣測；若一方偏重想法、另一方偏重感受，未說出口的期待可能造成落差。</p>
         <p><strong>互相滋養點：</strong>以「先聽懂、再回應」為原則，在日常小事中給予真誠肯定與留白空間，能讓彼此的書信成為長久而安心的陪伴。</p>
       `;
-
-      document.getElementById("compatModal").classList.add("show");
     }
 
-    function openPartnerSendModal() {
-      document.getElementById("modalPartnerName").textContent = sessionState.partnerPenName;
-      document.getElementById("modalScheduleSelect").value = document.getElementById("driftSchedule").value;
-      document.getElementById("modalPartnerMessage").value = document.getElementById("letterContent").value;
-      document.getElementById("partnerSendModal").classList.add("show");
+    function openModal(modalId) {
+      if (modalId === "compatModal") {
+        prepareCompatibilityData();
+      } else if (modalId === "partnerSendModal") {
+        document.getElementById("modalPartnerName").textContent = sessionState.partnerPenName;
+        const scheduleEl = document.getElementById("driftSchedule");
+        if (scheduleEl) {
+          document.getElementById("modalScheduleSelect").value = scheduleEl.value;
+        }
+        const letterEl = document.getElementById("letterContent");
+        if (letterEl && !document.getElementById("modalPartnerMessage").value.trim()) {
+          document.getElementById("modalPartnerMessage").value = letterEl.value;
+        }
+      }
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add("show");
+        modal.style.display = "flex";
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove("show");
+        modal.style.display = "none";
+      }
+    }
+
+    function closeModalOnBackdrop(e, modalId) {
+      if (e.target && e.target.id === modalId) {
+        closeModal(modalId);
+      }
     }
 
     function togglePartnerContactField() {
@@ -1033,20 +1119,6 @@
       }
 
       closeModal("partnerSendModal");
-    }
-
-    function openDesignInquiryModal() {
-      document.getElementById("designModal").classList.add("show");
-    }
-
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove("show");
-    }
-
-    function closeModalOnBackdrop(e, modalId) {
-      if (e.target.id === modalId) {
-        closeModal(modalId);
-      }
     }
 
     function submitDesignInquiry() {
