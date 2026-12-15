@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溫蒂的星辰信箱｜紫微許願慢交友</title>
+  <!-- 引入 Google Fonts：思源宋體與思源黑體，營造書信與文藝質感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0c1918;
+      --bg-card: #152624;
+      --bg-card-hover: #1c322f;
+      --gold-primary: #f2d06b;
+      --gold-glow: rgba(242, 208, 107, 0.25);
+      --gold-text: #e8c564;
+      --paper-bg: #f4ecda;
+      --paper-ink: #362e23;
+      --paper-muted: #7a6f5d;
+      --stamp-red: #9e3b33;
+      --text-main: #f3f1eb;
+      --text-sub: #a3b3b0;
+      --border-subtle: rgba(242, 208, 107, 0.2);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-deep);
+      background-image: 
+        radial-gradient(circle at 80% 15%, rgba(242, 208, 107, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(45, 90, 75, 0.2) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    /* 星空微粒背景裝飾 */
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 70% 20%, rgba(242,208,107,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(242,208,107,0.35), transparent);
+      z-index: 0;
+    }
+
+    /* 主容器：響應式卡片設計 */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      min-height: 680px;
+      background: linear-gradient(180deg, rgba(21, 38, 36, 0.92) 0%, rgba(12, 25, 24, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    /* 頂部導覽列 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px 12px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 16px;
+    }
+
+    .icon-btn:hover {
+      background: rgba(242, 208, 107, 0.15);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .step-indicator {
+      font-size: 13px;
+      color: var(--gold-text);
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* 內容視圖切換區 */
+    .view-container {
+      flex: 1;
+      padding: 12px 24px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    .step-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 標題與副標題 */
+    h1, h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    /* 第 1 步：緣分選項卡片 */
+    .destiny-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .destiny-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .destiny-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(242, 208, 107, 0.4);
+    }
+
+    .destiny-card.selected {
+      background: rgba(242, 208, 107, 0.12);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 20px rgba(242, 208, 107, 0.12);
+    }
+
+    /* 火漆印章模擬 */
+    .wax-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.4);
+      border: 2px dashed rgba(255,255,255,0.25);
+    }
+    .seal-purple { background: radial-gradient(circle at 30% 30%, #7d3b5c, #4a1e35); }
+    .seal-red { background: radial-gradient(circle at 30% 30%, #a8322d, #611714); }
+    .seal-blue { background: radial-gradient(circle at 30% 30%, #2d6673, #173a42); }
+    .seal-crimson { background: radial-gradient(circle at 30% 30%, #9e2a3b, #57121c); }
+    .seal-amber { background: radial-gradient(circle at 30% 30%, #9c5a25, #572e0d); }
+
+    .destiny-info {
+      flex: 1;
+    }
+
+    .destiny-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-text);
+      margin-bottom: 2px;
+    }
+
+    .destiny-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .destiny-card.selected .radio-circle {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: #1a1812;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* 第 2 步：紫微命盤輸入表單 */
+    .astro-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--gold-text);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-primary);
+      background: rgba(242, 208, 107, 0.06);
+    }
+
+    .form-control option {
+      background: #152624;
+      color: #fff;
+    }
+
+    .ziwei-preview-box {
+      margin-top: 8px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(242, 208, 107, 0.07);
+      border: 1px dashed rgba(242, 208, 107, 0.35);
+      font-size: 13px;
+      color: #e6dec8;
+    }
+
+    .privacy-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* 第 3 步：羊皮紙心願信紙 */
+    .paper-card {
+      background-color: var(--paper-bg);
+      background-image: radial-gradient(rgba(139, 115, 85, 0.08) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--paper-ink);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 3px solid #2b261d;
+      margin-bottom: 14px;
+    }
+
+    .wish-stamp {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: 1.8px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      transform: rotate(6deg);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 145px;
+      background: transparent;
+      border: none;
+      resize: none;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--paper-ink);
+      outline: none;
+      padding-right: 36px;
+    }
+
+    .wish-textarea::placeholder {
+      color: #9c8f7a;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 12px;
+      color: var(--paper-muted);
+      margin-top: 6px;
+    }
+
+    /* 靈感小紙條 */
+    .prompts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin: 10px 0;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-chip {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #2b261d;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .prompt-chip::before {
+      content: '★';
+      color: #e6a82e;
+      font-size: 10px;
+      margin-right: 4px;
+    }
+
+    .prompt-chip:hover {
+      transform: translateY(-2px);
+      background: #fff9eb;
+    }
+
+    /* 第 4 步：等待週五牽線 */
+    .bottle-stage {
+      text-align: center;
+      padding: 16px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bottle-orb {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 208, 107, 0.25) 0%, rgba(21, 38, 36, 0.4) 70%);
+      border: 1px solid rgba(242, 208, 107, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      margin-bottom: 20px;
+      animation: floatOrb 3.5s ease-in-out infinite;
+      box-shadow: 0 0 35px rgba(242, 208, 107, 0.2);
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .countdown-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin: 18px 0;
+      width: 100%;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      color: var(--gold-text);
+      margin-bottom: 6px;
+    }
+
+    .countdown-timer {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    /* 第 5 步：週五配對結果（高山流水） */
+    .match-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .match-ring-title {
+      font-size: 13px;
+      color: var(--gold-text);
+      margin-bottom: 10px;
+    }
+
+    .ring-container {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 132px;
+      height: 132px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 6;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--gold-primary);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 364;
+      stroke-dashoffset: 364;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 6px rgba(242, 208, 107, 0.5));
+    }
+
+    .ring-percent {
+      position: absolute;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .match-keyword {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 24px;
+      color: var(--gold-primary);
+      margin-top: 8px;
+      letter-spacing: 3px;
+    }
+
+    .match-reason-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--stamp-red);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .match-reason-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--paper-ink);
+    }
+
+    /* 第 6 步：互相寫信介面 */
+    .letter-thread {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+      max-height: 360px;
+      padding-right: 4px;
+    }
+
+    .letter-item {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-primary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .letter-item.mine {
+      background: #e9dec4;
+      border-left: none;
+      border-right: 4px solid var(--stamp-red);
+    }
+
+    .letter-meta {
+      font-size: 11.5px;
+      color: var(--paper-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 底部按鈕區 */
+    .bottom-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--gold-primary);
+      color: #1c1910;
+      border: none;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(242, 208, 107, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #fae08c;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      color: #fff;
+    }
+
+    .btn-simulate {
+      background: rgba(242, 208, 107, 0.12);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: var(--transition);
+    }
+
+    .btn-simulate:hover {
+      background: var(--gold-primary);
+      color: #1c1910;
+    }
+
+    /* 響應式微調 */
+    @media (max-width: 480px) {
+      body { padding: 0; }
+      .app-shell {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="app-shell">
+    <!-- 頂部導覽 -->
+    <header class="top-bar">
+      <button class="icon-btn" id="btnReset" title="重新許願">✕</button>
+      <span class="step-indicator" id="stepText">第 1 步，共 4 步</span>
+      <button class="icon-btn" id="btnSound" title="切換氛圍音效提示">🔇</button>
+    </header>
+
+    <div class="view-container">
+      <!-- ==================== STEP 1: 選擇緣分 ==================== -->
+      <section class="step-view active" id="step1">
+        <h1 class="page-title">想遇見哪一種緣分？</h1>
+        <p class="page-desc">不用寫自介，也不用左右滑。告訴溫蒂你此刻的心境就好。</p>
+
+        <div class="destiny-list" id="destinyList">
+          <div class="destiny-card selected" data-value="知己">
+            <div class="wax-seal seal-purple">🌙</div>
+            <div class="destiny-info">
+              <div class="destiny-title">知己</div>
+              <div class="destiny-sub">想說的話，有人聽，也聽得懂。</div>
+            </div>
+            <div class="radio-circle">✓</div>
+          </div>
+
+          <div class="destiny-card" data-value="貴人">
+            <div class="wax-seal seal-red">✦</div>
+            <div class="destiny-info">
+              <div class="destiny-title">貴人</div>
+              <div class="destiny-sub">卡住的時候，幫你推開一扇門。</div>
+            </div>
+            <div class="radio-circle"></div>
+          </div>
+
+          <div class="destiny-card" data-value="互補的人">
+            <div class="wax-seal seal-blue">🧭</div>
+            <div class="destiny-info">
+              <div class="destiny-title">互補的人</div>
+              <div class="destiny-sub">跟你不一樣，帶你看見另一面。</div>
+            </div>
+            <div class="radio-circle"></div>
+          </div>
+
+          <div class="destiny-card" data-value="姻緣">
+            <div class="wax-seal seal-crimson">🪷</div>
+            <div class="destiny-info">
+              <div class="destiny-title">姻緣</div>
+              <div class="destiny-sub">認真想遇見另一半，慢慢走下去。</div>
+            </div>
+            <div class="radio-circle"></div>
+          </div>
+
+          <div class="destiny-card" data-value="命中註定">
+            <div class="wax-seal seal-amber">🐾</div>
+            <div class="destiny-info">
+              <div class="destiny-title">命中註定</div>
+              <div class="destiny-sub">要等紅鸞、天喜替你們牽線才算數，可能要久一點。</div>
+            </div>
+            <div class="radio-circle"></div>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-primary" onclick="goToStep(2)">下一步</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2: 紫微命盤校準 ==================== -->
+      <section class="step-view" id="step2">
+        <h2 class="page-title">校準你的星辰命盤</h2>
+        <p class="page-desc">溫蒂會依據你的紫微命宮與福德宮特質，尋找靈魂頻率相近的人。</p>
+
+        <div class="astro-form">
+          <div class="form-group">
+            <label for="userNickname">你的筆名（對方只會看見這個名字）</label>
+            <input type="text" id="userNickname" class="form-control" placeholder="例如：聽雨、山風、暮光..." maxlength="10" value="聽風">
+          </div>
+
+          <div class="form-group">
+            <label for="birthDate">國曆出生年月日</label>
+            <input type="date" id="birthDate" class="form-control" value="1992-08-15">
+          </div>
+
+          <div class="form-group">
+            <label for="birthHour">出生時辰</label>
+            <select id="birthHour" class="form-control">
+              <option value="子時 (23:00-01:00)">子時 (23:00 - 01:00)</option>
+              <option value="丑時 (01:00-03:00)">丑時 (01:00 - 03:00)</option>
+              <option value="寅時 (03:00-05:00)">寅時 (03:00 - 05:00)</option>
+              <option value="卯時 (05:00-07:00)">卯時 (05:00 - 07:00)</option>
+              <option value="辰時 (07:00-09:00)">辰時 (07:00 - 09:00)</option>
+              <option value="巳時 (09:00-11:00)">巳時 (09:00 - 11:00)</option>
+              <option value="午時 (11:00-13:00)" selected>午時 (11:00 - 13:00)</option>
+              <option value="未時 (13:00-15:00)">未時 (13:00 - 15:00)</option>
+              <option value="申時 (15:00-17:00)">申時 (15:00 - 17:00)</option>
+              <option value="酉時 (17:00-19:00)">酉時 (17:00 - 19:00)</option>
+              <option value="戌時 (19:00-21:00)">戌時 (19:00 - 21:00)</option>
+              <option value="亥時 (21:00-23:00)">亥時 (21:00 - 23:00)</option>
+            </select>
+          </div>
+
+          <div class="ziwei-preview-box" id="ziweiPreview">
+            ✨ <strong>命盤感應中：</strong>命宮主星【天機星】，福德宮【太陰星】。心思細膩、善於傾聽，適合深度且不急躁的靈魂對話。
+          </div>
+
+          <div class="privacy-note">
+            🔒 你的生辰資料僅用於後台紫微合盤演算，絕不會公開在任何頁面。
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" onclick="goToStep(1)">上一步</button>
+          <button class="btn-primary" onclick="goToStep(3)">下一步</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3: 寫下心願 ==================== -->
+      <section class="step-view" id="step3">
+        <h2 class="page-title">把你的心願說給溫蒂聽</h2>
+        <p class="page-desc">至少寫 20 個字，慢慢說就好。這段只用來幫你找人，不會拿給對方看。</p>
+
+        <div class="paper-card">
+          <div class="wish-stamp">願</div>
+          <textarea id="wishInput" class="wish-textarea" placeholder="寫下你想遇見什麼樣的人，或想一起度過的日常風景..."></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 20 字以上</div>
+        </div>
+
+        <div class="prompts-header">
+          <span>挑張心願紙條，幫你起個頭</span>
+          <span style="color: var(--gold-text);">點擊填入</span>
+        </div>
+
+        <div class="prompt-chips">
+          <div class="prompt-chip" onclick="appendPrompt('想遇見一個願意陪我深夜散步、聊天不會冷場的人。下班後可以一起繞遠路，把一天慢慢說完。')">我想找個人陪我去…</div>
+          <div class="prompt-chip" onclick="appendPrompt('我累的時候，最希望對方不用急著給建議，只要安靜陪我喝杯熱茶，聽我說說今天的小委屈。')">我累的時候，最希望對方…</div>
+          <div class="prompt-chip" onclick="appendPrompt('各自忙完以後，我想跟對方一起分享最近讀的書、路邊看見的貓，或者什麼都不做也很自在。')">各自忙完以後，我想跟對方一起…</div>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" onclick="goToStep(2)">上一步</button>
+          <button class="btn-primary" id="btnSealWish" disabled onclick="sealWish()">封存心願瓶</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4: 等待週五牽線 ==================== -->
+      <section class="step-view" id="step4">
+        <div class="bottle-stage">
+          <div class="bottle-orb">🍾</div>
+          <h2 class="page-title">心願已收進星辰瓶</h2>
+          <p class="page-desc" style="max-width: 340px;">
+            溫蒂正在為你比對命宮與福德宮的共鳴。每週五晚上 21:00，月光最柔的時候為你牽線一次。
+          </p>
+
+          <div class="countdown-box">
+            <div class="countdown-label">距離本週五牽線時刻還有</div>
+            <div class="countdown-timer" id="fridayCountdown">02 天 14 時 28 分 45 秒</div>
+          </div>
+
+          <button class="btn-simulate" onclick="revealFridayMatch()">
+            ✨ 體驗預覽：模擬時間快轉至週五牽線
+          </button>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" style="width: 100%;" onclick="goToStep(3)">修改我的心願紙條</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 5: 週五配對結果 ==================== -->
+      <section class="step-view" id="step5">
+        <div class="match-ring-wrap">
+          <div class="match-ring-title">你們的合拍程度</div>
+          <div class="ring-container">
+            <svg class="ring-svg" viewBox="0 0 132 132">
+              <circle class="ring-bg" cx="66" cy="66" r="58"></circle>
+              <circle class="ring-progress" id="matchRing" cx="66" cy="66" r="58"></circle>
+            </svg>
+            <div class="ring-percent" id="matchPercentText">0%</div>
+          </div>
+          <div class="match-keyword">高山流水</div>
+        </div>
+
+        <div class="paper-card" style="margin-bottom: 14px;">
+          <div class="match-reason-title">★ 為什麼是這個瓶子</div>
+          <p class="match-reason-text" id="matchReasonDesc">
+            她跟溫蒂說，想遇見一個「能陪她把一天慢慢說完」的人。溫蒂讀了你的瓶子，第一個就想到你。你們的命宮都有著細膩的【天機星】特質，腦袋一樣停不下來，也一樣會在深夜把一件事想很多遍；她的福德宮又和你的很像。溫蒂想，她會懂你說的「慢下來」。
+          </p>
+        </div>
+
+        <p style="font-size: 12.5px; color: var(--text-sub); text-align: center; margin-bottom: 16px;">
+          你的瓶子，同一個晚上也到了「晚潮」那裡。你一回，對方就看得到。之後想寫就寫。
+        </p>
+
+        <div class="bottom-actions" style="flex-direction: column; gap: 8px;">
+          <button class="btn-primary" style="width: 100%;" onclick="goToStep(6)">✒️ 回信給晚潮</button>
+          <button class="btn-ghost" onclick="goToStep(4)">讓它漂走，等下週五</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 6: 慢筆友互相寫信 ==================== -->
+      <section class="step-view" id="step6">
+        <h2 class="page-title">給「晚潮」的信箱</h2>
+        <p class="page-desc">這裡沒有已讀不回的壓力，像寫一封真正的信，慢慢認識彼此。</p>
+
+        <div class="letter-thread" id="letterThread">
+          <div class="letter-item">
+            <div class="letter-meta">
+              <span>寄件人：晚潮（命宮天機・合拍度 94%）</span>
+              <span>週五 21:05</span>
+            </div>
+            <div>
+              你好呀，我是晚潮。剛剛收到溫蒂送來的瓶子，看到你也喜歡在忙完一天後慢慢散步、把日常瑣事說完，突然覺得好安心。今晚的新店溪風很涼，你今天過得好嗎？
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-card" style="padding: 14px; margin-bottom: 12px;">
+          <textarea id="replyInput" class="wish-textarea" style="min-height: 85px; padding-right: 0;" placeholder="寫下你的回信（不用急，想寫多少就寫多少）..."></textarea>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" onclick="goToStep(5)">看命盤契合</button>
+          <button class="btn-primary" onclick="sendLetter()">寄出這封信 🕊️</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // 狀態管理
+    const state = {
+      destiny: '知己',
+      nickname: '聽風',
+      wish: '',
+      soundOn: false
+    };
+
+    // 步驟切換控制
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`step${stepNumber}`);
+      if (target) target.classList.add('active');
+
+      const stepText = document.getElementById('stepText');
+      if (stepNumber <= 4) {
+        stepText.textContent = `第 ${stepNumber} 步，共 4 步`;
+      } else if (stepNumber === 5) {
+        stepText.textContent = `週五牽線・緣分已至`;
+      } else {
+        stepText.textContent = `慢筆友書信往來`;
+      }
+    }
+
+    // 第 1 步：緣分選擇卡片互動
+    document.querySelectorAll('.destiny-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.destiny-card').forEach(c => {
+          c.classList.remove('selected');
+          c.querySelector('.radio-circle').textContent = '';
+        });
+        card.classList.add('selected');
+        card.querySelector('.radio-circle').textContent = '✓';
+        state.destiny = card.dataset.value;
+      });
+    });
+
+    // 第 2 步：根據時辰動態更新紫微命盤感應提示
+    const birthHourSelect = document.getElementById('birthHour');
+    const ziweiPreview = document.getElementById('ziweiPreview');
+    const ziweiTraits = [
+      '命宮主星【天機星】，福德宮【太陰星】。心思細膩、善於傾聽，適合深度且不急躁的靈魂對話。',
+      '命宮主星【天同星】，福德宮【天梁星】。溫柔隨和、懂得照顧他人情緒，容易遇見懂得珍惜你的知音。',
+      '命宮主星【紫微天府】，福德宮【武曲星】。內心沉穩有主見，渴望能與你並肩看風景的成熟靈魂。',
+      '命宮主星【太陽巨門】，福德宮【天機星】。真誠溫暖、喜歡分享生活洞察，適合能聊到深夜的伴侶。'
+    ];
+
+    birthHourSelect.addEventListener('change', (e) => {
+      const idx = e.target.selectedIndex % ziweiTraits.length;
+      ziweiPreview.innerHTML = `✨ <strong>命盤感應更新：</strong>${ziweiTraits[idx]}`;
+    });
+
+    // 第 3 步：心願輸入字數驗證與小紙條帶入
+    const wishInput = document.getElementById('wishInput');
+    const charCount = document.getElementById('charCount');
+    const btnSealWish = document.getElementById('btnSealWish');
+
+    function updateCharCount() {
+      const len = wishInput.value.trim().length;
+      charCount.textContent = len;
+      btnSealWish.disabled = len < 20;
+    }
+
+    wishInput.addEventListener('input', updateCharCount);
+
+    function appendPrompt(text) {
+      wishInput.value = text;
+      updateCharCount();
+      wishInput.focus();
+    }
+
+    function sealWish() {
+      state.wish = wishInput.value.trim();
+      state.nickname = document.getElementById('userNickname').value.trim() || '聽風';
+      goToStep(4);
+    }
+
+    // 第 4 步：即時計算距離下一個週五 21:00 的倒數
+    function updateFridayCountdown() {
+      const now = new Date();
+      const target = new Date(now);
+      const day = now.getDay(); // 0=日, 5=五
+      let daysUntilFriday = (5 - day + 7) % 7;
+      target.setDate(now.getDate() + daysUntilFriday);
+      target.setHours(21, 0, 0, 0);
+
+      if (target <= now) {
+        target.setDate(target.getDate() + 7);
+      }
+
+      const diff = target - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('fridayCountdown').textContent =
+        `${pad(d)} 天 ${pad(h)} 時 ${pad(m)} 分 ${pad(s)} 秒`;
+    }
+    setInterval(updateFridayCountdown, 1000);
+    updateFridayCountdown();
+
+    // 第 5 步：週五牽線圓環動畫展示
+    function revealFridayMatch() {
+      goToStep(5);
+      const ring = document.getElementById('matchRing');
+      const percentText = document.getElementById('matchPercentText');
+      const targetPercent = 94;
+      const circumference = 364;
+
+      // 重置並觸發動畫
+      ring.style.strokeDashoffset = circumference;
+      setTimeout(() => {
+        const offset = circumference - (targetPercent / 100) * circumference;
+        ring.style.strokeDashoffset = offset;
+      }, 100);
+
+      let current = 0;
+      const timer = setInterval(() => {
+        current += 2;
+        if (current >= targetPercent) {
+          current = targetPercent;
+          clearInterval(timer);
+        }
+        percentText.textContent = `${current}%`;
+      }, 25);
+    }
+
+    // 第 6 步：寄出回信互動
+    function sendLetter() {
+      const replyInput = document.getElementById('replyInput');
+      const content = replyInput.value.trim();
+      if (!content) return;
+
+      const thread = document.getElementById('letterThread');
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const letterDiv = document.createElement('div');
+      letterDiv.className = 'letter-item mine';
+      letterDiv.innerHTML = `
+        <div class="letter-meta">
+          <span>寄件人：${state.nickname}（我）</span>
+          <span>剛剛 ${timeStr}</span>
+        </div>
+        <div>${content.replace(/\n/g, '<br>')}</div>
+      `;
+
+      thread.appendChild(letterDiv);
+      replyInput.value = '';
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    // 頂部功能按鈕
+    document.getElementById('btnReset').addEventListener('click', () => {
+      goToStep(1);
+    });
+
+    document.getElementById('btnSound').addEventListener('click', function() {
+      state.soundOn = !state.soundOn;
+      this.textContent = state.soundOn ? '🔊' : '🔇';
+    });
+  </script>
+</body>
+</html>
