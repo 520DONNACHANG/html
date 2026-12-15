@@ -44,7 +44,7 @@
       position: relative;
       width: 100%;
       max-width: 480px;
-      min-height: 720px;
+      min-height: 740px;
       background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.98) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 28px;
@@ -65,11 +65,12 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-main);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 12px;
       transition: var(--transition);
+      white-space: nowrap;
     }
 
     .icon-btn:hover {
@@ -85,7 +86,7 @@
 
     .view-container {
       flex: 1;
-      padding: 10px 22px 18px;
+      padding: 10px 22px 16px;
       display: flex;
       flex-direction: column;
     }
@@ -140,6 +141,12 @@
 
     .form-control:focus { border-color: var(--gold-primary); }
     .form-control option { background: #152624; color: #fff; }
+
+    .code-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
 
     .shichen-tip {
       margin-top: 6px;
@@ -263,7 +270,7 @@
 
     .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
 
-    /* 命盤速配與男女合盤 Modal */
+    /* Modal 彈窗樣式 */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -334,6 +341,20 @@
       font-size: 13.5px;
     }
 
+    .inquiry-trigger {
+      display: inline-block;
+      color: var(--gold-text);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+      margin-bottom: 6px;
+      transition: var(--transition);
+    }
+
+    .inquiry-trigger:hover {
+      color: #fff0b8;
+    }
+
     .designer-footer {
       text-align: center;
       font-size: 11.5px;
@@ -354,15 +375,15 @@
   <main class="app-shell">
     <header class="top-bar">
       <button class="icon-btn" onclick="goToStep(1)">設定/起點</button>
-      <span class="step-indicator" id="stepLabel">第 1 步・匿名筆名與房號</span>
+      <span class="step-indicator" id="stepLabel">第 1 步・匿名筆名與隨機房號</span>
       <button class="icon-btn" onclick="openNewTabForPartner()">開雙視窗測試</button>
     </header>
 
     <div class="view-container">
       <!-- STEP 1 -->
       <section class="step-view active" id="step1">
-        <h1 class="page-title">匿名筆名與信箱房號</h1>
-        <p class="page-desc">只用筆名與房號往來，時辰僅做命盤速配與合盤特質轉換，不在信箱公開或留存個資。</p>
+        <h1 class="page-title">寶貝的星辰信箱</h1>
+        <p class="page-desc">只用筆名與隨機代碼往來，時辰僅做命盤速配與合盤特質轉換，不在信箱公開或留存個資。</p>
 
         <div class="form-row-2">
           <div class="form-group">
@@ -395,8 +416,12 @@
         </div>
 
         <div class="form-group">
-          <label for="roomCode">信件串代碼（兩人輸入相同代碼就能互通書信）</label>
-          <input type="text" id="roomCode" class="form-control" value="ZIWEI-FRIDAY-01" maxlength="30">
+          <label for="roomCode">隨機信件串代碼（兩人使用相同代碼就能互通書信）</label>
+          <div class="code-row">
+            <input type="text" id="roomCode" class="form-control" value="STAR-7K3P9M" maxlength="30" style="flex: 1;">
+            <button type="button" class="icon-btn" onclick="applyRandomRoomCode()">🎲 隨機</button>
+            <button type="button" class="icon-btn" onclick="copyRoomCode()">📋 複製</button>
+          </div>
         </div>
 
         <div class="form-group">
@@ -421,7 +446,7 @@
         </div>
 
         <div class="privacy-box">
-          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話、信箱或精準生辰檔案；僅以時辰特質生成命盤速配與合盤說明。
+          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話或精準生辰檔案；僅以時辰特質生成命盤速配與合盤說明。
         </div>
 
         <div class="bottom-actions">
@@ -432,7 +457,7 @@
       <!-- STEP 2 -->
       <section class="step-view" id="step2">
         <h2 class="page-title">給「<span id="displayPartner">晚潮</span>」的星辰信箱</h2>
-        <div class="status-pill" id="roomStatusText">房號：ZIWEI-FRIDAY-01 ・ 身份：聽風</div>
+        <div class="status-pill" id="roomStatusText">房號：STAR-7K3P9M ・ 身份：聽風</div>
 
         <div class="letter-thread" id="letterThread"></div>
 
@@ -447,26 +472,27 @@
       </section>
     </div>
 
-    <!-- 設計師署名 -->
+    <!-- 設計師洽詢與署名 -->
     <footer class="designer-footer">
-      網頁設計師 張秋霞 2026年12月15日設計
+      <div>
+        <span class="inquiry-trigger" onclick="openDesignInquiryModal()">如果有興趣網頁設計請洽家設計師設計</span>
+      </div>
+      <div>網頁設計師 張秋霞 2026年12月15日設計</div>
     </footer>
   </main>
 
   <!-- 命盤速配與男女雙方合盤說明 Modal -->
-  <div class="modal-overlay" id="compatModal" onclick="closeCompatOnBackdrop(event)">
+  <div class="modal-overlay" id="compatModal" onclick="closeModalOnBackdrop(event, 'compatModal')">
     <div class="modal-card">
-      <div style="font-size: 12.5px; color: var(--gold-text);">星辰命盤速配＆合盤解析</div>
+      <div style="font-size: 12.5px; color: var(--gold-text);">寶貝星辰命盤速配＆合盤解析</div>
       <div class="score-badge" id="compatScore">94%</div>
-      <div class="keyword-tag" id="compatKeyword">高山流水</div>
+      <div class="keyword-tag" id="compatKeyword">夜半知音</div>
 
-      <!-- 1. 命盤速配 -->
       <div class="section-box">
         <div class="section-box-title">⚡ 命盤速配感應</div>
         <div id="speedMatchText"></div>
       </div>
 
-      <!-- 2. 男女雙方合盤說明 -->
       <div class="section-box">
         <div class="section-box-title">🌗 男女雙方合盤說明</div>
         <div id="coupleMatchText"></div>
@@ -476,17 +502,49 @@
         ※ 命盤速配與合盤解析為文化與溝通節奏參考，非絕對定論，歡迎在寫信中慢慢感受彼此。
       </p>
 
-      <button class="btn-primary" style="width: 100%;" onclick="closeCompatibilityModal()">回到信箱繼續寫信</button>
+      <button class="btn-primary" style="width: 100%;" onclick="closeModal('compatModal')">回到信箱繼續寫信</button>
+    </div>
+  </div>
+
+  <!-- 網頁設計洽詢寄信 Modal（不顯示收件人電子郵件信箱） -->
+  <div class="modal-overlay" id="designModal" onclick="closeModalOnBackdrop(event, 'designModal')">
+    <div class="modal-card">
+      <div style="font-size: 12.5px; color: var(--gold-text); margin-bottom: 4px;">網頁設計需求洽詢</div>
+      <h2 style="font-size: 20px; color: #fff; margin-bottom: 8px;">如果有興趣網頁設計請洽家設計師設計</h2>
+      <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">
+        留下你的聯絡稱呼與設計想法，送出後將直接寄送給設計師處理。
+      </p>
+
+      <div class="form-group" style="text-align: left;">
+        <label for="inquiryName">您的稱呼</label>
+        <input type="text" id="inquiryName" class="form-control" placeholder="請輸入您的稱呼或品牌名稱">
+      </div>
+
+      <div class="form-group" style="text-align: left;">
+        <label for="inquiryReplyContact">方便回覆的聯繫方式（例如 LINE ID 或電話）</label>
+        <input type="text" id="inquiryReplyContact" class="form-control" placeholder="請輸入方便聯繫您的方式">
+      </div>
+
+      <div class="paper-card" style="padding: 12px; margin-bottom: 14px;">
+        <textarea id="inquiryMessage" class="wish-textarea" style="min-height: 85px; font-size: 13.5px;" placeholder="請簡述您想製作的網頁類型、風格或需求..."></textarea>
+      </div>
+
+      <div class="bottom-actions">
+        <button class="btn-ghost" onclick="closeModal('designModal')">取消</button>
+        <button class="btn-primary" onclick="submitDesignInquiry()">直接寄出需求 ✉️</button>
+      </div>
     </div>
   </div>
 
   <script>
+    const DESIGNER_MAIL_TARGET = ["joyce0585", "gmail.com"].join("@");
+
     const sessionState = {
       myPenName: "聽風",
       partnerPenName: "晚潮",
       myGender: "女方視角",
       partnerGender: "男方視角",
-      roomCode: "ZIWEI-FRIDAY-01",
+      roomCode: "STAR-7K3P9M",
       shichenLabel: "子時：23:00 – 00:59（夜半 / 鼠）",
       astroTag: "命宮貪狼・夜半靈動",
       shichenTip: "夜半靈感敏銳、內心戲豐富，適合深夜慢聊與深層共鳴。"
@@ -497,12 +555,12 @@
         score: "94%",
         keyword: "夜半知音",
         speed: "速配指數高！你的時辰帶有【夜半靈動】節奏，與筆友書信往來時容易在深夜或安靜時刻產生深層共鳴。建議先從「最近讓你最有感觸的一句話」或「深夜想說的小心事」破題。",
-        couple: "在互動角色（" + "女方視角" + "／" + "男方視角" + "）的交流上，夜半能量容易帶來細膩與探索感。提醒雙方：一方心思較深時，另一方給出不急著评斷的傾聽；若一方節奏較快，則可用「慢寫信」彼此緩衝，讓情感在時間裡沉澱。"
+        couple: "在雙方角色的交流上，夜半能量容易帶來細膩與探索感。提醒彼此：一方心思較深時，另一方給出不急著評斷的傾聽；若一方節奏較快，則可用「慢寫信」彼此緩衝，讓情感在時間裡沉澱。"
       },
       "丑時：01:00 – 02:59（雞鳴 / 牛）": {
         score: "91%",
         keyword: "靜夜守望",
-        speed: "穩健慢熱型速配。你的【沉穩深思】特質不追求第一眼秒熱，而是越寫越懂彼此的底氣。適合用真實日常、生活習慣與价值观慢慢建立信任。",
+        speed: "穩健慢熱型速配。你的【沉穩深思】特質不追求第一眼秒熱，而是越寫越懂彼此的底氣。適合用真實日常、生活習慣與價值觀慢慢建立信任。",
         couple: "雙方在互動中重視安全感與承諾。建議多分享彼此的「真實生活節奏」與「最放鬆的時刻」，避免只聊表面客套；當一方需要獨處沉澱時，另一方給予尊重與空間，會讓關係更長久。"
       },
       "寅時：03:00 – 04:59（平旦 / 虎）": {
@@ -526,7 +584,7 @@
       "巳時：09:00 – 10:59（隅中 / 蛇）": {
         score: "89%",
         keyword: "靜水深流",
-        speed: "【柔韌專注】的特質讓你不隨意敷衍，一旦投入就會认真看待。適合聊深度話題、人生體悟或彼此在意的原則。",
+        speed: "【柔韌專注】的特質讓你不隨意敷衍，一旦投入就會認真看待。適合聊深度話題、人生體悟或彼此在意的原則。",
         couple: "雙方在關係中看重真誠與默契。建議初期多用開放式提問認識彼此的內在世界，減少猜測；當彼此建立信任後，會是相當契合的靈魂伴侶或知己。"
       },
       "午時：11:00 – 12:59（日中 / 馬）": {
@@ -567,6 +625,56 @@
       }
     };
 
+    function generateRandomRoomCode(length = 6) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < length; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `STAR-${code}`;
+    }
+
+    function applyRandomRoomCode() {
+      const roomInput = document.getElementById("roomCode");
+      if (!roomInput) return;
+      const newCode = generateRandomRoomCode(6);
+      roomInput.value = newCode;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", newCode);
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    function copyRoomCode() {
+      const roomInput = document.getElementById("roomCode");
+      if (!roomInput) return;
+      const code = roomInput.value.trim();
+      if (!code) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          alert(`已複製隨機信件串代碼：${code}`);
+        }).catch(() => {
+          roomInput.select();
+          document.execCommand("copy");
+          alert(`已複製隨機信件串代碼：${code}`);
+        });
+      } else {
+        roomInput.select();
+        document.execCommand("copy");
+        alert(`已複製隨機信件串代碼：${code}`);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get("room");
+      const roomInput = document.getElementById("roomCode");
+      if (roomInput) {
+        roomInput.value = urlRoom ? urlRoom.toUpperCase() : generateRandomRoomCode(6);
+      }
+    });
+
     function updateShichenTip() {
       const select = document.getElementById("birthHourSelect");
       const opt = select.options[select.selectedIndex];
@@ -576,7 +684,7 @@
 
     let channel = null;
     if ("BroadcastChannel" in window) {
-      channel = new BroadcastChannel("wendy_slow_mail_channel");
+      channel = new BroadcastChannel("baobei_slow_mail_channel");
       channel.onmessage = (event) => {
         if (event.data && event.data.type === "NEW_LETTER" && event.data.roomCode === sessionState.roomCode) {
           renderLetters();
@@ -591,7 +699,7 @@
     }
 
     function getStorageKey() {
-      return `wendy_letters_${sessionState.roomCode}`;
+      return `baobei_letters_${sessionState.roomCode}`;
     }
 
     function loadLetters() {
@@ -599,10 +707,10 @@
       if (!raw) {
         const initial = [{
           id: "welcome-1",
-          sender: "溫蒂星辰信差",
+          sender: "寶貝星辰信差",
           receiver: sessionState.roomCode,
           astroTag: "慢信引路人",
-          content: "這是一封慢節奏的信。寫下你今天想分享的一件小事，按下「寄出這封信」，對方在同一房號就能看見並回信給你。",
+          content: "這是一封慢節奏的信。寫下你今天想分享的一件小事，按下「寄出這封信」，對方在同一組隨機代碼就能看見並回信給你。",
           time: "星辰郵局"
         }];
         localStorage.setItem(getStorageKey(), JSON.stringify(initial));
@@ -623,7 +731,7 @@
       document.querySelectorAll(".step-view").forEach(el => el.classList.remove("active"));
       document.getElementById(`step${stepNum}`).classList.add("active");
       document.getElementById("stepLabel").textContent =
-        stepNum === 1 ? "第 1 步・匿名筆名與房號" : "第 2 步・慢筆友書信往來";
+        stepNum === 1 ? "第 1 步・匿名筆名與隨機房號" : "第 2 步・慢筆友書信往來";
     }
 
     function enterMailbox() {
@@ -634,7 +742,7 @@
       sessionState.partnerPenName = document.getElementById("partnerPenName").value.trim() || "晚潮";
       sessionState.myGender = document.getElementById("myGender").value;
       sessionState.partnerGender = document.getElementById("partnerGender").value;
-      sessionState.roomCode = (document.getElementById("roomCode").value.trim() || "ZIWEI-FRIDAY-01").toUpperCase();
+      sessionState.roomCode = (document.getElementById("roomCode").value.trim() || generateRandomRoomCode(6)).toUpperCase();
       sessionState.shichenLabel = select.value;
       sessionState.astroTag = opt.getAttribute("data-tag") || "命宮星曜特質";
       sessionState.shichenTip = opt.getAttribute("data-tip") || "";
@@ -665,14 +773,42 @@
       document.getElementById("compatModal").classList.add("show");
     }
 
-    function closeCompatibilityModal() {
-      document.getElementById("compatModal").classList.remove("show");
+    function openDesignInquiryModal() {
+      document.getElementById("designModal").classList.add("show");
     }
 
-    function closeCompatOnBackdrop(e) {
-      if (e.target.id === "compatModal") {
-        closeCompatibilityModal();
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("show");
+    }
+
+    function closeModalOnBackdrop(e, modalId) {
+      if (e.target.id === modalId) {
+        closeModal(modalId);
       }
+    }
+
+    function submitDesignInquiry() {
+      const nameVal = document.getElementById("inquiryName").value.trim() || "訪客";
+      const contactVal = document.getElementById("inquiryReplyContact").value.trim() || "未填寫";
+      const msgVal = document.getElementById("inquiryMessage").value.trim();
+
+      if (!msgVal) {
+        alert("請先填寫您的網頁設計需求內容。");
+        return;
+      }
+
+      const subject = encodeURIComponent(`【網頁設計洽詢】來自 ${nameVal}`);
+      const body = encodeURIComponent(
+        `您好，我有興趣洽詢網頁設計：\n\n` +
+        `稱呼：${nameVal}\n` +
+        `聯繫方式：${contactVal}\n` +
+        `設計需求：\n${msgVal}`
+      );
+
+      window.location.href = `mailto:${DESIGNER_MAIL_TARGET}?subject=${subject}&body=${body}`;
+      alert("已為您開啟寄信程式並準備寄送需求，感謝您的洽詢！");
+      document.getElementById("inquiryMessage").value = "";
+      closeModal("designModal");
     }
 
     function renderLetters() {
