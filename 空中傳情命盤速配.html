@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>寶貝的星辰信箱｜紫微許願慢交友（含命盤契合度）</title>
+  <title>寶貝的星辰信箱｜紫微許願慢交友</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
       position: relative;
       width: 100%;
       max-width: 480px;
-      min-height: 700px;
+      min-height: 720px;
       background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.98) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 28px;
@@ -85,7 +85,7 @@
 
     .view-container {
       flex: 1;
-      padding: 10px 22px 24px;
+      padding: 10px 22px 18px;
       display: flex;
       flex-direction: column;
     }
@@ -110,9 +110,15 @@
     }
 
     .page-title { font-size: 23px; color: #fff; margin-bottom: 6px; }
-    .page-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+    .page-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 16px; }
 
-    .form-group { margin-bottom: 14px; }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 13px; }
     .form-group label {
       display: block;
       font-size: 12.5px;
@@ -135,8 +141,18 @@
     .form-control:focus { border-color: var(--gold-primary); }
     .form-control option { background: #152624; color: #fff; }
 
+    .shichen-tip {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #e8d59e;
+      background: rgba(242, 208, 107, 0.08);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold-primary);
+    }
+
     .privacy-box {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: rgba(242, 208, 107, 0.07);
       border: 1px dashed rgba(242, 208, 107, 0.35);
@@ -149,7 +165,7 @@
       background-color: var(--paper-bg);
       color: var(--paper-ink);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       border: 2.5px solid #2b261d;
       margin-bottom: 12px;
       position: relative;
@@ -157,7 +173,7 @@
 
     .wish-textarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 85px;
       background: transparent;
       border: none;
       resize: none;
@@ -175,7 +191,7 @@
       flex-direction: column;
       gap: 12px;
       margin-bottom: 12px;
-      max-height: 330px;
+      max-height: 310px;
       padding-right: 4px;
     }
 
@@ -210,7 +226,7 @@
       border-radius: 999px;
       background: rgba(242, 208, 107, 0.14);
       color: var(--gold-text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .bottom-actions {
@@ -247,17 +263,18 @@
 
     .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
 
-    /* 命盤契合度 Modal 彈窗樣式 */
+    /* 命盤速配與男女合盤 Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 12, 11, 0.78);
+      background: rgba(5, 12, 11, 0.82);
       backdrop-filter: blur(6px);
       z-index: 99;
       justify-content: center;
       align-items: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .modal-overlay.show {
@@ -267,7 +284,9 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: linear-gradient(180deg, #172b28 0%, #0e1c1a 100%);
       border: 1px solid rgba(242, 208, 107, 0.35);
       border-radius: 24px;
@@ -278,16 +297,16 @@
 
     .score-badge {
       font-family: 'Noto Serif TC', serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       color: var(--gold-primary);
-      margin: 6px 0;
+      margin: 4px 0;
     }
 
     .keyword-tag {
       display: inline-block;
       font-family: 'Noto Serif TC', serif;
-      font-size: 16px;
+      font-size: 15px;
       color: #fff;
       background: rgba(242, 208, 107, 0.16);
       border: 1px solid rgba(242, 208, 107, 0.35);
@@ -296,21 +315,38 @@
       margin-bottom: 14px;
     }
 
-    .modal-analysis {
+    .section-box {
       background: var(--paper-bg);
       color: var(--paper-ink);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px 16px;
       text-align: left;
-      font-size: 13.5px;
-      line-height: 1.75;
-      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.72;
+      margin-bottom: 12px;
       border: 2px solid #2b261d;
+    }
+
+    .section-box-title {
+      font-weight: 700;
+      color: var(--stamp-red);
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .designer-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      padding: 8px 16px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      letter-spacing: 0.4px;
     }
 
     @media (max-width: 480px) {
       body { padding: 0; }
       .app-shell { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; }
+      .form-row-2 { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
@@ -326,16 +362,36 @@
       <!-- STEP 1 -->
       <section class="step-view active" id="step1">
         <h1 class="page-title">匿名筆名與信箱房號</h1>
-        <p class="page-desc">只用筆名與房號往來，生辰僅做命盤特質轉換，不在信箱公開或留存個資。</p>
+        <p class="page-desc">只用筆名與房號往來，時辰僅做命盤速配與合盤特質轉換，不在信箱公開或留存個資。</p>
 
-        <div class="form-group">
-          <label for="myPenName">我的筆名（對方只會看到這個名字）</label>
-          <input type="text" id="myPenName" class="form-control" value="聽風" maxlength="12">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="myPenName">我的筆名</label>
+            <input type="text" id="myPenName" class="form-control" value="聽風" maxlength="12">
+          </div>
+          <div class="form-group">
+            <label for="partnerPenName">筆友代號</label>
+            <input type="text" id="partnerPenName" class="form-control" value="晚潮" maxlength="12">
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="partnerPenName">想寄給誰／筆友代號</label>
-          <input type="text" id="partnerPenName" class="form-control" value="晚潮" maxlength="12">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="myGender">我的合盤角色</label>
+            <select id="myGender" class="form-control">
+              <option value="女方視角" selected>女方視角</option>
+              <option value="男方視角">男方視角</option>
+              <option value="中性／知己視角">中性／知己視角</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="partnerGender">對方合盤角色</label>
+            <select id="partnerGender" class="form-control">
+              <option value="男方視角" selected>男方視角</option>
+              <option value="女方視角">女方視角</option>
+              <option value="中性／知己視角">中性／知己視角</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
@@ -344,17 +400,28 @@
         </div>
 
         <div class="form-group">
-          <label for="birthHourSelect">出生時辰（僅用於產生命盤契合度，不寫入信件）</label>
-          <select id="birthHourSelect" class="form-control">
-            <option value="命宮天機・細膩善思">午時 (11:00-13:00)</option>
-            <option value="命宮天同・溫柔隨和">未時 (13:00-15:00)</option>
-            <option value="命宮太陰・靜謐共情">亥時 (21:00-23:00)</option>
-            <option value="命宮紫微・沉穩包容">子時 (23:00-01:00)</option>
+          <label for="birthHourSelect">出生時辰（僅用於產生命盤速配與合盤，不寫入信件）</label>
+          <select id="birthHourSelect" class="form-control" onchange="updateShichenTip()">
+            <option value="子時：23:00 – 00:59（夜半 / 鼠）" data-tag="命宮貪狼・夜半靈動" data-tip="夜半靈感敏銳、內心戲豐富，適合深夜慢聊與深層共鳴。">子時：23:00 – 00:59（夜半 / 鼠）</option>
+            <option value="丑時：01:00 – 02:59（雞鳴 / 牛）" data-tag="命宮巨門・沉穩深思" data-tip="思慮縝密、重承諾與實際陪伴，信任建立後非常可靠。">丑時：01:00 – 02:59（雞鳴 / 牛）</option>
+            <option value="寅時：03:00 – 04:59（平旦 / 虎）" data-tag="命宮紫微・開創暖陽" data-tip="擁有破曉般的行動力與主見，在關係中常扮演引路或守護者。">寅時：03:00 – 04:59（平旦 / 虎）</option>
+            <option value="卯時：05:00 – 06:59（日出 / 兔）" data-tag="命宮天機・晨曦慧心" data-tip="反應靈敏、觀察細微，喜歡清新有條理的日常對話與分享。">卯時：05:00 – 06:59（日出 / 兔）</option>
+            <option value="辰時：07:00 – 08:59（食時 / 龍）" data-tag="命宮太陽・朝陽照拂" data-tip="熱心真誠、充滿生命力，能為彼此的日常注入明亮與鼓舞。">辰時：07:00 – 08:59（食時 / 龍）</option>
+            <option value="巳時：09:00 – 10:59（隅中 / 蛇）" data-tag="命宮武曲・柔韌專注" data-tip="內在有韌性、重視價值與默契，不隨波逐流，喜歡真誠交流。">巳時：09:00 – 10:59（隅中 / 蛇）</option>
+            <option value="午時：11:00 – 12:59（日中 / 馬）" data-tag="命宮天同・午暖自在" data-tip="溫和隨性、懂得享受生活小確幸，能讓緊繃的心慢下來。">午時：11:00 – 12:59（日中 / 馬）</option>
+            <option value="未時：13:00 – 14:59（日昳 / 羊）" data-tag="命宮太陰・午後柔光" data-tip="情感細膩、體貼共情，擅長傾聽與照顧彼此的情緒細節。">未時：13:00 – 14:59（日昳 / 羊）</option>
+            <option value="申時：15:00 – 16:59（晡時 / 猴）" data-tag="命宮天梁・機智護持" data-tip="聰明通透、具保護與建議特質，在關鍵時刻能給出溫暖觀點。">申時：15:00 – 16:59（晡時 / 猴）</option>
+            <option value="酉時：17:00 – 18:59（日入 / 雞）" data-tag="命宮破軍・暮色蛻變" data-tip="敢於突破與重啟，真性情、不喜歡虛假客套，適合坦誠相待。">酉時：17:00 – 18:59（日入 / 雞）</option>
+            <option value="戌時：19:00 – 20:59（黃昏 / 狗）" data-tag="命宮天府・黃昏安穩" data-tip="包容踏實、重情義，像黃昏歸巢般給人安心與穩定的依靠。">戌時：19:00 – 20:59（黃昏 / 狗）</option>
+            <option value="亥時：21:00 – 22:59（人定 / 豬）" data-tag="命宮廉貞・人定深情" data-tip="重感情、專注投入，在安靜的夜晚最能展現真誠與細膩。">亥時：21:00 – 22:59（人定 / 豬）</option>
           </select>
+          <div class="shichen-tip" id="shichenTip">
+            ✨ 夜半靈感敏銳、內心戲豐富，適合深夜慢聊與深層共鳴。
+          </div>
         </div>
 
         <div class="privacy-box">
-          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話、信箱或精準生辰檔案；僅以命盤星曜特質生成契合度解析。
+          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話、信箱或精準生辰檔案；僅以時辰特質生成命盤速配與合盤說明。
         </div>
 
         <div class="bottom-actions">
@@ -379,16 +446,35 @@
         </div>
       </section>
     </div>
+
+    <!-- 設計師署名 -->
+    <footer class="designer-footer">
+      網頁設計師 張秋霞 2026年12月15日設計
+    </footer>
   </main>
 
-  <!-- 命盤契合度 Modal -->
+  <!-- 命盤速配與男女雙方合盤說明 Modal -->
   <div class="modal-overlay" id="compatModal" onclick="closeCompatOnBackdrop(event)">
     <div class="modal-card">
-      <div style="font-size: 12.5px; color: var(--gold-text);">星辰命盤契合解析</div>
+      <div style="font-size: 12.5px; color: var(--gold-text);">星辰命盤速配＆合盤解析</div>
       <div class="score-badge" id="compatScore">94%</div>
       <div class="keyword-tag" id="compatKeyword">高山流水</div>
 
-      <div class="modal-analysis" id="compatAnalysisText"></div>
+      <!-- 1. 命盤速配 -->
+      <div class="section-box">
+        <div class="section-box-title">⚡ 命盤速配感應</div>
+        <div id="speedMatchText"></div>
+      </div>
+
+      <!-- 2. 男女雙方合盤說明 -->
+      <div class="section-box">
+        <div class="section-box-title">🌗 男女雙方合盤說明</div>
+        <div id="coupleMatchText"></div>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 14px;">
+        ※ 命盤速配與合盤解析為文化與溝通節奏參考，非絕對定論，歡迎在寫信中慢慢感受彼此。
+      </p>
 
       <button class="btn-primary" style="width: 100%;" onclick="closeCompatibilityModal()">回到信箱繼續寫信</button>
     </div>
@@ -398,32 +484,95 @@
     const sessionState = {
       myPenName: "聽風",
       partnerPenName: "晚潮",
+      myGender: "女方視角",
+      partnerGender: "男方視角",
       roomCode: "ZIWEI-FRIDAY-01",
-      astroTag: "命宮天機・細膩善思"
+      shichenLabel: "子時：23:00 – 00:59（夜半 / 鼠）",
+      astroTag: "命宮貪狼・夜半靈動",
+      shichenTip: "夜半靈感敏銳、內心戲豐富，適合深夜慢聊與深層共鳴。"
     };
 
-    const compatProfiles = {
-      "命宮天機・細膩善思": {
+    const shichenProfiles = {
+      "子時：23:00 – 00:59（夜半 / 鼠）": {
+        score: "94%",
+        keyword: "夜半知音",
+        speed: "速配指數高！你的時辰帶有【夜半靈動】節奏，與筆友書信往來時容易在深夜或安靜時刻產生深層共鳴。建議先從「最近讓你最有感觸的一句話」或「深夜想說的小心事」破題。",
+        couple: "在互動角色（" + "女方視角" + "／" + "男方視角" + "）的交流上，夜半能量容易帶來細膩與探索感。提醒雙方：一方心思較深時，另一方給出不急著评斷的傾聽；若一方節奏較快，則可用「慢寫信」彼此緩衝，讓情感在時間裡沉澱。"
+      },
+      "丑時：01:00 – 02:59（雞鳴 / 牛）": {
+        score: "91%",
+        keyword: "靜夜守望",
+        speed: "穩健慢熱型速配。你的【沉穩深思】特質不追求第一眼秒熱，而是越寫越懂彼此的底氣。適合用真實日常、生活習慣與价值观慢慢建立信任。",
+        couple: "雙方在互動中重視安全感與承諾。建議多分享彼此的「真實生活節奏」與「最放鬆的時刻」，避免只聊表面客套；當一方需要獨處沉澱時，另一方給予尊重與空間，會讓關係更長久。"
+      },
+      "寅時：03:00 – 04:59（平旦 / 虎）": {
+        score: "90%",
+        keyword: "破曉同行",
+        speed: "帶有【開創暖陽】的推進力，寫信時容易帶來方向感與鼓勵。適合分享未來的願景、想嘗試的新事物，以及彼此正在努力的目標。",
+        couple: "男女雙方在交流時，若能把「主見與行動力」結合「溫柔傾聽」，會形成很好的互補。提醒避免過快下結論，先聽完對方的感受再給建議，互動會更有溫度。"
+      },
+      "卯時：05:00 – 06:59（日出 / 兔）": {
+        score: "93%",
+        keyword: "晨曦清風",
+        speed: "【晨曦慧心】讓你的文字清爽、有條理又充滿觀察力。很適合聊清晨的空氣、一杯咖啡或茶、路邊的小風景，能替信箱帶來輕盈的呼吸感。",
+        couple: "雙方在書信往來中容易建立細膩而舒服的默契。建議保持「不強求秒回、但願意用心寫」的節奏，讓彼此在日常小事中看見對方的善意與細心。"
+      },
+      "辰時：07:00 – 08:59（食時 / 龍）": {
+        score: "92%",
+        keyword: "朝陽共暖",
+        speed: "【朝陽照拂】帶來真誠與開朗的溫度，能照亮對方疲憊的一天。很適合互相打氣、分享生活中的美好片刻。",
+        couple: "互動中能量明亮、正向，容易互相帶動好心情。合盤小叮嚀：當一方展現熱情與主導時，也別忘了留空間讓對方慢慢表達內心脆弱，雙向流動會更平衡。"
+      },
+      "巳時：09:00 – 10:59（隅中 / 蛇）": {
+        score: "89%",
+        keyword: "靜水深流",
+        speed: "【柔韌專注】的特質讓你不隨意敷衍，一旦投入就會认真看待。適合聊深度話題、人生體悟或彼此在意的原則。",
+        couple: "雙方在關係中看重真誠與默契。建議初期多用開放式提問認識彼此的內在世界，減少猜測；當彼此建立信任後，會是相當契合的靈魂伴侶或知己。"
+      },
+      "午時：11:00 – 12:59（日中 / 馬）": {
         score: "94%",
         keyword: "高山流水",
-        detail: "你的星盤帶有【天機・細膩善思】的頻率，與「晚潮」在深夜傾訴與慢慢把話說完的節奏高度共鳴。你們不容易在表面寒暄打轉，反而能在安靜的文字裡聽見彼此沒說出口的念頭。"
+        speed: "【午暖自在】的節奏最懂「慢下來」。與筆友交流時，能把緊繃的日常放緩，聊出自然、不費力的熟悉感。",
+        couple: "雙方在相處上追求自在與不被束縛的陪伴。男女合盤中，若能兼顧「各自保有獨立空間」與「願意花時間把一天慢慢說完」，感情會像午后微風般舒服。"
       },
-      "命宮天同・溫柔隨和": {
-        score: "91%",
-        keyword: "月下清風",
-        detail: "你的【天同・溫柔隨和】特質，能為忙碌或緊繃的日常帶來一份鬆弛感。與「晚潮」書信往來時，適合用輕鬆、不帶壓力的生活片段開場，彼此會覺得很自在。"
-      },
-      "命宮太陰・靜謐共情": {
+      "未時：13:00 – 14:59（日昳 / 羊）": {
         score: "95%",
-        keyword: "星河映照",
-        detail: "【太陰・靜謐共情】讓你在感受他人情緒時格外敏銳，也懂得留出恰到好處的呼吸空間。這份內斂的默契，正是慢節奏筆友最難得的滋養。"
+        keyword: "午後柔光",
+        speed: "【午後柔光】代表高度共情與溫柔體貼，很容易接住對方的情緒。寫信時充滿療癒感，讓人覺得被理解。",
+        couple: "雙方的情感連結細膩而溫暖，特別適合慢節奏書信交流。提醒情緒敏感時，清楚說出自己的需要而不是默默承受，能讓彼此更懂怎麼照顧對方。"
       },
-      "命宮紫微・沉穩包容": {
-        score: "89%",
-        keyword: "松風相伴",
-        detail: "你的【紫微・沉穩包容】帶來穩定與安全感，當對方分享心事時，你能給出踏實的陪伴；若能多分享一點自己的脆弱與日常小小心願，交流會更立體。"
+      "申時：15:00 – 16:59（晡時 / 猴）": {
+        score: "90%",
+        keyword: "機智相契",
+        speed: "【機智護持】讓你的對話有靈氣、有智慧，也能在對方迷惘時給出貼心視角。適合聊書、聊觀點與生活智慧。",
+        couple: "互動中既有想法也有溫度，不容易無聊。合盤建議：在分享觀點時多一點「我感受到……」的溫柔語氣，少一點「你應該……」的理性分析，會更貼近彼此的心。"
+      },
+      "酉時：17:00 – 18:59（日入 / 雞）": {
+        score: "88%",
+        keyword: "暮色真誠",
+        speed: "【暮色蛻變】帶來坦率與不遮掩的真實感，喜歡直來直往、不拐彎抹角的真誠交流。",
+        couple: "雙方若都能以真實面貌相待，關係會非常坦蕩。提醒在表達直率意見時，保留一點柔和與耐心，讓彼此在轉換與成長的階段都能互相扶持。"
+      },
+      "戌時：19:00 – 20:59（黃昏 / 狗）": {
+        score: "93%",
+        keyword: "黃昏歸巢",
+        speed: "【黃昏安穩】充滿陪伴與守護的能量，像下班後回到安心的角落，讓人覺得踏實可靠。",
+        couple: "在男女或知己互動中，這份穩定感非常珍貴。建議在日常中多給予肯定與陪伴，讓彼此在忙碌世界裡都能擁有一個可以放心卸下防備的港灣。"
+      },
+      "亥時：21:00 – 22:59（人定 / 豬）": {
+        score: "95%",
+        keyword: "人定深情",
+        speed: "【人定深情】在夜晚最能展現溫柔與專注，非常契合每週五晚間慢寫信的儀式感。",
+        couple: "雙方的情感深度高，容易產生細水長流的依戀。合盤提醒：深情之餘也要記得維持健康的個人界線與生活重心，讓愛成為滋養而非壓力。"
       }
     };
+
+    function updateShichenTip() {
+      const select = document.getElementById("birthHourSelect");
+      const opt = select.options[select.selectedIndex];
+      const tip = opt.getAttribute("data-tip") || "";
+      document.getElementById("shichenTip").textContent = "✨ " + tip;
+    }
 
     let channel = null;
     if ("BroadcastChannel" in window) {
@@ -478,29 +627,41 @@
     }
 
     function enterMailbox() {
+      const select = document.getElementById("birthHourSelect");
+      const opt = select.options[select.selectedIndex];
+
       sessionState.myPenName = document.getElementById("myPenName").value.trim() || "聽風";
       sessionState.partnerPenName = document.getElementById("partnerPenName").value.trim() || "晚潮";
+      sessionState.myGender = document.getElementById("myGender").value;
+      sessionState.partnerGender = document.getElementById("partnerGender").value;
       sessionState.roomCode = (document.getElementById("roomCode").value.trim() || "ZIWEI-FRIDAY-01").toUpperCase();
-      sessionState.astroTag = document.getElementById("birthHourSelect").value;
+      sessionState.shichenLabel = select.value;
+      sessionState.astroTag = opt.getAttribute("data-tag") || "命宮星曜特質";
+      sessionState.shichenTip = opt.getAttribute("data-tip") || "";
 
       document.getElementById("displayPartner").textContent = sessionState.partnerPenName;
       document.getElementById("roomStatusText").textContent =
-        `房號：${sessionState.roomCode} ・ 寄件身份：${sessionState.myPenName}`;
+        `房號：${sessionState.roomCode} ・ 身份：${sessionState.myPenName}（${sessionState.shichenLabel.split("：")[0]}）`;
 
       goToStep(2);
       renderLetters();
     }
 
     function openCompatibilityModal() {
-      const profile = compatProfiles[sessionState.astroTag] || compatProfiles["命宮天機・細膩善思"];
+      const profile = shichenProfiles[sessionState.shichenLabel] || shichenProfiles["子時：23:00 – 00:59（夜半 / 鼠）"];
       document.getElementById("compatScore").textContent = profile.score;
       document.getElementById("compatKeyword").textContent = profile.keyword;
-      document.getElementById("compatAnalysisText").innerHTML = `
-        <div style="font-weight:700; color:var(--stamp-red); margin-bottom:6px;">
-          ★ 「${escapeHtml(sessionState.myPenName)}」與「${escapeHtml(sessionState.partnerPenName)}」的契合感應
-        </div>
-        <p>${escapeHtml(profile.detail)}</p>
+
+      document.getElementById("speedMatchText").innerHTML = `
+        <div style="margin-bottom:6px;"><strong>所選時辰：</strong>${escapeHtml(sessionState.shichenLabel)}（${escapeHtml(sessionState.astroTag)}）</div>
+        <p>${escapeHtml(profile.speed)}</p>
       `;
+
+      document.getElementById("coupleMatchText").innerHTML = `
+        <div style="margin-bottom:6px;"><strong>合盤視角：</strong>${escapeHtml(sessionState.myPenName)}（${escapeHtml(sessionState.myGender)}） × ${escapeHtml(sessionState.partnerPenName)}（${escapeHtml(sessionState.partnerGender)}）</div>
+        <p>${escapeHtml(profile.couple)}</p>
+      `;
+
       document.getElementById("compatModal").classList.add("show");
     }
 
