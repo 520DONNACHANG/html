@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溫蒂的星辰信箱｜紫微許願慢交友（含命盤契合度）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0c1918;
+      --bg-card: #152624;
+      --gold-primary: #f2d06b;
+      --gold-text: #e8c564;
+      --paper-bg: #f4ecda;
+      --paper-ink: #362e23;
+      --paper-muted: #7a6f5d;
+      --stamp-red: #9e3b33;
+      --text-main: #f3f1eb;
+      --text-sub: #a3b3b0;
+      --border-subtle: rgba(242, 208, 107, 0.22);
+      --transition: all 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(242, 208, 107, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(45, 90, 75, 0.22) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 700px;
+      background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .step-indicator {
+      font-size: 13px;
+      color: var(--gold-text);
+      font-weight: 500;
+    }
+
+    .view-container {
+      flex: 1;
+      padding: 10px 22px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step-view.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+    }
+
+    .page-title { font-size: 23px; color: #fff; margin-bottom: 6px; }
+    .page-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold-text);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--gold-primary); }
+    .form-control option { background: #152624; color: #fff; }
+
+    .privacy-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(242, 208, 107, 0.07);
+      border: 1px dashed rgba(242, 208, 107, 0.35);
+      font-size: 12px;
+      color: #e6dec8;
+      margin-bottom: 14px;
+    }
+
+    .paper-card {
+      background-color: var(--paper-bg);
+      color: var(--paper-ink);
+      border-radius: 12px;
+      padding: 16px;
+      border: 2.5px solid #2b261d;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 90px;
+      background: transparent;
+      border: none;
+      resize: none;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--paper-ink);
+      outline: none;
+    }
+
+    .letter-thread {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+      max-height: 330px;
+      padding-right: 4px;
+    }
+
+    .letter-item {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      padding: 14px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-primary);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .letter-item.mine {
+      background: #e8dcc0;
+      border-left: none;
+      border-right: 4px solid var(--stamp-red);
+    }
+
+    .letter-meta {
+      font-size: 11px;
+      color: var(--paper-muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(242, 208, 107, 0.14);
+      color: var(--gold-text);
+      margin-bottom: 12px;
+    }
+
+    .bottom-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--gold-primary);
+      color: #1c1910;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { background: #fae08c; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-sub);
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
+
+    /* 命盤契合度 Modal 彈窗樣式 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 11, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 99;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #172b28 0%, #0e1c1a 100%);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .score-badge {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin: 6px 0;
+    }
+
+    .keyword-tag {
+      display: inline-block;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(242, 208, 107, 0.16);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-analysis {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      border: 2px solid #2b261d;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0; }
+      .app-shell { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <button class="icon-btn" onclick="goToStep(1)">設定/起點</button>
+      <span class="step-indicator" id="stepLabel">第 1 步・匿名筆名與房號</span>
+      <button class="icon-btn" onclick="openNewTabForPartner()">開雙視窗測試</button>
+    </header>
+
+    <div class="view-container">
+      <!-- STEP 1 -->
+      <section class="step-view active" id="step1">
+        <h1 class="page-title">匿名筆名與信箱房號</h1>
+        <p class="page-desc">只用筆名與房號往來，生辰僅做命盤特質轉換，不在信箱公開或留存個資。</p>
+
+        <div class="form-group">
+          <label for="myPenName">我的筆名（對方只會看到這個名字）</label>
+          <input type="text" id="myPenName" class="form-control" value="聽風" maxlength="12">
+        </div>
+
+        <div class="form-group">
+          <label for="partnerPenName">想寄給誰／筆友代號</label>
+          <input type="text" id="partnerPenName" class="form-control" value="晚潮" maxlength="12">
+        </div>
+
+        <div class="form-group">
+          <label for="roomCode">信件串代碼（兩人輸入相同代碼就能互通書信）</label>
+          <input type="text" id="roomCode" class="form-control" value="ZIWEI-FRIDAY-01" maxlength="30">
+        </div>
+
+        <div class="form-group">
+          <label for="birthHourSelect">出生時辰（僅用於產生命盤契合度，不寫入信件）</label>
+          <select id="birthHourSelect" class="form-control">
+            <option value="命宮天機・細膩善思">午時 (11:00-13:00)</option>
+            <option value="命宮天同・溫柔隨和">未時 (13:00-15:00)</option>
+            <option value="命宮太陰・靜謐共情">亥時 (21:00-23:00)</option>
+            <option value="命宮紫微・沉穩包容">子時 (23:00-01:00)</option>
+          </select>
+        </div>
+
+        <div class="privacy-box">
+          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話、信箱或精準生辰檔案；僅以命盤星曜特質生成契合度解析。
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-primary" onclick="enterMailbox()">進入慢筆友信箱 ✉️</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-view" id="step2">
+        <h2 class="page-title">給「<span id="displayPartner">晚潮</span>」的星辰信箱</h2>
+        <div class="status-pill" id="roomStatusText">房號：ZIWEI-FRIDAY-01 ・ 身份：聽風</div>
+
+        <div class="letter-thread" id="letterThread"></div>
+
+        <div class="paper-card">
+          <textarea id="letterContent" class="wish-textarea" placeholder="寫一封信給對方吧，不用急著秒回，慢慢說..."></textarea>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" onclick="openCompatibilityModal()">看命盤契合</button>
+          <button class="btn-primary" onclick="sendLetter()">寄出這封信 🕊️</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 命盤契合度 Modal -->
+  <div class="modal-overlay" id="compatModal" onclick="closeCompatOnBackdrop(event)">
+    <div class="modal-card">
+      <div style="font-size: 12.5px; color: var(--gold-text);">星辰命盤契合解析</div>
+      <div class="score-badge" id="compatScore">94%</div>
+      <div class="keyword-tag" id="compatKeyword">高山流水</div>
+
+      <div class="modal-analysis" id="compatAnalysisText"></div>
+
+      <button class="btn-primary" style="width: 100%;" onclick="closeCompatibilityModal()">回到信箱繼續寫信</button>
+    </div>
+  </div>
+
+  <script>
+    const sessionState = {
+      myPenName: "聽風",
+      partnerPenName: "晚潮",
+      roomCode: "ZIWEI-FRIDAY-01",
+      astroTag: "命宮天機・細膩善思"
+    };
+
+    const compatProfiles = {
+      "命宮天機・細膩善思": {
+        score: "94%",
+        keyword: "高山流水",
+        detail: "你的星盤帶有【天機・細膩善思】的頻率，與「晚潮」在深夜傾訴與慢慢把話說完的節奏高度共鳴。你們不容易在表面寒暄打轉，反而能在安靜的文字裡聽見彼此沒說出口的念頭。"
+      },
+      "命宮天同・溫柔隨和": {
+        score: "91%",
+        keyword: "月下清風",
+        detail: "你的【天同・溫柔隨和】特質，能為忙碌或緊繃的日常帶來一份鬆弛感。與「晚潮」書信往來時，適合用輕鬆、不帶壓力的生活片段開場，彼此會覺得很自在。"
+      },
+      "命宮太陰・靜謐共情": {
+        score: "95%",
+        keyword: "星河映照",
+        detail: "【太陰・靜謐共情】讓你在感受他人情緒時格外敏銳，也懂得留出恰到好處的呼吸空間。這份內斂的默契，正是慢節奏筆友最難得的滋養。"
+      },
+      "命宮紫微・沉穩包容": {
+        score: "89%",
+        keyword: "松風相伴",
+        detail: "你的【紫微・沉穩包容】帶來穩定與安全感，當對方分享心事時，你能給出踏實的陪伴；若能多分享一點自己的脆弱與日常小小心願，交流會更立體。"
+      }
+    };
+
+    let channel = null;
+    if ("BroadcastChannel" in window) {
+      channel = new BroadcastChannel("wendy_slow_mail_channel");
+      channel.onmessage = (event) => {
+        if (event.data && event.data.type === "NEW_LETTER" && event.data.roomCode === sessionState.roomCode) {
+          renderLetters();
+        }
+      };
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML.replace(/\n/g, "<br>");
+    }
+
+    function getStorageKey() {
+      return `wendy_letters_${sessionState.roomCode}`;
+    }
+
+    function loadLetters() {
+      const raw = localStorage.getItem(getStorageKey());
+      if (!raw) {
+        const initial = [{
+          id: "welcome-1",
+          sender: "溫蒂星辰信差",
+          receiver: sessionState.roomCode,
+          astroTag: "慢信引路人",
+          content: "這是一封慢節奏的信。寫下你今天想分享的一件小事，按下「寄出這封信」，對方在同一房號就能看見並回信給你。",
+          time: "星辰郵局"
+        }];
+        localStorage.setItem(getStorageKey(), JSON.stringify(initial));
+        return initial;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLetters(list) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(list));
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll(".step-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`step${stepNum}`).classList.add("active");
+      document.getElementById("stepLabel").textContent =
+        stepNum === 1 ? "第 1 步・匿名筆名與房號" : "第 2 步・慢筆友書信往來";
+    }
+
+    function enterMailbox() {
+      sessionState.myPenName = document.getElementById("myPenName").value.trim() || "聽風";
+      sessionState.partnerPenName = document.getElementById("partnerPenName").value.trim() || "晚潮";
+      sessionState.roomCode = (document.getElementById("roomCode").value.trim() || "ZIWEI-FRIDAY-01").toUpperCase();
+      sessionState.astroTag = document.getElementById("birthHourSelect").value;
+
+      document.getElementById("displayPartner").textContent = sessionState.partnerPenName;
+      document.getElementById("roomStatusText").textContent =
+        `房號：${sessionState.roomCode} ・ 寄件身份：${sessionState.myPenName}`;
+
+      goToStep(2);
+      renderLetters();
+    }
+
+    function openCompatibilityModal() {
+      const profile = compatProfiles[sessionState.astroTag] || compatProfiles["命宮天機・細膩善思"];
+      document.getElementById("compatScore").textContent = profile.score;
+      document.getElementById("compatKeyword").textContent = profile.keyword;
+      document.getElementById("compatAnalysisText").innerHTML = `
+        <div style="font-weight:700; color:var(--stamp-red); margin-bottom:6px;">
+          ★ 「${escapeHtml(sessionState.myPenName)}」與「${escapeHtml(sessionState.partnerPenName)}」的契合感應
+        </div>
+        <p>${escapeHtml(profile.detail)}</p>
+      `;
+      document.getElementById("compatModal").classList.add("show");
+    }
+
+    function closeCompatibilityModal() {
+      document.getElementById("compatModal").classList.remove("show");
+    }
+
+    function closeCompatOnBackdrop(e) {
+      if (e.target.id === "compatModal") {
+        closeCompatibilityModal();
+      }
+    }
+
+    function renderLetters() {
+      const thread = document.getElementById("letterThread");
+      const letters = loadLetters();
+      thread.innerHTML = "";
+
+      letters.forEach(item => {
+        const isMine = item.sender === sessionState.myPenName;
+        const div = document.createElement("div");
+        div.className = `letter-item ${isMine ? "mine" : ""}`;
+        div.innerHTML = `
+          <div class="letter-meta">
+            <span>寄件人：${escapeHtml(item.sender)}（${escapeHtml(item.astroTag)}）</span>
+            <span>${escapeHtml(item.time)}</span>
+          </div>
+          <div>${escapeHtml(item.content)}</div>
+        `;
+        thread.appendChild(div);
+      });
+
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function sendLetter() {
+      const textarea = document.getElementById("letterContent");
+      const text = textarea.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const letters = loadLetters();
+      letters.push({
+        id: String(Date.now()),
+        sender: sessionState.myPenName,
+        receiver: sessionState.partnerPenName,
+        astroTag: sessionState.astroTag,
+        content: text,
+        time: timeStr
+      });
+
+      saveLetters(letters);
+      textarea.value = "";
+      renderLetters();
+
+      if (channel) {
+        channel.postMessage({ type: "NEW_LETTER", roomCode: sessionState.roomCode });
+      }
+    }
+
+    function openNewTabForPartner() {
+      window.open(window.location.href, "_blank");
+    }
+  </script>
+</body>
+</html>
