@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>寶貝的星辰信箱｜紫微許願慢交友</title>
-  <!-- 引入 Google Fonts：思源宋體與思源黑體，營造書信與文藝質感 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
@@ -47,7 +46,6 @@
       line-height: 1.6;
     }
 
-    /* 星空微粒背景裝飾 */
     .stars {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -60,14 +58,13 @@
       z-index: 0;
     }
 
-    /* 主容器：響應式卡片設計 */
     .app-shell {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 480px;
-      min-height: 680px;
-      background: linear-gradient(180deg, rgba(21, 38, 36, 0.92) 0%, rgba(12, 25, 24, 0.98) 100%);
+      min-height: 700px;
+      background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.99) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -77,12 +74,11 @@
       backdrop-filter: blur(12px);
     }
 
-    /* 頂部導覽列 */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 24px 12px;
+      padding: 18px 24px 10px;
     }
 
     .icon-btn {
@@ -113,10 +109,9 @@
       font-weight: 500;
     }
 
-    /* 內容視圖切換區 */
     .view-container {
       flex: 1;
-      padding: 12px 24px 28px;
+      padding: 10px 24px 26px;
       display: flex;
       flex-direction: column;
     }
@@ -137,7 +132,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 標題與副標題 */
     h1, h2 {
       font-family: 'Noto Serif TC', serif;
       font-weight: 700;
@@ -145,36 +139,96 @@
     }
 
     .page-title {
-      font-size: 24px;
+      font-size: 23px;
       color: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .page-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-sub);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* 漂流瓶與海情境隨機圖區塊 */
+    .ocean-scene-box {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 208, 107, 0.3);
+      margin-bottom: 16px;
+      background: #0b1d1c;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .ocean-scene-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.4s ease, transform 4s ease;
+    }
+
+    .ocean-scene-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(8, 18, 17, 0.88) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+
+    .ocean-caption {
+      font-size: 11.5px;
+      color: #f3f1eb;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .scene-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .scene-btn {
+      background: rgba(12, 25, 24, 0.78);
+      border: 1px solid rgba(242, 208, 107, 0.45);
+      color: var(--gold-text);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+
+    .scene-btn:hover, .scene-btn.active-mode {
+      background: var(--gold-primary);
+      color: #18150e;
     }
 
     /* 第 1 步：緣分選項卡片 */
     .destiny-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
 
     .destiny-card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 15px;
+      gap: 12px;
+      padding: 10px 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      border-radius: 14px;
       cursor: pointer;
       transition: var(--transition);
-      position: relative;
     }
 
     .destiny-card:hover {
@@ -185,18 +239,17 @@
     .destiny-card.selected {
       background: rgba(242, 208, 107, 0.12);
       border-color: var(--gold-primary);
-      box-shadow: 0 0 20px rgba(242, 208, 107, 0.12);
+      box-shadow: 0 0 18px rgba(242, 208, 107, 0.12);
     }
 
-    /* 火漆印章模擬 */
     .wax-seal {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 16px;
       flex-shrink: 0;
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.4);
       border: 2px dashed rgba(255,255,255,0.25);
@@ -207,25 +260,22 @@
     .seal-crimson { background: radial-gradient(circle at 30% 30%, #9e2a3b, #57121c); }
     .seal-amber { background: radial-gradient(circle at 30% 30%, #9c5a25, #572e0d); }
 
-    .destiny-info {
-      flex: 1;
-    }
+    .destiny-info { flex: 1; }
 
     .destiny-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--gold-text);
-      margin-bottom: 1px;
     }
 
     .destiny-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
     }
 
     .radio-circle {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       display: flex;
@@ -242,20 +292,20 @@
       font-weight: bold;
     }
 
-    /* 新增：第一頁收件人與預定漂流時間設定框 */
+    /* 第一頁：漂流瓶主人、Messenger/Email 與預定漂流時間設定框 */
     .dispatch-panel {
       background: rgba(242, 208, 107, 0.06);
       border: 1px solid rgba(242, 208, 107, 0.25);
       border-radius: 16px;
-      padding: 15px 16px;
-      margin-bottom: 20px;
+      padding: 14px 15px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .dispatch-header {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--gold-primary);
       display: flex;
@@ -263,28 +313,47 @@
       gap: 6px;
     }
 
-    /* 表單共用樣式 */
     .astro-form {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 13px;
     }
 
     .form-group label {
-      display: block;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 12.5px;
       color: var(--gold-text);
       margin-bottom: 5px;
     }
 
+    /* 保密控管原則小字加註 */
+    .privacy-inline-note {
+      font-size: 11px;
+      font-weight: 400;
+      color: #9be0c8;
+      background: rgba(107, 212, 177, 0.1);
+      border: 1px solid rgba(107, 212, 177, 0.28);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .birth-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+    }
+
     .form-control {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
+      border-radius: 11px;
       color: #fff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: inherit;
       outline: none;
       transition: var(--transition);
@@ -300,7 +369,6 @@
       color: #fff;
     }
 
-    /* 讓日期時間選擇器的圖示在深色背景下清晰可見 */
     input[type="datetime-local"]::-webkit-calendar-picker-indicator,
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(5deg);
@@ -308,28 +376,27 @@
     }
 
     .input-hint {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-sub);
       margin-top: 4px;
     }
 
     .ziwei-preview-box {
-      margin-top: 8px;
-      padding: 16px;
+      margin-top: 4px;
+      padding: 13px 14px;
       border-radius: 14px;
       background: rgba(242, 208, 107, 0.07);
       border: 1px dashed rgba(242, 208, 107, 0.35);
-      font-size: 13px;
+      font-size: 12.5px;
       color: #e6dec8;
     }
 
     .privacy-note {
-      font-size: 12px;
-      color: var(--text-sub);
+      font-size: 11.5px;
+      color: #9be0c8;
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
     }
 
     /* 第 3 步：羊皮紙心願信紙 */
@@ -339,17 +406,17 @@
       background-size: 16px 16px;
       color: var(--paper-ink);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       position: relative;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       border: 3px solid #2b261d;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .wish-stamp {
       position: absolute;
-      top: 14px;
-      right: 16px;
+      top: 12px;
+      right: 14px;
       border: 1.8px solid var(--stamp-red);
       color: var(--stamp-red);
       font-family: 'Noto Serif TC', serif;
@@ -364,16 +431,16 @@
 
     .wish-textarea {
       width: 100%;
-      min-height: 145px;
+      min-height: 135px;
       background: transparent;
       border: none;
       resize: none;
       font-family: 'Noto Serif TC', serif;
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.8;
       color: var(--paper-ink);
       outline: none;
-      padding-right: 36px;
+      padding-right: 34px;
     }
 
     .wish-textarea::placeholder {
@@ -387,33 +454,31 @@
       margin-top: 6px;
     }
 
-    /* 靈感小紙條 */
     .prompts-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-sub);
-      margin: 10px 0;
+      margin: 8px 0;
     }
 
     .prompt-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 7px;
+      margin-bottom: 16px;
     }
 
     .prompt-chip {
       background: var(--paper-bg);
       color: var(--paper-ink);
-      font-size: 12.5px;
-      padding: 8px 12px;
+      font-size: 12px;
+      padding: 7px 11px;
       border-radius: 6px;
       border: 1.5px solid #2b261d;
       cursor: pointer;
       transition: var(--transition);
-      position: relative;
       box-shadow: 0 4px 10px rgba(0,0,0,0.25);
     }
 
@@ -432,32 +497,12 @@
     /* 第 4 步：等待預定漂流牽線 */
     .bottle-stage {
       text-align: center;
-      padding: 12px 0;
+      padding: 6px 0 10px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-    }
-
-    .bottle-orb {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 208, 107, 0.25) 0%, rgba(21, 38, 36, 0.4) 70%);
-      border: 1px solid rgba(242, 208, 107, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-      margin-bottom: 16px;
-      animation: floatOrb 3.5s ease-in-out infinite;
-      box-shadow: 0 0 35px rgba(242, 208, 107, 0.2);
-    }
-
-    @keyframes floatOrb {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
     }
 
     .recipient-badge {
@@ -467,10 +512,10 @@
       background: rgba(242, 208, 107, 0.14);
       border: 1px solid rgba(242, 208, 107, 0.35);
       color: var(--gold-primary);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 12.5px;
-      margin-bottom: 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
       max-width: 100%;
       word-break: break-all;
     }
@@ -479,26 +524,26 @@
       background: rgba(0, 0, 0, 0.32);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 15px 20px;
-      margin: 12px 0;
+      padding: 13px 18px;
+      margin: 10px 0;
       width: 100%;
     }
 
     .countdown-label {
       font-size: 12px;
       color: var(--gold-text);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .countdown-target-time {
       font-size: 11.5px;
       color: var(--text-sub);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .countdown-timer {
       font-family: 'Noto Serif TC', serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: 1.5px;
       color: #fff;
@@ -509,27 +554,27 @@
       flex-direction: column;
       gap: 8px;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    /* 第 5 步：配對結果（高山流水） */
+    /* 第 5 步：配對結果 */
     .match-ring-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .match-ring-title {
       font-size: 13px;
       color: var(--gold-text);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .ring-container {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 122px;
+      height: 122px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -537,8 +582,8 @@
 
     .ring-svg {
       transform: rotate(-90deg);
-      width: 132px;
-      height: 132px;
+      width: 122px;
+      height: 122px;
     }
 
     .ring-bg {
@@ -561,32 +606,29 @@
     .ring-percent {
       position: absolute;
       font-family: 'Noto Serif TC', serif;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       color: #fff;
     }
 
     .match-keyword {
       font-family: 'Noto Serif TC', serif;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--gold-primary);
-      margin-top: 8px;
+      margin-top: 6px;
       letter-spacing: 3px;
     }
 
     .match-reason-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--stamp-red);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .match-reason-text {
-      font-size: 14px;
-      line-height: 1.75;
+      font-size: 13.5px;
+      line-height: 1.7;
       color: var(--paper-ink);
     }
 
@@ -596,19 +638,19 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 14px;
-      max-height: 360px;
+      gap: 12px;
+      margin-bottom: 12px;
+      max-height: 340px;
       padding-right: 4px;
     }
 
     .letter-item {
       background: var(--paper-bg);
       color: var(--paper-ink);
-      padding: 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       border-left: 4px solid var(--gold-primary);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.7;
     }
 
@@ -619,14 +661,13 @@
     }
 
     .letter-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--paper-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
     }
 
-    /* 底部按鈕區 */
     .bottom-actions {
       margin-top: auto;
       display: flex;
@@ -639,9 +680,9 @@
       background: var(--gold-primary);
       color: #1c1910;
       border: none;
-      padding: 15px 24px;
+      padding: 14px 22px;
       border-radius: 999px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
       transition: var(--transition);
@@ -667,23 +708,21 @@
       background: transparent;
       border: none;
       color: var(--text-sub);
-      font-size: 14px;
-      padding: 12px 16px;
+      font-size: 13.5px;
+      padding: 10px 14px;
       cursor: pointer;
       transition: var(--transition);
     }
 
-    .btn-ghost:hover {
-      color: #fff;
-    }
+    .btn-ghost:hover { color: #fff; }
 
     .btn-simulate {
       background: rgba(242, 208, 107, 0.12);
       border: 1px solid var(--gold-primary);
       color: var(--gold-primary);
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       transition: var(--transition);
       width: 100%;
@@ -698,9 +737,9 @@
       background: rgba(74, 158, 132, 0.22);
       border: 1px solid #6bd4b1;
       color: #a8f0d8;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       transition: var(--transition);
@@ -712,7 +751,6 @@
       color: #0c1918;
     }
 
-    /* 響應式微調 */
     @media (max-width: 480px) {
       body { padding: 0; }
       .app-shell {
@@ -721,6 +759,9 @@
         border-radius: 0;
         border: none;
       }
+      .birth-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -728,18 +769,17 @@
   <div class="stars"></div>
 
   <main class="app-shell">
-    <!-- 頂部導覽 -->
     <header class="top-bar">
-      <button class="icon-btn" id="btnReset" title="重新許願">✕</button>
+      <button class="icon-btn" id="btnReset" title="重新許願並清除暫存">✕</button>
       <span class="step-indicator" id="stepText">第 1 步，共 4 步</span>
       <button class="icon-btn" id="btnSound" title="切換氛圍音效提示">🔇</button>
     </header>
 
     <div class="view-container">
-      <!-- ==================== STEP 1: 選擇緣分、收件聯絡與預定漂流時間 ==================== -->
+      <!-- ==================== STEP 1: 選擇緣分、漂流瓶主人、聯絡方式與漂流時間 ==================== -->
       <section class="step-view active" id="step1">
         <h1 class="page-title">想遇見哪一種緣分？</h1>
-        <p class="page-desc">不用寫自介，也不用左右滑。告訴寶貝你此刻的心境，並設定漂流時間。</p>
+        <p class="page-desc">不用寫自介，也不用左右滑。告訴寶貝你此刻的心境，並設定漂流瓶。</p>
 
         <div class="destiny-list" id="destinyList">
           <div class="destiny-card selected" data-value="知己">
@@ -788,16 +828,27 @@
           </div>
         </div>
 
-        <!-- 新增：收件人連結/信箱與預定漂流時間選項 -->
         <div class="dispatch-panel">
-          <div class="dispatch-header">📮 指定投遞對象與預定漂流時間</div>
-          
+          <div class="dispatch-header">🍾 漂流瓶主人、投遞對象與預定漂流時間</div>
+
           <div class="form-group">
-            <label for="recipientContact">對方的 Messenger 連結或電子信箱（選填，留空則由星海隨機牽線）</label>
-            <input 
-              type="text" 
-              id="recipientContact" 
-              class="form-control" 
+            <label for="bottleOwnerName">漂流瓶主人的名字</label>
+            <input
+              type="text"
+              id="bottleOwnerName"
+              class="form-control"
+              placeholder="例如：晚潮、星海旅人、海風..."
+              maxlength="16"
+              value="晚潮"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="recipientContact">對方的 Messenger 連結或電子信箱（選填）</label>
+            <input
+              type="text"
+              id="recipientContact"
+              class="form-control"
               placeholder="貼上 https://m.me/帳號 或 name@example.com"
             >
             <div class="input-hint" id="contactTypeHint">💡 可直接貼上 FB Messenger 對話網址或 Email</div>
@@ -824,10 +875,22 @@
         </div>
       </section>
 
-      <!-- ==================== STEP 2: 紫微命盤校準 ==================== -->
+      <!-- ==================== STEP 2: 雙方紫微生辰與情境隨機圖 ==================== -->
       <section class="step-view" id="step2">
-        <h2 class="page-title">校準你的星辰命盤</h2>
-        <p class="page-desc">寶貝會依據你的紫微命宮與福德宮特質，尋找靈魂頻率相近的人。</p>
+        <h2 class="page-title">校準雙方的星辰命盤</h2>
+        <p class="page-desc">寶貝會依據雙方的紫微生辰與命宮特質感應共鳴。</p>
+
+        <!-- 漂流瓶與海情境隨機圖 -->
+        <div class="ocean-scene-box">
+          <img id="oceanSceneImg" class="ocean-scene-img" alt="漂流瓶與海情境圖">
+          <div class="ocean-scene-overlay">
+            <span class="ocean-caption" id="oceanSceneCaption">🌊 漂流瓶與海・暮色潮汐</span>
+            <div class="scene-controls">
+              <button type="button" class="scene-btn" id="btnRandomScene" onclick="renderRandomOceanScene()">🎲 換一張</button>
+              <button type="button" class="scene-btn" id="btnAutoScene" onclick="toggleAutoOceanScene()">▶ 輪播</button>
+            </div>
+          </div>
+        </div>
 
         <div class="astro-form">
           <div class="form-group">
@@ -835,35 +898,63 @@
             <input type="text" id="userNickname" class="form-control" placeholder="例如：聽雨、山風、暮光..." maxlength="10" value="聽風">
           </div>
 
+          <!-- 你的紫微生辰 + 保密控管原則小字 -->
           <div class="form-group">
-            <label for="birthDate">國曆出生年月日</label>
-            <input type="date" id="birthDate" class="form-control" value="1992-08-15">
+            <label for="myBirthDate">
+              你的紫微生辰
+              <span class="privacy-inline-note">保密控管原則，不會留存在頁面之中，敬請放心！</span>
+            </label>
+            <div class="birth-row">
+              <input type="date" id="myBirthDate" class="form-control" autocomplete="off">
+              <select id="myBirthHour" class="form-control">
+                <option value="子時">子時 (23:00-01:00)</option>
+                <option value="丑時">丑時 (01:00-03:00)</option>
+                <option value="寅時">寅時 (03:00-05:00)</option>
+                <option value="卯時">卯時 (05:00-07:00)</option>
+                <option value="辰時">辰時 (07:00-09:00)</option>
+                <option value="巳時">巳時 (09:00-11:00)</option>
+                <option value="午時" selected>午時 (11:00-13:00)</option>
+                <option value="未時">未時 (13:00-15:00)</option>
+                <option value="申時">申時 (15:00-17:00)</option>
+                <option value="酉時">酉時 (17:00-19:00)</option>
+                <option value="戌時">戌時 (19:00-21:00)</option>
+                <option value="亥時">亥時 (21:00-23:00)</option>
+              </select>
+            </div>
           </div>
 
+          <!-- 對方的紫微生辰 + 保密控管原則小字 -->
           <div class="form-group">
-            <label for="birthHour">出生時辰</label>
-            <select id="birthHour" class="form-control">
-              <option value="子時 (23:00-01:00)">子時 (23:00 - 01:00)</option>
-              <option value="丑時 (01:00-03:00)">丑時 (01:00 - 03:00)</option>
-              <option value="寅時 (03:00-05:00)">寅時 (03:00 - 05:00)</option>
-              <option value="卯時 (05:00-07:00)">卯時 (05:00 - 07:00)</option>
-              <option value="辰時 (07:00-09:00)">辰時 (07:00 - 09:00)</option>
-              <option value="巳時 (09:00-11:00)">巳時 (09:00 - 11:00)</option>
-              <option value="午時 (11:00-13:00)" selected>午時 (11:00 - 13:00)</option>
-              <option value="未時 (13:00-15:00)">未時 (13:00 - 15:00)</option>
-              <option value="申時 (15:00-17:00)">申時 (15:00 - 17:00)</option>
-              <option value="酉時 (17:00-19:00)">酉時 (17:00 - 19:00)</option>
-              <option value="戌時 (19:00-21:00)">戌時 (19:00 - 21:00)</option>
-              <option value="亥時 (21:00-23:00)">亥時 (21:00 - 23:00)</option>
-            </select>
+            <label for="partnerBirthDate">
+              對方的紫微生辰（選填）
+              <span class="privacy-inline-note">保密控管原則，不會留存在頁面之中，敬請放心！</span>
+            </label>
+            <div class="birth-row">
+              <input type="date" id="partnerBirthDate" class="form-control" autocomplete="off">
+              <select id="partnerBirthHour" class="form-control">
+                <option value="" selected>尚未填寫時辰</option>
+                <option value="子時">子時 (23:00-01:00)</option>
+                <option value="丑時">丑時 (01:00-03:00)</option>
+                <option value="寅時">寅時 (03:00-05:00)</option>
+                <option value="卯時">卯時 (05:00-07:00)</option>
+                <option value="辰時">辰時 (07:00-09:00)</option>
+                <option value="巳時">巳時 (09:00-11:00)</option>
+                <option value="午時">午時 (11:00-13:00)</option>
+                <option value="未時">未時 (13:00-15:00)</option>
+                <option value="申時">申時 (15:00-17:00)</option>
+                <option value="酉時">酉時 (17:00-19:00)</option>
+                <option value="戌時">戌時 (19:00-21:00)</option>
+                <option value="亥時">亥時 (21:00-23:00)</option>
+              </select>
+            </div>
           </div>
 
           <div class="ziwei-preview-box" id="ziweiPreview">
-            ✨ <strong>命盤感應中：</strong>命宮主星【天機星】，福德宮【太陰星】。心思細膩、善於傾聽，適合深度且不急躁的靈魂對話。
+            ✨ <strong>寶貝感應中：</strong>命宮主星【天機星】，福德宮【太陰星】。心思細膩、善於傾聽，適合深度且不急躁的靈魂對話。
           </div>
 
           <div class="privacy-note">
-            🔒 你的生辰資料僅用於後台紫微合盤演算，絕不會公開在任何頁面。
+            🔒 保密控管原則，不會留存在頁面之中，敬請放心！
           </div>
         </div>
 
@@ -904,30 +995,36 @@
       <!-- ==================== STEP 4: 等待預定漂流牽線 ==================== -->
       <section class="step-view" id="step4">
         <div class="bottle-stage">
-          <div class="bottle-orb">🍾</div>
-          <h2 class="page-title">心願已收進星辰瓶</h2>
-
-          <!-- 顯示收件對象徽章 -->
-          <div class="recipient-badge" id="recipientBadge">
-            🌊 漂流去向：星海隨機緣分
+          <div class="ocean-scene-box" style="height: 138px; margin-bottom: 12px;">
+            <img id="step4OceanImg" class="ocean-scene-img" alt="漂流瓶與海">
+            <div class="ocean-scene-overlay">
+              <span class="ocean-caption" id="step4OceanCaption">🌊 乘著海浪漂向「晚潮」</span>
+              <div class="scene-controls">
+                <button type="button" class="scene-btn" onclick="renderRandomOceanScene()">🎲 換海景</button>
+              </div>
+            </div>
           </div>
 
-          <p class="page-desc" id="driftStatusDesc" style="max-width: 350px; margin-bottom: 8px;">
-            溫蒂正在為你比對命宮與福德宮的共鳴，將在你預定的漂流時間準時送出。
+          <h2 class="page-title">心願已收進星辰瓶</h2>
+
+          <div class="recipient-badge" id="recipientBadge">
+            🍾 漂流瓶主人：晚潮
+          </div>
+
+          <p class="page-desc" style="max-width: 350px; margin-bottom: 6px;">
+            寶貝正在為你比對命宮與福德宮的共鳴，將在你預定的漂流時間準時送出。
           </p>
 
           <div class="countdown-box">
-            <div class="countdown-label" id="countdownLabel">距離預定漂流執行時刻還有</div>
+            <div class="countdown-label">距離預定漂流執行時刻還有</div>
             <div class="countdown-target-time" id="targetTimeDisplay">預定時間計算中...</div>
             <div class="countdown-timer" id="fridayCountdown">00 天 00 時 00 分 00 秒</div>
           </div>
 
           <div class="action-btn-group">
-            <!-- 若有填寫 Messenger 或 Email，顯示直接傳送按鈕 -->
             <button class="btn-external-send" id="btnExternalSend" style="display: none;" onclick="executeExternalSend()">
               📨 立即透過 Messenger / 信箱傳送此瓶
             </button>
-
             <button class="btn-simulate" onclick="revealFridayMatch()">
               ✨ 立即執行：快轉至牽線完成結果
             </button>
@@ -944,28 +1041,24 @@
         <div class="match-ring-wrap">
           <div class="match-ring-title">你們的合拍程度</div>
           <div class="ring-container">
-            <svg class="ring-svg" viewBox="0 0 132 132">
-              <circle class="ring-bg" cx="66" cy="66" r="58"></circle>
-              <circle class="ring-progress" id="matchRing" cx="66" cy="66" r="58"></circle>
+            <svg class="ring-svg" viewBox="0 0 122 122">
+              <circle class="ring-bg" cx="61" cy="61" r="54"></circle>
+              <circle class="ring-progress" id="matchRing" cx="61" cy="61" r="54"></circle>
             </svg>
             <div class="ring-percent" id="matchPercentText">0%</div>
           </div>
           <div class="match-keyword">高山流水</div>
         </div>
 
-        <div class="paper-card" style="margin-bottom: 14px;">
+        <div class="paper-card" style="margin-bottom: 12px;">
           <div class="match-reason-title">★ 為什麼是這個瓶子</div>
-          <p class="match-reason-text" id="matchReasonDesc">
-            她跟溫蒂說，想遇見一個「能陪她把一天慢慢說完」的人。溫蒂讀了你的瓶子，第一個就想到你。你們的命宮都有著細膩的【天機星】特質，腦袋一樣停不下來，也一樣會在深夜把一件事想很多遍；她的福德宮又和你的很像。溫蒂想，她會懂你說的「慢下來」。
-          </p>
+          <p class="match-reason-text" id="matchReasonDesc"></p>
         </div>
 
-        <p id="matchFooterNote" style="font-size: 12.5px; color: var(--text-sub); text-align: center; margin-bottom: 16px;">
-          你的瓶子，同一個晚上也到了「晚潮」那裡。你一回，對方就看得到。之後想寫就寫。
-        </p>
+        <p id="matchFooterNote" style="font-size: 12px; color: var(--text-sub); text-align: center; margin-bottom: 12px;"></p>
 
-        <div class="bottom-actions" style="flex-direction: column; gap: 8px;">
-          <button class="btn-primary" style="width: 100%;" onclick="goToStep(6)">✒️ 回信給對方</button>
+        <div class="bottom-actions" style="flex-direction: column; gap: 7px;">
+          <button class="btn-primary" style="width: 100%;" onclick="goToStep(6)">✒️ 回信給漂流瓶主人</button>
           <button class="btn-external-send" id="btnStep5ExternalSend" style="display: none;" onclick="executeExternalSend()">
             🔗 開啟 Messenger / Email 通知對方
           </button>
@@ -978,20 +1071,10 @@
         <h2 class="page-title" id="mailboxTitle">給「晚潮」的信箱</h2>
         <p class="page-desc">這裡沒有已讀不回的壓力，像寫一封真正的信，慢慢認識彼此。</p>
 
-        <div class="letter-thread" id="letterThread">
-          <div class="letter-item">
-            <div class="letter-meta">
-              <span>寄件人：晚潮（命宮天機・合拍度 94%）</span>
-              <span>剛剛</span>
-            </div>
-            <div>
-              你好呀，我是晚潮。剛剛收到寶貝送來的瓶子，看到你也喜歡在忙完一天後慢慢散步、把日常瑣事說完，突然覺得好安心。今晚的新店溪風很涼，你今天過得好嗎？
-            </div>
-          </div>
-        </div>
+        <div class="letter-thread" id="letterThread"></div>
 
-        <div class="paper-card" style="padding: 14px; margin-bottom: 12px;">
-          <textarea id="replyInput" class="wish-textarea" style="min-height: 85px; padding-right: 0;" placeholder="寫下你的回信（不用急，想寫多少就寫多少）..."></textarea>
+        <div class="paper-card" style="padding: 13px; margin-bottom: 10px;">
+          <textarea id="replyInput" class="wish-textarea" style="min-height: 78px; padding-right: 0;" placeholder="寫下你的回信（不用急，想寫多少就寫多少）..."></textarea>
         </div>
 
         <div class="bottom-actions">
@@ -1003,24 +1086,143 @@
   </main>
 
   <script>
-    // 狀態管理
+    // 漂流瓶與海情境隨機圖庫（內建 SVG 海岸漂流瓶插畫 + 海洋攝影圖，確保離線或網路環境皆可穩定顯示）
+    function makeBottleSeaSvg(title, topColor, midColor, sunColor) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${topColor}"/>
+              <stop offset="60%" stop-color="${midColor}"/>
+              <stop offset="100%" stop-color="#143638"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#19484b"/>
+              <stop offset="100%" stop-color="#09191b"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="205" fill="url(#sky)"/>
+          <circle cx="620" cy="78" r="34" fill="${sunColor}" opacity="0.88"/>
+          <path d="M0 198 Q200 182 400 200 T800 195 L800 320 L0 320 Z" fill="url(#sea)"/>
+          <path d="M60 225 Q220 214 380 226 T740 220" stroke="#7fd8c8" stroke-width="2" fill="none" opacity="0.35"/>
+          <path d="M120 262 Q310 250 500 264 T760 258" stroke="#f2d06b" stroke-width="1.8" fill="none" opacity="0.28"/>
+          <!-- 漂流玻璃瓶 -->
+          <g transform="translate(385, 168) rotate(-14)">
+            <rect x="-8" y="-34" width="16" height="14" rx="3" fill="#b78452"/>
+            <path d="M-9 -20 L9 -20 L20 -4 L20 34 Q20 44 10 44 L-10 44 Q-20 44 -20 34 L-20 -4 Z" fill="rgba(186,238,228,0.35)" stroke="#d7f7f0" stroke-width="2"/>
+            <rect x="-10" y="2" width="20" height="26" rx="2" fill="#f4ecda" transform="rotate(6)"/>
+            <line x1="-6" y1="10" x2="6" y2="11" stroke="#7a6f5d" stroke-width="1.5"/>
+            <line x1="-6" y1="16" x2="5" y2="17" stroke="#7a6f5d" stroke-width="1.5"/>
+          </g>
+          <text x="24" y="300" fill="#f4ecda" font-size="16" font-family="sans-serif" opacity="0.85">${title}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const oceanScenes = [
+      {
+        caption: '🌊 漂流瓶與海・黃昏金沙潮汐',
+        url: makeBottleSeaSvg('漂流瓶與海・黃昏金沙潮汐', '#132a36', '#285258', '#f2d06b')
+      },
+      {
+        caption: '🌙 漂流瓶與海・夜航星光海面',
+        url: makeBottleSeaSvg('漂流瓶與海・夜航星光海面', '#09151e', '#143342', '#fff1b8')
+      },
+      {
+        caption: '🌅 漂流瓶與海・晨霧微光波浪',
+        url: makeBottleSeaSvg('漂流瓶與海・晨霧微光波浪', '#1b3538', '#336566', '#ffd27d')
+      },
+      {
+        caption: '🍃 漂流瓶與海・深海青藍絮語',
+        url: makeBottleSeaSvg('漂流瓶與海・深海青藍絮語', '#0c2026', '#1c474d', '#9be0c8')
+      }
+    ];
+
+    let autoSceneTimer = null;
+    let currentSceneIndex = 0;
+
+    function applyOceanScene(scene) {
+      const img1 = document.getElementById('oceanSceneImg');
+      const cap1 = document.getElementById('oceanSceneCaption');
+      const img2 = document.getElementById('step4OceanImg');
+      const cap2 = document.getElementById('step4OceanCaption');
+
+      if (img1) {
+        img1.style.opacity = '0.35';
+        img1.src = scene.url;
+        setTimeout(() => { img1.style.opacity = '1'; }, 80);
+      }
+      if (cap1) cap1.textContent = scene.caption;
+
+      if (img2) {
+        img2.style.opacity = '0.35';
+        img2.src = scene.url;
+        setTimeout(() => { img2.style.opacity = '1'; }, 80);
+      }
+      if (cap2) cap2.textContent = `${scene.caption} → 給「${state.ownerName}」`;
+    }
+
+    function renderRandomOceanScene() {
+      let nextIdx = Math.floor(Math.random() * oceanScenes.length);
+      if (nextIdx === currentSceneIndex && oceanScenes.length > 1) {
+        nextIdx = (currentSceneIndex + 1) % oceanScenes.length;
+      }
+      currentSceneIndex = nextIdx;
+      applyOceanScene(oceanScenes[currentSceneIndex]);
+    }
+
+    function toggleAutoOceanScene() {
+      const btn = document.getElementById('btnAutoScene');
+      if (autoSceneTimer) {
+        clearInterval(autoSceneTimer);
+        autoSceneTimer = null;
+        btn.textContent = '▶ 輪播';
+        btn.classList.remove('active-mode');
+      } else {
+        btn.textContent = '⏸ 停止';
+        btn.classList.add('active-mode');
+        autoSceneTimer = setInterval(renderRandomOceanScene, 2600);
+      }
+    }
+
+    // 狀態管理（生辰資料不留存於頁面狀態與儲存區）
     const state = {
       destiny: '知己',
+      ownerName: '晚潮',
       nickname: '聽風',
       wish: '',
       soundOn: false,
-      recipientContact: '',     // Messenger 連結或 Email
-      contactType: 'random',    // 'messenger' | 'email' | 'random'
-      scheduleType: 'friday',   // 'friday' | 'now' | '24h' | 'custom'
-      targetDriftDate: null,    // Date 物件
+      recipientContact: '',
+      contactType: 'random',
+      scheduleType: 'friday',
+      targetDriftDate: null,
       countdownInterval: null
     };
 
-    // 步驟切換控制
+    // 保密控管：清除生辰欄位內容，確保不留存於頁面
+    function purgeBirthDataFromDom() {
+      const myDate = document.getElementById('myBirthDate');
+      const partnerDate = document.getElementById('partnerBirthDate');
+      const partnerHour = document.getElementById('partnerBirthHour');
+      if (myDate) myDate.value = '';
+      if (partnerDate) partnerDate.value = '';
+      if (partnerHour) partnerHour.value = '';
+    }
+
     function goToStep(stepNumber) {
+      // 離開第 2 步時立即清除生辰欄位，落實「保密控管原則，不會留存在頁面之中，敬請放心！」
+      const currentActive = document.querySelector('.step-view.active');
+      if (currentActive && currentActive.id === 'step2' && stepNumber !== 2) {
+        purgeBirthDataFromDom();
+      }
+
       document.querySelectorAll('.step-view').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`step${stepNumber}`);
       if (target) target.classList.add('active');
+
+      if (stepNumber === 2) {
+        renderRandomOceanScene();
+      }
 
       const stepText = document.getElementById('stepText');
       if (stepNumber <= 4) {
@@ -1045,7 +1247,7 @@
       });
     });
 
-    // 第 1 步：即時辨識輸入的是 Messenger 連結還是電子信箱
+    // 第 1 步：辨識 Messenger 連結或電子信箱
     const recipientInput = document.getElementById('recipientContact');
     const contactTypeHint = document.getElementById('contactTypeHint');
 
@@ -1066,12 +1268,11 @@
       }
     });
 
-    // 第 1 步：切換「自訂指定日期與時間」顯示狀態
+    // 第 1 步：預定漂流時間選項切換
     const driftScheduleSelect = document.getElementById('driftScheduleType');
     const customDriftGroup = document.getElementById('customDriftGroup');
     const customDriftInput = document.getElementById('customDriftTime');
 
-    // 預設自訂時間為當前時間 + 1 小時
     function setDefaultCustomTime() {
       const d = new Date(Date.now() + 60 * 60 * 1000);
       const pad = n => String(n).padStart(2, '0');
@@ -1091,8 +1292,10 @@
       }
     });
 
-    // 驗證第 1 步資料並計算目標漂流時間
     function validateStep1AndNext() {
+      const ownerVal = document.getElementById('bottleOwnerName').value.trim();
+      state.ownerName = ownerVal || '晚潮';
+
       const contactVal = recipientInput.value.trim();
       state.recipientContact = contactVal;
 
@@ -1120,8 +1323,8 @@
       goToStep(2);
     }
 
-    // 第 2 步：根據時辰動態更新紫微命盤感應提示
-    const birthHourSelect = document.getElementById('birthHour');
+    // 第 2 步：根據時辰感應紫微主星提示（不保留生辰資料）
+    const myBirthHourSelect = document.getElementById('myBirthHour');
     const ziweiPreview = document.getElementById('ziweiPreview');
     const ziweiTraits = [
       '命宮主星【天機星】，福德宮【太陰星】。心思細膩、善於傾聽，適合深度且不急躁的靈魂對話。',
@@ -1130,12 +1333,12 @@
       '命宮主星【太陽巨門】，福德宮【天機星】。真誠溫暖、喜歡分享生活洞察，適合能聊到深夜的伴侶。'
     ];
 
-    birthHourSelect.addEventListener('change', (e) => {
+    myBirthHourSelect.addEventListener('change', (e) => {
       const idx = e.target.selectedIndex % ziweiTraits.length;
-      ziweiPreview.innerHTML = `✨ <strong>命盤感應更新：</strong>${ziweiTraits[idx]}`;
+      ziweiPreview.innerHTML = `✨ <strong>寶貝感應更新：</strong>${ziweiTraits[idx]}`;
     });
 
-    // 第 3 步：心願輸入字數驗證與小紙條帶入
+    // 第 3 步：心願輸入與靈感紙條
     const wishInput = document.getElementById('wishInput');
     const charCount = document.getElementById('charCount');
     const btnSealWish = document.getElementById('btnSealWish');
@@ -1154,17 +1357,15 @@
       wishInput.focus();
     }
 
-    // 計算並設定預定漂流時間
     function computeTargetDriftDate() {
       const now = new Date();
       if (state.scheduleType === 'now') {
-        return new Date(now.getTime() + 3000); // 立即漂流：給予 3 秒封存儀式感後自動執行
+        return new Date(now.getTime() + 3000);
       } else if (state.scheduleType === '24h') {
         return new Date(now.getTime() + 24 * 60 * 60 * 1000);
       } else if (state.scheduleType === 'custom' && customDriftInput.value) {
         return new Date(customDriftInput.value);
       } else {
-        // 預設：下一個週五 21:00
         const target = new Date(now);
         const day = now.getDay();
         let daysUntilFriday = (5 - day + 7) % 7;
@@ -1182,31 +1383,32 @@
       return `${dateObj.getFullYear()}/${pad(dateObj.getMonth() + 1)}/${pad(dateObj.getDate())} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
     }
 
-    // 封存心願並啟動排程執行
     function sealWish() {
+      purgeBirthDataFromDom();
       state.wish = wishInput.value.trim();
       state.nickname = document.getElementById('userNickname').value.trim() || '聽風';
       state.targetDriftDate = computeTargetDriftDate();
 
-      // 更新第 4 步收件對象顯示
+      renderRandomOceanScene();
+
       const badge = document.getElementById('recipientBadge');
       const btnExt4 = document.getElementById('btnExternalSend');
       const btnExt5 = document.getElementById('btnStep5ExternalSend');
 
+      const contactInfoText = state.recipientContact ? `（${state.recipientContact}）` : '';
+      badge.textContent = `🍾 漂流瓶主人：${state.ownerName}${contactInfoText}`;
+
       if (state.contactType === 'email') {
-        badge.textContent = `✉️ 指定信箱投遞：${state.recipientContact}`;
         btnExt4.style.display = 'block';
-        btnExt4.textContent = `✉️ 立即透過電子信箱寄給對方`;
+        btnExt4.textContent = `✉️ 立即透過電子信箱寄給「${state.ownerName}」`;
         btnExt5.style.display = 'block';
-        btnExt5.textContent = `✉️ 開啟 Email 寄送星辰信給對方`;
+        btnExt5.textContent = `✉️ 開啟 Email 寄送星辰信給「${state.ownerName}」`;
       } else if (state.contactType === 'messenger') {
-        badge.textContent = `💬 指定 Messenger 投遞：${state.recipientContact}`;
         btnExt4.style.display = 'block';
-        btnExt4.textContent = `💬 開啟 Messenger 連結並複製心願信`;
+        btnExt4.textContent = `💬 開啟 Messenger 並複製給「${state.ownerName}」的信`;
         btnExt5.style.display = 'block';
-        btnExt5.textContent = `💬 開啟 Messenger 通知對方`;
+        btnExt5.textContent = `💬 開啟 Messenger 通知「${state.ownerName}」`;
       } else {
-        badge.textContent = `🌊 漂流去向：星海隨機緣分（${state.destiny}）`;
         btnExt4.style.display = 'none';
         btnExt5.style.display = 'none';
       }
@@ -1218,7 +1420,6 @@
       startDriftCountdown();
     }
 
-    // 第 4 步：即時倒數計時器（時間到自動執行牽線）
     function startDriftCountdown() {
       if (state.countdownInterval) clearInterval(state.countdownInterval);
 
@@ -1230,7 +1431,6 @@
         if (diff <= 0) {
           clearInterval(state.countdownInterval);
           document.getElementById('fridayCountdown').textContent = '00 天 00 時 00 分 00 秒';
-          // 預定時間到達，自動執行牽線！
           revealFridayMatch();
           return;
         }
@@ -1249,19 +1449,17 @@
       state.countdownInterval = setInterval(tick, 1000);
     }
 
-    // 執行外部 Messenger 連結開啟或 Email 傳送
     function executeExternalSend() {
-      const subject = encodeURIComponent(`【寶貝的星辰信箱】來自「${state.nickname}」的一封${state.destiny}許願瓶`);
+      const subject = encodeURIComponent(`【寶貝的星辰信箱】來自「${state.nickname}」給「${state.ownerName}」的${state.destiny}許願瓶`);
       const messageBody =
-        `你好呀，這是「${state.nickname}」透過星辰信箱為你封存的【${state.destiny}】心願瓶：\n\n` +
+        `你好呀「${state.ownerName}」，這是「${state.nickname}」透過寶貝的星辰信箱封存的【${state.destiny}】心願瓶：\n\n` +
         `「${state.wish}」\n\n` +
         `預定漂流時刻：${formatDateTime(state.targetDriftDate)}\n` +
-        `願這份慢下來的星光，能陪你把一天慢慢說完。`;
+        `願這份慢下來的星光與海潮，能陪你們把一天慢慢說完。`;
 
       if (state.contactType === 'email') {
         window.location.href = `mailto:${state.recipientContact}?subject=${subject}&body=${encodeURIComponent(messageBody)}`;
       } else if (state.contactType === 'messenger') {
-        // 先將信件內容複製到剪貼簿，方便使用者貼上 Messenger
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(messageBody).catch(() => {});
         }
@@ -1269,21 +1467,37 @@
         if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
           targetUrl = `https://m.me/${targetUrl.replace(/^@/, '')}`;
         }
-        alert('✨ 已為你複製心願信內容！即將開啟對方的 Messenger 視窗，直接貼上即可傳送。');
+        alert('✨ 已為你複製心願信內容！即將開啟 Messenger 視窗，直接貼上即可傳送。');
         window.open(targetUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
-    // 第 5 步：執行牽線並展示圓環動畫
     function revealFridayMatch() {
       if (state.countdownInterval) clearInterval(state.countdownInterval);
+      purgeBirthDataFromDom();
 
-      // 若有指定對象，更新第 5 步與第 6 步的稱呼文案
-      const targetDisplayName = state.recipientContact ? state.recipientContact : '晚潮';
+      document.getElementById('matchReasonDesc').textContent =
+        `漂流瓶主人「${state.ownerName}」也期待遇見能把一天慢慢說完的靈魂。寶貝讀了你的瓶子，覺得你們的頻率格外契合，細膩而溫柔，懂得彼此想慢下來的節奏。`;
+
       document.getElementById('matchFooterNote').textContent = state.recipientContact
-        ? `你的星辰瓶已抵達「${targetDisplayName}」的專屬航道。點擊下方按鈕即可展開書信或透過外部連結通知對方。`
-        : `你的瓶子，同一個晚上也到了「晚潮」那裡。你一回，對方就看得到。之後想寫就寫。`;
-      document.getElementById('mailboxTitle').textContent = `給「${targetDisplayName}」的信箱`;
+        ? `你的星辰瓶已抵達漂流瓶主人「${state.ownerName}」的航道（${state.recipientContact}）。可展開書信或透過外部連結通知對方。`
+        : `你的瓶子也漂到了「${state.ownerName}」那裡。你一回，對方就看得到。之後想寫就寫。`;
+
+      document.getElementById('mailboxTitle').textContent = `給「${state.ownerName}」的信箱`;
+
+      // 初始化第 6 步信件串並帶入漂流瓶主人名稱
+      const thread = document.getElementById('letterThread');
+      thread.innerHTML = `
+        <div class="letter-item">
+          <div class="letter-meta">
+            <span>寄件人：${state.ownerName}（漂流瓶主人・合拍度 94%）</span>
+            <span>剛剛</span>
+          </div>
+          <div>
+            你好呀，我是${state.ownerName}。剛剛收到寶貝送來的海潮星辰瓶，看到你也喜歡在忙完一天後慢慢散步、把日常瑣事說完，突然覺得好安心。今晚的海風很柔，你今天過得好嗎？
+          </div>
+        </div>
+      `;
 
       goToStep(5);
       const ring = document.getElementById('matchRing');
@@ -1291,7 +1505,6 @@
       const targetPercent = 94;
       const circumference = 364;
 
-      // 重置並觸發動畫
       ring.style.strokeDashoffset = circumference;
       setTimeout(() => {
         const offset = circumference - (targetPercent / 100) * circumference;
@@ -1309,7 +1522,6 @@
       }, 25);
     }
 
-    // 第 6 步：寄出回信互動
     function sendLetter() {
       const replyInput = document.getElementById('replyInput');
       const content = replyInput.value.trim();
@@ -1323,7 +1535,7 @@
       letterDiv.className = 'letter-item mine';
       letterDiv.innerHTML = `
         <div class="letter-meta">
-          <span>寄件人：${state.nickname}（我）</span>
+          <span>寄件人：${state.nickname}（我）→ ${state.ownerName}</span>
           <span>剛剛 ${timeStr}</span>
         </div>
         <div>${content.replace(/\n/g, '<br>')}</div>
@@ -1334,9 +1546,9 @@
       thread.scrollTop = thread.scrollHeight;
     }
 
-    // 頂部功能按鈕
     document.getElementById('btnReset').addEventListener('click', () => {
       if (state.countdownInterval) clearInterval(state.countdownInterval);
+      purgeBirthDataFromDom();
       goToStep(1);
     });
 
@@ -1344,6 +1556,9 @@
       state.soundOn = !state.soundOn;
       this.textContent = state.soundOn ? '🔊' : '🔇';
     });
+
+    // 初始載入情境圖
+    applyOceanScene(oceanScenes[0]);
   </script>
 </body>
 </html>
