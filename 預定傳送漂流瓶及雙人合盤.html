@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寶貝的星辰漂流瓶信箱｜紫微許願慢交友</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0c1918;
+      --bg-card: #152624;
+      --gold-primary: #f2d06b;
+      --gold-text: #e8c564;
+      --paper-bg: #f4ecda;
+      --paper-ink: #362e23;
+      --paper-muted: #7a6f5d;
+      --stamp-red: #9e3b33;
+      --text-main: #f3f1eb;
+      --text-sub: #a3b3b0;
+      --border-subtle: rgba(242, 208, 107, 0.22);
+      --transition: all 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(242, 208, 107, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(45, 90, 75, 0.24) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 760px;
+      background: linear-gradient(180deg, rgba(21, 38, 36, 0.94) 0%, rgba(12, 25, 24, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .step-indicator {
+      font-size: 13px;
+      color: var(--gold-text);
+      font-weight: 500;
+    }
+
+    .view-container {
+      flex: 1;
+      padding: 10px 22px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step-view.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+    }
+
+    .page-title { font-size: 23px; color: #fff; margin-bottom: 6px; }
+    .page-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 12px; }
+
+    /* 漂流瓶浪漫橫幅 */
+    .drift-bottle-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(242, 208, 107, 0.14), rgba(45, 90, 75, 0.22));
+      border: 1px solid rgba(242, 208, 107, 0.28);
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #f4edd9;
+    }
+
+    .drift-bottle-icon {
+      font-size: 26px;
+      animation: floatBottle 3.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes floatBottle {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(5deg); }
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 11px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--gold-text);
+      margin-bottom: 5px;
+    }
+
+    .label-with-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .label-with-action label { margin-bottom: 0; }
+
+    .mini-rand-btn {
+      background: rgba(242, 208, 107, 0.14);
+      border: 1px solid rgba(242, 208, 107, 0.4);
+      color: var(--gold-text);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .mini-rand-btn:hover {
+      background: var(--gold-primary);
+      color: #1c1910;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--gold-primary); }
+    .form-control option { background: #152624; color: #fff; }
+
+    .code-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .shichen-tip {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #e8d59e;
+      background: rgba(242, 208, 107, 0.08);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold-primary);
+    }
+
+    .privacy-box {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(242, 208, 107, 0.07);
+      border: 1px dashed rgba(242, 208, 107, 0.35);
+      font-size: 12px;
+      color: #e6dec8;
+      margin-bottom: 12px;
+    }
+
+    .paper-card {
+      background-color: var(--paper-bg);
+      color: var(--paper-ink);
+      border-radius: 12px;
+      padding: 13px;
+      border: 2.5px solid #2b261d;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 76px;
+      background: transparent;
+      border: none;
+      resize: none;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--paper-ink);
+      outline: none;
+    }
+
+    .letter-thread {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 10px;
+      max-height: 270px;
+      padding-right: 4px;
+    }
+
+    .letter-item {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      padding: 13px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-primary);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .letter-item.mine {
+      background: #e8dcc0;
+      border-left: none;
+      border-right: 4px solid var(--stamp-red);
+    }
+
+    .letter-meta {
+      font-size: 11px;
+      color: var(--paper-muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--stamp-red);
+      background: rgba(158, 59, 51, 0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(242, 208, 107, 0.14);
+      color: var(--gold-text);
+      margin-bottom: 8px;
+    }
+
+    .bottom-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 140px;
+      background: var(--gold-primary);
+      color: #1c1910;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { background: #fae08c; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: rgba(242, 208, 107, 0.5); }
+
+    /* Modal 彈窗樣式 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 11, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 99;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #172b28 0%, #0e1c1a 100%);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .score-badge {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin: 4px 0;
+    }
+
+    .prob-pill {
+      display: inline-block;
+      font-size: 12px;
+      color: #f4edd9;
+      background: rgba(158, 59, 51, 0.38);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .keyword-tag {
+      display: inline-block;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: #fff;
+      background: rgba(242, 208, 107, 0.16);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-box {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.72;
+      margin-bottom: 12px;
+      border: 2px solid #2b261d;
+    }
+
+    .section-box-title {
+      font-weight: 700;
+      color: var(--stamp-red);
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .inquiry-trigger {
+      display: inline-block;
+      color: var(--gold-text);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+      margin-bottom: 6px;
+      transition: var(--transition);
+    }
+
+    .inquiry-trigger:hover { color: #fff0b8; }
+
+    .designer-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      padding: 8px 16px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      letter-spacing: 0.4px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0; }
+      .app-shell { max-width: 100%; min-height: 100vh; border-radius: 0; border: none; }
+      .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <button class="icon-btn" onclick="goToStep(1)">設定/起點</button>
+      <span class="step-indicator" id="stepLabel">第 1 步・雙方命盤與漂流瓶</span>
+      <button class="icon-btn" onclick="openNewTabForPartner()">開雙視窗測試</button>
+    </header>
+
+    <div class="view-container">
+      <!-- STEP 1 -->
+      <section class="step-view active" id="step1">
+        <h1 class="page-title">寶貝的星辰漂流瓶</h1>
+        <p class="page-desc">把心事折成星光放進漂流瓶，雙方命盤皆可在首頁設定；若不知對方時辰，可用隨機命盤。</p>
+
+        <div class="drift-bottle-banner">
+          <div class="drift-bottle-icon">🍾</div>
+          <div>
+            <strong>漂流瓶浪漫慢信：</strong>每一封信都像一只乘著月光的玻璃瓶，可設定漂流預定寄出時間，在對的時刻被溫柔接住。
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="myPenName">我的筆名</label>
+            <input type="text" id="myPenName" class="form-control" value="聽風" maxlength="12">
+          </div>
+          <div class="form-group">
+            <label for="partnerPenName">筆友代號</label>
+            <input type="text" id="partnerPenName" class="form-control" value="晚潮" maxlength="12">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="myGender">我的性別／角色</label>
+            <select id="myGender" class="form-control">
+              <option value="女方視角" selected>女方視角</option>
+              <option value="男方視角">男方視角</option>
+              <option value="中性／知己視角">中性／知己視角</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="partnerGender">對方／筆友視角</label>
+            <select id="partnerGender" class="form-control">
+              <option value="男方視角" selected>男方視角</option>
+              <option value="女方視角">女方視角</option>
+              <option value="中性／知己視角">中性／知己視角</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="myBirthHour">我的出生時辰</label>
+            <select id="myBirthHour" class="form-control" onchange="updateBothShichenPreview()">
+              <option value="子時 下午１１時 至上午   １時" data-tag="命宮貪狼・夜半靈動">子時 下午１１時 至上午   １時</option>
+              <option value="丑時 上午   １時 至上午   ３時" data-tag="命宮巨門・沉穩深思">丑時 上午   １時 至上午   ３時</option>
+              <option value="寅時 上午   ３時 至上午   ５時" data-tag="命宮紫微・開創暖陽">寅時 上午   ３時 至上午   ５時</option>
+              <option value="卯時 上午   ５時 至上午   ７時" data-tag="命宮天機・晨曦慧心">卯時 上午   ５時 至上午   ７時</option>
+              <option value="辰時 上午   ７時 至上午   ９時" data-tag="命宮太陽・朝陽照拂">辰時 上午   ７時 至上午   ９時</option>
+              <option value="已時 上午   ９時 至上午１１時" data-tag="命宮武曲・柔韌專注">已時 上午   ９時 至上午１１時</option>
+              <option value="午時 上午１１時 至下午　１時" data-tag="命宮天同・午暖自在">午時 上午１１時 至下午　１時</option>
+              <option value="未時 下午   １時 至下午   ３時" data-tag="命宮太陰・午後柔光">未時 下午   １時 至下午   ３時</option>
+              <option value="申時 下午   ３時 至下午   ５時" data-tag="命宮天梁・機智護持">申時 下午   ３時 至下午   ５時</option>
+              <option value="酉時 下午   ５時 至下午   ７時" data-tag="命宮破軍・暮色蛻變">酉時 下午   ５時 至下午   ７時</option>
+              <option value="戌時 下午   ７時 至下午   ９時" data-tag="命宮天府・黃昏安穩">戌時 下午   ７時 至下午   ９時</option>
+              <option value="亥時 下午   ９時 至下午１１時" data-tag="命宮廉貞・人定深情">亥時 下午   ９時 至下午１１時</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-action">
+              <label for="partnerBirthHour">對方出生時辰</label>
+              <button type="button" class="mini-rand-btn" onclick="randomizePartnerBirthHour()">🎲 隨機命盤</button>
+            </div>
+            <select id="partnerBirthHour" class="form-control" onchange="updateBothShichenPreview()">
+              <option value="子時 下午１１時 至上午   １時" data-tag="命宮貪狼・夜半靈動">子時 下午１１時 至上午   １時</option>
+              <option value="丑時 上午   １時 至上午   ３時" data-tag="命宮巨門・沉穩深思">丑時 上午   １時 至上午   ３時</option>
+              <option value="寅時 上午   ３時 至上午   ５時" data-tag="命宮紫微・開創暖陽">寅時 上午   ３時 至上午   ５時</option>
+              <option value="卯時 上午   ５時 至上午   ７時" data-tag="命宮天機・晨曦慧心">卯時 上午   ５時 至上午   ７時</option>
+              <option value="辰時 上午   ７時 至上午   ９時" data-tag="命宮太陽・朝陽照拂">辰時 上午   ７時 至上午   ９時</option>
+              <option value="已時 上午   ９時 至上午１１時" data-tag="命宮武曲・柔韌專注">已時 上午   ９時 至上午１１時</option>
+              <option value="午時 上午１１時 至下午　１時" data-tag="命宮天同・午暖自在">午時 上午１１時 至下午　１時</option>
+              <option value="未時 下午   １時 至下午   ３時" data-tag="命宮太陰・午後柔光">未時 下午   １時 至下午   ３時</option>
+              <option value="申時 下午   ３時 至下午   ５時" data-tag="命宮天梁・機智護持">申時 下午   ３時 至下午   ５時</option>
+              <option value="酉時 下午   ５時 至下午   ７時" data-tag="命宮破軍・暮色蛻變">酉時 下午   ５時 至下午   ７時</option>
+              <option value="戌時 下午   ７時 至下午   ９時" data-tag="命宮天府・黃昏安穩">戌時 下午   ７時 至下午   ９時</option>
+              <option value="亥時 下午   ９時 至下午１１時" data-tag="命宮廉貞・人定深情">亥時 下午   ９時 至下午１１時</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shichen-tip" id="bothShichenTip">
+          ✨ 我方：子時（命宮貪狼・夜半靈動） × 對方：未時（命宮太陰・午後柔光）
+        </div>
+
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="roomCode">隨機漂流瓶代碼（兩人使用相同代碼就能互通書信）</label>
+          <div class="code-row">
+            <input type="text" id="roomCode" class="form-control" value="STAR-7K3P9M" maxlength="30" style="flex: 1;">
+            <button type="button" class="icon-btn" onclick="applyRandomRoomCode()">🎲 隨機</button>
+            <button type="button" class="icon-btn" onclick="copyRoomCode()">📋 複製</button>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          🛡️ <strong>隱私承諾設計：</strong>命盤合盤屬於文化參考與溝通指南，僅以所選時辰與筆名生成，不留存個人敏感資料；亦不蒐集姓名、電話、信箱或精準生辰檔案。
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-primary" onclick="enterMailbox()">放流漂流瓶與信箱 🍾✉️</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-view" id="step2">
+        <h2 class="page-title">給「<span id="displayPartner">晚潮</span>」的漂流瓶信箱</h2>
+        <div class="status-pill" id="roomStatusText">漂流瓶：STAR-7K3P9M ・ 身份：聽風</div>
+
+        <div class="letter-thread" id="letterThread"></div>
+
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label for="driftSchedule">🌊 漂流預定寄出時間</label>
+          <select id="driftSchedule" class="form-control" onchange="updateSchedulePreview()">
+            <option value="立即隨星潮放流" selected>立即隨星潮放流</option>
+            <option value="1 小時後乘浪送達">1 小時後乘浪送達</option>
+            <option value="3 小時後星夜靠岸">3 小時後星夜靠岸</option>
+            <option value="隔日清晨 08:00 抵達">隔日清晨 08:00 抵達</option>
+            <option value="本週五 21:00 牽線時刻">本週五 21:00 牽線時刻</option>
+          </select>
+        </div>
+
+        <div class="paper-card">
+          <textarea id="letterContent" class="wish-textarea" placeholder="把想說的話寫進漂流瓶吧，像海浪輕輕拍岸，慢慢說..."></textarea>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="btn-ghost" onclick="openCompatibilityModal()">看命盤契合</button>
+          <button class="btn-ghost" onclick="openPartnerSendModal()">寄信視窗</button>
+          <button class="btn-primary" onclick="sendLetter()">放流這只瓶子 🍾</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 設計師洽詢與署名 -->
+    <footer class="designer-footer">
+      <div>
+        <span class="inquiry-trigger" onclick="openDesignInquiryModal()">如果有興趣網頁設計請洽家設計師設計</span>
+      </div>
+      <div>網頁設計師 張秋霞 2026年12月15日設計</div>
+    </footer>
+  </main>
+
+  <!-- 紫微合盤說明、機率、命盤速配與男女雙方合盤說明 Modal -->
+  <div class="modal-overlay" id="compatModal" onclick="closeModalOnBackdrop(event, 'compatModal')">
+    <div class="modal-card">
+      <div style="font-size: 12.5px; color: var(--gold-text);">寶貝星辰紫微合盤＆速配解析</div>
+      <div class="score-badge" id="compatScore">94%</div>
+      <div class="prob-pill" id="compatProbability">紫微合盤共鳴機率：88%（高契合星象）</div><br>
+      <div class="keyword-tag" id="compatKeyword">星海知音</div>
+
+      <div class="section-box">
+        <div class="section-box-title">🔮 紫微合盤說明與機率解析</div>
+        <div id="ziweiOverviewText"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-box-title">⚡ 命盤速配（快速配對指數・星曜頻率・相處節奏建議）</div>
+        <div id="speedMatchText"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-box-title">🌗 男女雙方合盤說明（互動角色・溝通盲點・互相滋養點）</div>
+        <div id="coupleMatchText"></div>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 14px;">
+        ※ 命盤合盤屬於文化參考與溝通指南，僅以所選時辰與筆名生成，不留存個人敏感資料。
+      </p>
+
+      <button class="btn-primary" style="width: 100%;" onclick="closeModal('compatModal')">回到漂流瓶繼續寫信</button>
+    </div>
+  </div>
+
+  <!-- 寄給對方的寄信視窗（電子郵件或通訊方式 ＋ 漂流預定寄出時間） -->
+  <div class="modal-overlay" id="partnerSendModal" onclick="closeModalOnBackdrop(event, 'partnerSendModal')">
+    <div class="modal-card">
+      <div style="font-size: 12.5px; color: var(--gold-text); margin-bottom: 4px;">漂流瓶外部傳遞視窗</div>
+      <h2 style="font-size: 20
