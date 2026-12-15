@@ -335,6 +335,17 @@
       margin: 4px 0;
     }
 
+    .prob-pill {
+      display: inline-block;
+      font-size: 12px;
+      color: #f4edd9;
+      background: rgba(158, 59, 51, 0.35);
+      border: 1px solid rgba(242, 208, 107, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
     .keyword-tag {
       display: inline-block;
       font-family: 'Noto Serif TC', serif;
@@ -430,7 +441,7 @@
 
         <div class="form-row-2">
           <div class="form-group">
-            <label for="myGender">我的合盤角色</label>
+            <label for="myGender">我的性別／角色</label>
             <select id="myGender" class="form-control">
               <option value="女方視角" selected>女方視角</option>
               <option value="男方視角">男方視角</option>
@@ -438,7 +449,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="partnerGender">對方合盤角色</label>
+            <label for="partnerGender">對方／筆友視角</label>
             <select id="partnerGender" class="form-control">
               <option value="男方視角" selected>男方視角</option>
               <option value="女方視角">女方視角</option>
@@ -478,7 +489,7 @@
         </div>
 
         <div class="privacy-box">
-          🛡️ <strong>隱私承諾設計：</strong>本頁不蒐集姓名、電話或精準生辰檔案；僅以時辰特質生成命盤速配與合盤說明。
+          🛡️ <strong>隱私承諾設計：</strong>本頁僅以所選時辰與筆名生成，不留存個人敏感資料；亦不蒐集姓名、電話、信箱或精準生辰檔案。
         </div>
 
         <div class="bottom-actions">
@@ -513,25 +524,34 @@
     </footer>
   </main>
 
-  <!-- 命盤速配與男女雙方合盤說明 Modal -->
+  <!-- 紫微合盤說明、機率、命盤速配與男女雙方合盤說明 Modal -->
   <div class="modal-overlay" id="compatModal" onclick="closeModalOnBackdrop(event, 'compatModal')">
     <div class="modal-card">
-      <div style="font-size: 12.5px; color: var(--gold-text);">寶貝漂流瓶命盤速配＆合盤解析</div>
+      <div style="font-size: 12.5px; color: var(--gold-text);">寶貝星辰紫微合盤＆速配解析</div>
       <div class="score-badge" id="compatScore">94%</div>
+      <div class="prob-pill" id="compatProbability">紫微合盤共鳴機率：88%（高契合星象）</div><br>
       <div class="keyword-tag" id="compatKeyword">夜半知音</div>
 
+      <!-- 紫微合盤說明 -->
       <div class="section-box">
-        <div class="section-box-title">⚡ 命盤速配感應</div>
+        <div class="section-box-title">🔮 紫微合盤說明與機率解析</div>
+        <div id="ziweiOverviewText"></div>
+      </div>
+
+      <!-- 命盤速配 -->
+      <div class="section-box">
+        <div class="section-box-title">⚡ 命盤速配（快速配對指數・星曜頻率・相處節奏建議）</div>
         <div id="speedMatchText"></div>
       </div>
 
+      <!-- 男女雙方合盤說明 -->
       <div class="section-box">
-        <div class="section-box-title">🌗 男女雙方合盤說明</div>
+        <div class="section-box-title">🌗 男女雙方合盤說明（互動角色・溝通盲點・互相滋養點）</div>
         <div id="coupleMatchText"></div>
       </div>
 
       <p style="font-size: 11px; color: var(--text-sub); margin-bottom: 14px;">
-        ※ 命盤速配與合盤解析為文化與溝通節奏參考，非絕對定論，歡迎在漂流瓶書信中慢慢感受彼此。
+        ※ 命盤合盤屬於文化參考與溝通指南，僅以所選時辰與筆名生成，不留存個人敏感資料。
       </p>
 
       <button class="btn-primary" style="width: 100%;" onclick="closeModal('compatModal')">回到漂流瓶繼續寫信</button>
@@ -585,48 +605,345 @@
     const shichenProfiles = {
       "子時 下午１１時 至上午   １時": {
         score: "94%",
+        probText: "紫微合盤共鳴機率：88%（高契合星象）",
         keyword: "夜半知音",
-        speed: "速配指數高！你的時辰帶有【夜半靈動】節奏，漂流瓶在深夜或安靜時刻更容易引起深層共鳴。建議先從「最近讓你最有感觸的一句話」或「深夜想說的小心事」破題。",
-        couple: "在雙方角色的交流上，夜半能量容易帶來細膩與探索感。提醒彼此：一方心思較深時，另一方給出不急著評斷的傾聽；若一方節奏較快，則可用「慢寫信」彼此緩衝，讓情感在時間裡沉澱。"
+        ziweiOverview: "以子時星象對應紫微命盤特質，偏向靈動感應與內在情感深度。在此時辰頻率下，雙方透過漂流瓶慢信建立默契的機率較高（約 88%），特別適合先從文字理解彼此的情緒層次。",
+        speed: "【快速配對指數：94%】｜【星曜頻率：夜半靈動・深層共鳴】｜【相處節奏建議】適合在安靜夜晚或下班沉澱後慢慢回信，先分享最近觸動你的一句話或小故事，不急著追問答案。",
+        couple: "【互動角色】雙方容易在細膩感受與想法探索上產生呼應。｜【溝通盲點】夜半心思較深時，容易把未說出口的揣測當成事實，或因情緒起伏而慢回信。｜【互相滋養點】一方願意把內心感受說清楚、另一方給出不急著評斷的傾聽，就能讓漂流瓶越傳越暖。"
       },
       "丑時 上午   １時 至上午   ３時": {
         score: "91%",
+        probText: "紫微合盤共鳴機率：84%（穩健慢熱星象）",
         keyword: "靜夜守望",
-        speed: "穩健慢熱型速配。你的【沉穩深思】特質不追求第一眼秒熱，而是越寫越懂彼此的底氣。適合用真實日常、生活習慣與價值觀慢慢建立信任。",
-        couple: "雙方在互動中重視安全感與承諾。建議多分享彼此的「真實生活節奏」與「最放鬆的時刻」，避免只聊表面客套；當一方需要獨處沉澱時，另一方給予尊重與空間，會讓關係更長久。"
+        ziweiOverview: "丑時星象在紫微語境中帶有沉穩深思、重承諾與踏實守望的特質。雙方屬於慢火熬湯型，隨時間累積信任與好感的機率約 84%，越到後期越能看出彼此的可靠性。",
+        speed: "【快速配對指數：91%】｜【星曜頻率：沉穩深思・踏實信賴】｜【相處節奏建議】不用第一天就長篇大論，可從日常作息、飲食偏好或最近安心的時刻聊起，讓彼此在穩定節奏中熟悉。",
+        couple: "【互動角色】在關係中重視安全感、責任感與實際陪伴。｜【溝通盲點】有時太過內斂或習慣自己扛，讓對方誤以為你不需要陪伴。｜【互相滋養點】適度表達需要與感謝，並給予彼此安靜沉澱的空間，能建立非常長久的默契。"
       },
       "寅時 上午   ３時 至上午   ５時": {
         score: "90%",
+        probText: "紫微合盤共鳴機率：82%（開創互補星象）",
         keyword: "破曉同行",
-        speed: "帶有【開創暖陽】的推進力，漂流瓶傳遞時容易帶來方向感與鼓勵。適合分享未來的願景、想嘗試的新事物，以及彼此正在努力的目標。",
-        couple: "男女雙方在交流時，若能把「主見與行動力」結合「溫柔傾聽」，會形成很好的互補。提醒避免過快下結論，先聽完對方的感受再給建議，互動會更有溫度。"
+        ziweiOverview: "寅時帶有破曉開創的能量，在紫微星曜特質中象徵主動、方向感與行動力。雙方在目標分享與互相鼓勵上的契合機率約 82%，適合一起聊聊想走的方向與願景。",
+        speed: "【快速配對指數：90%】｜【星曜頻率：開創暖陽・方向引領】｜【相處節奏建議】節奏可明快中帶點溫度，分享彼此最近想嘗試的新事物或生活計畫，容易激發正向火花。",
+        couple: "【互動角色】一方容易展現主見與推動力，另一方則能帶來細膩感受或不同視角。｜【溝通盲點】節奏快或急著給建議時，可能忽略對方當下的情緒需求。｜【互相滋養點】先接住對方的心情再聊想法，能讓彼此既有衝勁又感到被理解。"
       },
       "卯時 上午   ５時 至上午   ７時": {
         score: "93%",
+        probText: "紫微合盤共鳴機率：87%（清新共鳴星象）",
         keyword: "晨曦清風",
-        speed: "【晨曦慧心】讓你的文字清爽、有條理又充滿觀察力。很適合聊清晨的空氣、一杯咖啡或茶、路邊的小風景，能替漂流瓶帶來輕盈的呼吸感。",
-        couple: "雙方在書信往來中容易建立細膩而舒服的默契。建議保持「不強求秒回、但願意用心寫」的節奏，讓彼此在日常小事中看見對方的善意與細心。"
+        ziweiOverview: "卯時如晨曦初露，紫微特質偏向靈敏觀察、清新思維與柔和表達。雙方在日常對話與生活美感上的合拍機率約 87%，文字之間常有一種清爽不壓迫的自在感。",
+        speed: "【快速配對指數：93%】｜【星曜頻率：晨曦慧心・清新自在】｜【相處節奏建議】很適合用早安、一杯熱飲、路邊風景或書摘開場，保持輕鬆、有呼吸感的書信往來。",
+        couple: "【互動角色】雙方傾向以溫和、有條理的方式認識彼此，重視相處時的舒服感。｜【溝通盲點】為了維持和諧，偶爾會把真實想法藏起來不說。｜【互相滋養點】在安全氛圍中多說一點自己的真實喜好，能讓關係更貼近彼此。"
       },
       "辰時 上午   ７時 至上午   ９時": {
         score: "92%",
+        probText: "紫微合盤共鳴機率：85%（明亮照拂星象）",
         keyword: "朝陽共暖",
-        speed: "【朝陽照拂】帶來真誠與開朗的溫度，能照亮對方疲憊的一天。很適合互相打氣、分享生活中的美好片刻。",
-        couple: "互動中能量明亮、正向，容易互相帶動好心情。合盤小叮嚀：當一方展現熱情與主導時，也別忘了留空間讓對方慢慢表達內心脆弱，雙向流動會更平衡。"
+        ziweiOverview: "辰時朝陽升起，紫微特質帶有真誠、開朗與生命力。雙方在互相打氣與分享生活亮點上的契合機率約 85%，能為彼此的日常注入暖意。",
+        speed: "【快速配對指數：92%】｜【星曜頻率：朝陽照拂・真誠明亮】｜【相處節奏建議】分享今天讓自己覺得開心或有成就感的小事，能快速拉近距離，維持溫暖正向的互動步調。",
+        couple: "【互動角色】能量較為明亮、外放，容易帶動氣氛與行動意願。｜【溝通盲點】當其中一方較忙碌或想安靜時，另一方可能誤會是不是冷淡了。｜【互相滋養點】坦白說出「今天有點累，想安靜一下」，能避免不必要的誤解並加深體貼。"
       },
       "已時 上午   ９時 至上午１１時": {
         score: "89%",
+        probText: "紫微合盤共鳴機率：80%（重質默契星象）",
         keyword: "靜水深流",
-        speed: "【柔韌專注】的特質讓你不隨意敷衍，一旦投入就會認真看待。適合聊深度話題、人生體悟或彼此在意的原則。",
-        couple: "雙方在關係中看重真誠與默契。建議初期多用開放式提問認識彼此的內在世界，減少猜測；當彼此建立信任後，會是相當契合的靈魂伴侶或知己。"
+        ziweiOverview: "已時星象在紫微特質中展現柔韌、專注與重價值觀的一面。雙方在認同彼此價值與深度交流上的契合機率約 80%，屬於不隨便敷衍、重質不重量的類型。",
+        speed: "【快速配對指數：89%】｜【星曜頻率：柔韌專注・價值共鳴】｜【相處節奏建議】適合聊彼此在乎的生活原則、喜歡的事物或人生觀察，用真誠的態度慢慢靠近。",
+        couple: "【互動角色】雙方都看重真實與默契，不喜歡浮誇或虛假客套。｜【溝通盲點】慢熱或防備心較強時，前期需要多一點時間才放得開。｜【互相滋養點】不強求立刻交心，用一致的誠意與耐心陪伴，就能建立深厚信任。"
       },
       "午時 上午１１時 至下午　１時": {
         score: "94%",
+        probText: "紫微合盤共鳴機率：88%（自在慢活星象）",
         keyword: "高山流水",
-        speed: "【午暖自在】的節奏最懂「慢下來」。與筆友交流時，能把緊繃的日常放緩，聊出自然、不費力的熟悉感。",
-        couple: "雙方在相處上追求自在與不被束縛的陪伴。男女合盤中，若能兼顧「各自保有獨立空間」與「願意花時間把一天慢慢說完」，感情會像午后微風般舒服。"
+        ziweiOverview: "午時日中暖陽，紫微特質偏向溫和隨性、懂得享受生活與慢下來的智慧。雙方在追求自在相處與心靈理解上的契合機率約 88%，很符合「把一天慢慢說完」的浪漫想像。",
+        speed: "【快速配對指數：94%】｜【星曜頻率：午暖自在・高山流水】｜【相處節奏建議】把信當成午後散步的聊天，寫寫今天吃了什麼、看了什麼雲，不趕進度，自然就會聊深。",
+        couple: "【互動角色】雙方都渴望不被壓力綁架的陪伴，喜歡在輕鬆氛圍中理解彼此。｜【溝通盲點】太隨性或太怕給對方壓力時，可能把重要想法延後說。｜【互相滋養點】在自在之外也適度分享內心期待，讓彼此既輕鬆又懂得珍惜。"
       },
-      "未時 下午   １時 至下午　３時": {
+      "未時 下午   １時 至下午   ３時": {
         score: "95%",
+        probText: "紫微合盤共鳴機率：90%（細膩共情星象）",
         keyword: "午後柔光",
-        speed: "【午後柔光】代表高度共情與溫柔體貼，很容易接住對方的情緒。寫信時充滿療癒感，讓人覺得被理解。",
-        couple: "雙方的情感
+        ziweiOverview: "未時午後柔光，紫微特質帶有細膩情感、體貼與高度共情能力。雙方在情緒理解與溫柔照顧上的契合機率約 90%，特別適合慢節奏漂流瓶書信。",
+        speed: "【快速配對指數：95%】｜【星曜頻率：午後柔光・溫柔共情】｜【相處節奏建議】細膩的文字最能打動彼此，分享心情轉折或貼心觀察時，容易產生「你也懂我」的感動。",
+        couple: "【互動角色】情感敏銳、懂得察言觀色與照顧他人感受。｜【溝通盲點】容易替對方想太多，或把委屈放在心裡自己消化。｜【互相滋養點】練習溫柔地把真實感受說出來，並互相提醒照顧自己，感情會更加滋潤。"
+      },
+      "申時 下午   ３時 至下午   ５時": {
+        score: "90%",
+        probText: "紫微合盤共鳴機率：83%（智慧對話星象）",
+        keyword: "機智相契",
+        ziweiOverview: "申時帶有靈活機智與通透洞察的紫微特質。雙方在觀點交流、解惑與生活智慧分享上的契合機率約 83%，對話常有靈感與趣味。",
+        speed: "【快速配對指數：90%】｜【星曜頻率：機智護持・靈感對話】｜【相處節奏建議】可以分享最近讀到的文章、電影觀點或有趣的想法，在交流中看見彼此的眼光。",
+        couple: "【互動角色】思維靈活、善於分析與提供建議，互動不易陷入沉悶。｜【溝通盲點】太偏重理性分析時，可能讓需要被安慰的一方覺得少了溫度。｜【互相滋養點】先共情再給建議，把聰明才智化為體貼，會讓雙方更親近。"
+      },
+      "酉時 下午   ５時 至下午   ７時": {
+        score: "88%",
+        probText: "紫微合盤共鳴機率：79%（坦率蛻變星象）",
+        keyword: "暮色真誠",
+        ziweiOverview: "酉時日入暮色，紫微特質展現真性情、敢於突破與不遮掩的坦率。雙方在真誠相待與共同成長上的契合機率約 79%，適合直來直往、不拐彎抹角的交流。",
+        speed: "【快速配對指數：88%】｜【星曜頻率：暮色蛻變・坦率真誠】｜【相處節奏建議】不用包裝成完美形象，寫出真實的喜怒哀樂與生活轉折，反而更容易遇到真心。",
+        couple: "【互動角色】真誠直接、有個性，在人生轉折期能互相激發改變。｜【溝通盲點】語氣太直或情緒來得快時，容易不小心刺傷敏感的一方。｜【互相滋養點】保留一點溫柔與緩衝，坦誠加上體貼，會成為彼此最真實的依靠。"
+      },
+      "戌時 下午   ７時 至下午   ９時": {
+        score: "93%",
+        probText: "紫微合盤共鳴機率：87%（安穩歸巢星象）",
+        keyword: "黃昏歸巢",
+        ziweiOverview: "戌時黃昏歸巢，紫微特質偏向包容、重情義與給人安穩依靠。雙方在建立安心感與長期陪伴上的契合機率約 87%，像傍晚回到熟悉的家一樣踏實。",
+        speed: "【快速配對指數：93%】｜【星曜頻率：黃昏安穩・重情陪伴】｜【相處節奏建議】傍晚到晚間是很好的寫信時段，聊聊一天的收尾與心裡最踏實的片刻，能建立穩定的信任。",
+        couple: "【互動角色】在互動中容易扮演安定與守護的角色，重視情義與陪伴。｜【溝通盲點】習慣安穩後，偶爾可能忽略需要一點浪漫或新鮮感。｜【互相滋養點】在踏實陪伴中加入小驚喜或真誠讚美，能讓關係既穩固又有溫度。"
+      },
+      "亥時 下午   ９時 至下午１１時": {
+        score: "95%",
+        probText: "紫微合盤共鳴機率：90%（深情專注星象）",
+        keyword: "人定深情",
+        ziweiOverview: "亥時人定夜靜，紫微特質展現深情、專注與內在情感的厚度。雙方在晚間慢信交流與深層情感連結上的契合機率約 90%，非常契合漂流瓶的浪漫氛圍。",
+        speed: "【快速配對指數：95%】｜【星曜頻率：人定深情・專注傾聽】｜【相處節奏建議】夜深人靜時最適合寫一封用心但不沉重的信，分享心底的柔軟與期待，讓彼此慢慢走進心裡。",
+        couple: "【互動角色】情感投入度高、專注且重情，容易在安靜時刻建立深刻連結。｜【溝通盲點】感情投入深時，可能太在意對方的一舉一動而給自己壓力。｜【互相滋養點】保持健康的個人界線與生活重心，讓深情成為彼此的滋養而非負擔。"
+      }
+    };
+
+    function generateRandomRoomCode(length = 6) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < length; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `STAR-${code}`;
+    }
+
+    function applyRandomRoomCode() {
+      const roomInput = document.getElementById("roomCode");
+      if (!roomInput) return;
+      const newCode = generateRandomRoomCode(6);
+      roomInput.value = newCode;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", newCode);
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    function copyRoomCode() {
+      const roomInput = document.getElementById("roomCode");
+      if (!roomInput) return;
+      const code = roomInput.value.trim();
+      if (!code) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          alert(`已複製隨機漂流瓶代碼：${code}`);
+        }).catch(() => {
+          roomInput.select();
+          document.execCommand("copy");
+          alert(`已複製隨機漂流瓶代碼：${code}`);
+        });
+      } else {
+        roomInput.select();
+        document.execCommand("copy");
+        alert(`已複製隨機漂流瓶代碼：${code}`);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = params.get("room");
+      const roomInput = document.getElementById("roomCode");
+      if (roomInput) {
+        roomInput.value = urlRoom ? urlRoom.toUpperCase() : generateRandomRoomCode(6);
+      }
+    });
+
+    function updateShichenTip() {
+      const select = document.getElementById("birthHourSelect");
+      const opt = select.options[select.selectedIndex];
+      const tip = opt.getAttribute("data-tip") || "";
+      document.getElementById("shichenTip").textContent = "✨ " + tip;
+    }
+
+    let channel = null;
+    if ("BroadcastChannel" in window) {
+      channel = new BroadcastChannel("baobei_drift_bottle_channel");
+      channel.onmessage = (event) => {
+        if (event.data && event.data.type === "NEW_LETTER" && event.data.roomCode === sessionState.roomCode) {
+          renderLetters();
+        }
+      };
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML.replace(/\n/g, "<br>");
+    }
+
+    function getStorageKey() {
+      return `baobei_bottle_letters_${sessionState.roomCode}`;
+    }
+
+    function loadLetters() {
+      const raw = localStorage.getItem(getStorageKey());
+      if (!raw) {
+        const initial = [{
+          id: "welcome-1",
+          sender: "寶貝漂流瓶信差",
+          receiver: sessionState.roomCode,
+          astroTag: "星海引路人",
+          content: "一只乘著星光的漂流瓶輕輕靠岸了。寫下你想分享的日常或心事，按下「放流這只瓶子」，同一組代碼的筆友就能看見並回信給你。",
+          time: "星海郵局"
+        }];
+        localStorage.setItem(getStorageKey(), JSON.stringify(initial));
+        return initial;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLetters(list) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(list));
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll(".step-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`step${stepNum}`).classList.add("active");
+      document.getElementById("stepLabel").textContent =
+        stepNum === 1 ? "第 1 步・漂流瓶與匿名房號" : "第 2 步・漂流瓶慢信往來";
+    }
+
+    function enterMailbox() {
+      const select = document.getElementById("birthHourSelect");
+      const opt = select.options[select.selectedIndex];
+
+      sessionState.myPenName = document.getElementById("myPenName").value.trim() || "聽風";
+      sessionState.partnerPenName = document.getElementById("partnerPenName").value.trim() || "晚潮";
+      sessionState.myGender = document.getElementById("myGender").value;
+      sessionState.partnerGender = document.getElementById("partnerGender").value;
+      sessionState.roomCode = (document.getElementById("roomCode").value.trim() || generateRandomRoomCode(6)).toUpperCase();
+      sessionState.shichenLabel = select.value;
+      sessionState.astroTag = opt.getAttribute("data-tag") || "命宮星曜特質";
+      sessionState.shichenTip = opt.getAttribute("data-tip") || "";
+
+      document.getElementById("displayPartner").textContent = sessionState.partnerPenName;
+      document.getElementById("roomStatusText").textContent =
+        `漂流瓶：${sessionState.roomCode} ・ 身份：${sessionState.myPenName}（${sessionState.shichenLabel.split(" ")[0]}）`;
+
+      goToStep(2);
+      renderLetters();
+    }
+
+    function openCompatibilityModal() {
+      const profile = shichenProfiles[sessionState.shichenLabel] || shichenProfiles["子時 下午１１時 至上午   １時"];
+      document.getElementById("compatScore").textContent = profile.score;
+      document.getElementById("compatProbability").textContent = profile.probText;
+      document.getElementById("compatKeyword").textContent = profile.keyword;
+
+      document.getElementById("ziweiOverviewText").innerHTML = `
+        <div style="margin-bottom:6px;"><strong>所選時辰：</strong>${escapeHtml(sessionState.shichenLabel)}（${escapeHtml(sessionState.astroTag)}）</div>
+        <p>${escapeHtml(profile.ziweiOverview)}</p>
+      `;
+
+      document.getElementById("speedMatchText").innerHTML = `
+        <p>${escapeHtml(profile.speed)}</p>
+      `;
+
+      document.getElementById("coupleMatchText").innerHTML = `
+        <div style="margin-bottom:6px;"><strong>合盤視角：</strong>${escapeHtml(sessionState.myPenName)}（${escapeHtml(sessionState.myGender)}） × ${escapeHtml(sessionState.partnerPenName)}（${escapeHtml(sessionState.partnerGender)}）</div>
+        <p>${escapeHtml(profile.couple)}</p>
+      `;
+
+      document.getElementById("compatModal").classList.add("show");
+    }
+
+    function openDesignInquiryModal() {
+      document.getElementById("designModal").classList.add("show");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("show");
+    }
+
+    function closeModalOnBackdrop(e, modalId) {
+      if (e.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function submitDesignInquiry() {
+      const nameVal = document.getElementById("inquiryName").value.trim() || "訪客";
+      const contactVal = document.getElementById("inquiryReplyContact").value.trim() || "未填寫";
+      const msgVal = document.getElementById("inquiryMessage").value.trim();
+
+      if (!msgVal) {
+        alert("請先填寫您的網頁設計需求內容。");
+        return;
+      }
+
+      const subject = encodeURIComponent(`【網頁設計洽詢】來自 ${nameVal}`);
+      const body = encodeURIComponent(
+        `您好，我有興趣洽詢網頁設計：\n\n` +
+        `稱呼：${nameVal}\n` +
+        `聯繫方式：${contactVal}\n` +
+        `設計需求：\n${msgVal}`
+      );
+
+      window.location.href = `mailto:${DESIGNER_MAIL_TARGET}?subject=${subject}&body=${body}`;
+      alert("已為您開啟寄信程式並準備寄送需求，感謝您的洽詢！");
+      document.getElementById("inquiryMessage").value = "";
+      closeModal("designModal");
+    }
+
+    function renderLetters() {
+      const thread = document.getElementById("letterThread");
+      const letters = loadLetters();
+      thread.innerHTML = "";
+
+      letters.forEach(item => {
+        const isMine = item.sender === sessionState.myPenName;
+        const div = document.createElement("div");
+        div.className = `letter-item ${isMine ? "mine" : ""}`;
+        div.innerHTML = `
+          <div class="letter-meta">
+            <span>🍾 寄件人：${escapeHtml(item.sender)}（${escapeHtml(item.astroTag)}）</span>
+            <span>${escapeHtml(item.time)}</span>
+          </div>
+          <div>${escapeHtml(item.content)}</div>
+        `;
+        thread.appendChild(div);
+      });
+
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function sendLetter() {
+      const textarea = document.getElementById("letterContent");
+      const text = textarea.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const letters = loadLetters();
+      letters.push({
+        id: String(Date.now()),
+        sender: sessionState.myPenName,
+        receiver: sessionState.partnerPenName,
+        astroTag: sessionState.astroTag,
+        content: text,
+        time: timeStr
+      });
+
+      saveLetters(letters);
+      textarea.value = "";
+      renderLetters();
+
+      if (channel) {
+        channel.postMessage({ type: "NEW_LETTER", roomCode: sessionState.roomCode });
+      }
+    }
+
+    function openNewTabForPartner() {
+      window.open(window.location.href, "_blank");
+    }
+  </script>
+</body>
+</html>
